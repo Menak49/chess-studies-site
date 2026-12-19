@@ -1,6 +1,8 @@
 // Small SVG charts: lines over time, estimates with intervals, before and after.
 // Every chart has a tooltip on hover and keyboard focus, and a table of its numbers.
 
+import { fixed, percent, range, t } from "./text.js";
+
 const NS = "http://www.w3.org/2000/svg";
 
 function el(name, attrs = {}, parent = null) {
@@ -28,11 +30,44 @@ function textWidth(content, size = 13, weight = 400) {
   return measurer.measureText(content).width;
 }
 
-export const pct = (v, digits = 0) => (v == null ? "n/a" : `${(v * 100).toFixed(digits)}%`);
+/** Room for the widest of some labels. */
+const widest = (labels, size = 13) => Math.max(...labels.map((label) => textWidth(label, size)));
+
+/** A label cut in two lines when it does not fit in the room it has. */
+function linesOf(label, room, weight = 400) {
+  if (textWidth(label, 13, weight) <= room) return [label];
+  const words = label.split(" ");
+  let cut = words.length - 1;
+  while (cut > 1 && textWidth(words.slice(0, cut).join(" "), 13, weight) > room) cut -= 1;
+  return [words.slice(0, cut).join(" "), words.slice(cut).join(" ")].filter(Boolean);
+}
+
+/** A row's label, left of the plot and centred on the row. */
+function rowLabel(svg, middle, label, room) {
+  const lines = linesOf(label, room);
+  const first = middle + 4.5 - (lines.length - 1) * 7.5;
+  lines.forEach((line, i) => text(svg, 0, first + i * 15, line, { class: "row-label" }));
+}
+
+/** Every second tick when they would touch, always keeping zero. */
+function spacedTicks(ticks, x, format) {
+  const step = Math.abs(x(ticks[1]) - x(ticks[0]));
+  if (step > widest(ticks.map((v) => format(v)), 12) + 6) return ticks;
+  const zero = Math.max(0, ticks.indexOf(0));
+  return ticks.filter((_, i) => (i - zero) % 2 === 0);
+}
+
+/** Where to centre a label so that it stays inside the chart. */
+function centred(x, label, width) {
+  const half = textWidth(label) / 2;
+  return Math.min(Math.max(x, half), width - half);
+}
+
+export const pct = (v, digits = 0) => (v == null ? "n/a" : percent(fixed(v * 100, digits)));
 export const signed = (v, digits = 0) => {
   const r = Number(v.toFixed(digits));
-  if (r === 0) return (0).toFixed(digits);
-  return `${r > 0 ? "+" : "−"}${Math.abs(r).toFixed(digits)}`;
+  if (r === 0) return fixed(0, digits);
+  return `${r > 0 ? "+" : "−"}${fixed(Math.abs(r), digits)}`;
 };
 
 /** A chart frame that redraws at its own width. */
@@ -99,7 +134,7 @@ function legend(container, items) {
 }
 
 /** A table of numbers in a closed <details>, under a chart. */
-export function numbersTable(container, headers, rows, summary = "Show the numbers") {
+export function numbersTable(container, headers, rows, summary = t("Show the numbers", "Voir les chiffres")) {
   const details = document.createElement("details");
   details.className = "numbers";
   const sum = document.createElement("summary");
@@ -137,18 +172,28 @@ export function numbersTable(container, headers, rows, summary = "Show the numbe
  */
 export function lineChart(container, {
   series, xDomain, yMin = 0, yMax, yTicks, format, events = [], height = 300, ariaLabel,
-  xTicks = null, xFormat = String, step = "quarter", missing = "too few games", endLabels = true,
+  xTicks = null, xFormat = String, step = t("quarter", "trimestre"), missing = t("too few games", "trop peu de parties"), endLabels = true,
 }) {
   legend(container, series.map((s) => ({ label: s.name, color: s.color, shape: s.dash ? "dashed" : "" })));
   const xs = [...new Set(series.flatMap((s) => s.points.map((p) => p.x)))].sort((a, b) => a - b);
 
   frame(container, (svg, width, tip) => {
     const narrow = width < 520;
-    const m = { top: 22, right: narrow ? 22 : 92, bottom: 30, left: 44 };
+    const room = endLabels ? Math.max(92, widest(series.map((s) => s.name), 12) + 14) : 92;
+    const m = { top: 22, right: narrow ? 22 : room, bottom: 30, left: Math.max(44, widest(yTicks.map((v) => format(v))) + 10) };
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", ariaLabel);
     const x = scale(xDomain, [m.left, width - m.right]);
+    // Event labels that would touch go on separate lines, the last one lowest.
+    const labels = events.map((ev) => {
+      const size = textWidth(ev.label, 12);
+      const anchor = ev.anchor || (x(ev.x) + 5 + size > width ? "end" : "start");
+      const from = anchor === "end" ? x(ev.x) - 5 - size : x(ev.x) + 5;
+      return { ...ev, anchor, from, to: from + size };
+    });
+    const touching = labels.some((a, i) => labels.slice(i + 1).some((b) => a.from < b.to + 8 && b.from < a.to + 8));
+    if (touching) m.top += 15 * (labels.length - 1);
     const y = scale([yMin, yMax], [height - m.bottom, m.top]);
     const base = y(yMin);
 
@@ -172,11 +217,12 @@ export function lineChart(container, {
       label.classList.add("tick");
     }
 
-    for (const ev of events) {
+    labels.forEach((ev, i) => {
+      const line = m.top - 8 - (touching ? 15 * (labels.length - 1 - i) : 0);
       const g = el("g", { class: "event" }, svg);
-      el("line", { x1: x(ev.x), x2: x(ev.x), y1: m.top - 6, y2: base }, g);
-      text(g, x(ev.x) + (ev.anchor === "end" ? -5 : 5), m.top - 8, ev.label, { "text-anchor": ev.anchor || "start" });
-    }
+      el("line", { x1: x(ev.x), x2: x(ev.x), y1: line + 2, y2: base }, g);
+      text(g, x(ev.x) + (ev.anchor === "end" ? -5 : 5), line, ev.label, { "text-anchor": ev.anchor });
+    });
 
     const segments = (points, key) => {
       const runs = [];
@@ -226,7 +272,10 @@ export function lineChart(container, {
     const dots = series.map((s) => el("circle", { r: 4.5, fill: s.color, stroke: "var(--paper)", "stroke-width": 2, visibility: "hidden" }, svg));
     const hit = el("rect", {
       class: "hit", x: m.left, y: m.top, width: width - m.left - m.right, height: base - m.top, tabindex: 0,
-      "aria-label": `${ariaLabel}. Use the left and right arrow keys to read each ${step}.`,
+      "aria-label": t(
+        `${ariaLabel}. Use the left and right arrow keys to read each ${step}.`,
+        `${ariaLabel}. Utilisez les flèches gauche et droite pour lire chaque ${step}.`,
+      ),
     }, svg);
 
     let index = -1;
@@ -288,14 +337,15 @@ export function intervalChart(container, { rows, domain, ticks, format, unit = "
     const headH = 30;
     const labelW = Math.min(
       Math.max(...rows.map((r) => textWidth(r.label, 13, r.heading ? 700 : 400))) + 16,
-      width * 0.45,
+      Math.max(width * 0.45, 150),
     );
-    const m = { top: zeroLabel ? 24 : 8, right: 16, bottom: 30, left: labelW };
+    const m = { top: zeroLabel ? 24 : 8, right: Math.max(16, textWidth(format(ticks.at(-1))) / 2 + 2), bottom: 30, left: labelW };
     let height = m.top + m.bottom;
     const placed = rows.map((r) => {
       const top = height - m.bottom;
-      height += r.heading ? headH : rowH;
-      return { ...r, top };
+      const lines = r.heading ? linesOf(r.label, width - 4, 700) : [];
+      height += r.heading ? headH + (lines.length - 1) * 15 : rowH;
+      return { ...r, top, lines };
     });
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     svg.setAttribute("role", "img");
@@ -305,31 +355,31 @@ export function intervalChart(container, { rows, domain, ticks, format, unit = "
 
     const grid = el("g", { class: "grid" }, svg);
     const axis = el("g", { class: "axis" }, svg);
-    for (const t of ticks) {
+    for (const t of spacedTicks(ticks, x, format)) {
       el("line", { x1: x(t), x2: x(t), y1: m.top, y2: bottom }, grid);
       const label = text(axis, x(t), bottom + 19, format(t), { "text-anchor": "middle" });
       label.classList.add("tick");
     }
     el("line", { x1: m.left, x2: width - m.right, y1: bottom, y2: bottom }, axis);
     el("line", { class: "zero", x1: x(0), x2: x(0), y1: m.top - 4, y2: bottom }, svg);
-    if (zeroLabel) text(svg, x(0), m.top - 9, zeroLabel, { class: "axis-label", "text-anchor": "middle" });
+    if (zeroLabel) text(svg, centred(x(0), zeroLabel, width), m.top - 9, zeroLabel, { class: "axis-label", "text-anchor": "middle" });
 
     for (const r of placed) {
       if (r.heading) {
-        text(svg, 0, r.top + headH - 9, r.label, { class: "row-label group" });
+        r.lines.forEach((line, i) => text(svg, 0, r.top + headH - 9 + i * 15, line, { class: "row-label group" }));
         continue;
       }
       const cy = r.top + rowH / 2;
       const hit = el("rect", {
         class: "row-hit", x: 0, y: r.top + 1, width, height: rowH - 2, rx: 3, tabindex: 0,
-        "aria-label": `${r.title || r.label}: ${format(r.est, 1)}${unit}, 95% interval ${format(r.lo, 1)} to ${format(r.hi, 1)}`,
+        "aria-label": `${r.title || r.label}: ${format(r.est, 1)}${unit}, ${t("95% interval", "intervalle à 95 %")} ${range(format(r.lo, 1), format(r.hi, 1))}`,
       }, svg);
-      text(svg, 0, cy + 4.5, r.label, { class: "row-label" });
+      rowLabel(svg, cy, r.label, labelW - 8);
       el("line", { x1: x(r.lo), x2: x(r.hi), y1: cy, y2: cy, stroke: color, "stroke-width": 2, "stroke-linecap": "round" }, svg);
       el("circle", { cx: x(r.est), cy, r: 5.5, fill: color, stroke: "var(--paper)", "stroke-width": 2 }, svg);
       const html = `<div class="t-head">${r.title || r.label}</div>
-        <div class="t-row"><span class="k">Estimate</span><span class="v">${format(r.est, 1)}${unit}</span></div>
-        <div class="t-row"><span class="k">95% interval</span><span class="v">${format(r.lo, 1)} to ${format(r.hi, 1)}</span></div>
+        <div class="t-row"><span class="k">${t("Estimate", "Estimation")}</span><span class="v">${format(r.est, 1)}${unit}</span></div>
+        <div class="t-row"><span class="k">${t("95% interval", "Intervalle à 95 %")}</span><span class="v">${range(format(r.lo, 1), format(r.hi, 1))}</span></div>
         ${r.tip ? `<div class="t-row"><span class="k">${r.tip}</span></div>` : ""}`;
       const show = () => tip.show(html, x(r.hi), cy);
       hit.addEventListener("pointerenter", show);
@@ -352,7 +402,7 @@ export function dumbbellChart(container, { rows, ariaLabel, beforeLabel, afterLa
   return frame(container, (svg, width, tip) => {
     const rowH = 36;
     const labelW = Math.min(Math.max(...rows.map((r) => textWidth(r.label))) + 16, width * 0.42);
-    const m = { top: 8, right: 18, bottom: 30, left: labelW };
+    const m = { top: 8, right: Math.max(18, textWidth(pct(1)) / 2 + 2), bottom: 30, left: labelW };
     const height = m.top + m.bottom + rows.length * rowH;
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     svg.setAttribute("role", "img");
@@ -374,9 +424,12 @@ export function dumbbellChart(container, { rows, ariaLabel, beforeLabel, afterLa
       const cy = top + rowH / 2;
       const hit = el("rect", {
         class: "row-hit", x: 0, y: top + 1, width, height: rowH - 2, rx: 3, tabindex: 0,
-        "aria-label": `${r.label}: ${pct(r.before)} fell before, ${pct(r.after)} after`,
+        "aria-label": t(
+          `${r.label}: ${pct(r.before)} fell before, ${pct(r.after)} after`,
+          `${r.label} : ${pct(r.before)} tombaient dedans avant, ${pct(r.after)} après`,
+        ),
       }, svg);
-      text(svg, 0, cy + 4.5, r.label, { class: "row-label" });
+      rowLabel(svg, cy, r.label, labelW - 8);
       el("line", { x1: x(r.before), x2: x(r.after), y1: cy, y2: cy, stroke: "#c3c7d4", "stroke-width": 2 }, svg);
       el("circle", { cx: x(r.before), cy, r: 5.5, fill: "var(--paper)", stroke: "var(--g1)", "stroke-width": 2.5 }, svg);
       el("circle", { cx: x(r.after), cy, r: 5.5, fill: "var(--g4)", stroke: "var(--paper)", "stroke-width": 2 }, svg);
@@ -384,7 +437,7 @@ export function dumbbellChart(container, { rows, ariaLabel, beforeLabel, afterLa
       const html = `<div class="t-head">${r.label}</div>
         <div class="t-row"><span class="k">${beforeLabel}</span><span class="v">${pct(r.before, 1)}</span></div>
         <div class="t-row"><span class="k">${afterLabel}</span><span class="v">${pct(r.after, 1)}</span></div>
-        <div class="t-row"><span class="k">Change</span><span class="v">${signed(change, 1)} points</span></div>
+        <div class="t-row"><span class="k">${t("Change", "Écart")}</span><span class="v">${signed(change, 1)} points</span></div>
         ${r.note ? `<div class="t-row"><span class="k">${r.note}</span></div>` : ""}`;
       const show = () => tip.show(html, Math.max(x(r.before), x(r.after)), cy);
       hit.addEventListener("pointerenter", show);

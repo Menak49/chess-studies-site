@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- language -->
+  <link rel="alternate" hreflang="en" href="https://menak49.github.io/chess-studies-site/">
+  <link rel="alternate" hreflang="fr" href="https://menak49.github.io/chess-studies-site/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://menak49.github.io/chess-studies-site/">
+  <script src="assets/js/language.js" data-french="fr/"></script>
+  <!-- /language -->
   <title>Chess studies</title>
   <meta name="description" content="How people play online chess and how ratings work, measured on millions of chess.com and Lichess games: opening traps, tilt, rust, rating peaks, rating gaps, cheaters, inflation and rating drift.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +23,8 @@
     <a class="site-name" href="./" aria-current="page">Chess studies</a>
     <!-- studies-menu -->
     <nav class="head-links" aria-label="Site">
+      <a href="fr/" lang="fr" hreflang="fr" data-language="fr">Français</a>
+      <a href="basics.html">The basics</a>
       <a href="puzzle.html">Puzzle</a>
       <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Studies <span class="count">8</span></button>
     </nav>
@@ -60,21 +68,21 @@
       <p class="note">Board 1: the Stafford Gambit, the trap the first study follows.</p>
     </div>
 
-    <p class="puzzle-call">Think you know the answers? <a href="puzzle.html">Guess them first in the puzzle</a>, then read the studies.</p>
+    <p class="puzzle-call">Think you know the answers? <a href="puzzle.html">Guess them first in the puzzle</a>, then read the studies. New to chess ratings? Start with <a href="basics.html">the basics</a>.</p>
 
     <!-- pairings-place -->
     <!-- pairings -->
     <div class="wide">
       <table class="pairings big">
         <caption>Pairings, 8 boards</caption>
-        <thead><tr><th scope="col">Board</th><th scope="col">White, the question</th><th scope="col">Result</th><th scope="col">Black, the games</th><th scope="col">Site</th><th scope="col">Date</th></tr></thead>
+        <thead><tr><th scope="col">Board</th><th scope="col">White, the question</th><th scope="col">Result</th><th scope="col">Black, the objection</th><th scope="col">Site</th><th scope="col">Date</th></tr></thead>
         <tbody>
           <tr class="section"><th scope="rowgroup" colspan="6">How people play</th></tr>
           <tr>
             <td class="board-no">1</td>
             <th scope="row"><a href="opening-traps.html">Do players learn opening traps?</a><span class="answer">Yes, when a video makes a trap famous. Traps nobody made famous barely moved.</span></th>
             <td class="res">½-½</td>
-            <td class="black">Eleven traps</td>
+            <td class="black">A falling rate is not proof of learning: the players changed too.</td>
             <td class="site">Lichess and chess.com</td>
             <td class="date">2018 to 2025</td>
           </tr>
@@ -82,7 +90,7 @@
             <td class="board-no">2</td>
             <th scope="row"><a href="tilt.html">Is the game after a loss worse?</a><span class="answer">Yes, by about 9 rating points, and 16 after three losses in a row.</span></th>
             <td class="res">1-0</td>
-            <td class="black">972 players, 5 million games</td>
+            <td class="black">It may be a lift after a win as much as a drop after a loss.</td>
             <td class="site">chess.com</td>
             <td class="date">Nov 2024 to Oct 2026</td>
           </tr>
@@ -90,7 +98,7 @@
             <td class="board-no">3</td>
             <th scope="row"><a href="rust.html">Do chess players get rusty?</a><span class="answer">Yes, after a month or more away: about 28 points in the first ten games. A first sample showed none.</span></th>
             <td class="res">1-0</td>
-            <td class="black">1,440 breaks of a month or more</td>
+            <td class="black">Players who never came back are missing.</td>
             <td class="site">chess.com</td>
             <td class="date">Nov 2024 to Oct 2026</td>
           </tr>
@@ -98,7 +106,7 @@
             <td class="board-no">4</td>
             <th scope="row"><a href="rating-peaks.html">Is a rating peak real?</a><span class="answer">Mostly: a third of a 200-point climb lasts, but the engine sees no better moves.</span></th>
             <td class="res">½-½</td>
-            <td class="black">5,552 climbs by 787 players</td>
+            <td class="black">Only players still active in 2026 were followed, so climbs may look more lasting than they are.</td>
             <td class="site">chess.com</td>
             <td class="date">Nov 2024 to Oct 2026</td>
           </tr>
@@ -109,7 +117,7 @@
             <td class="board-no">5</td>
             <th scope="row"><a href="rating-gaps.html">Is a rating gap worth what the sites say?</a><span class="answer">No. The favourite scores less than the gap predicts, on both sites.</span></th>
             <td class="res">0-1</td>
-            <td class="black">32 million Lichess and 6 million chess.com games</td>
+            <td class="black">The cause is not established: noisy ratings explain only part of it.</td>
             <td class="site">Lichess and chess.com</td>
             <td class="date">2014 to 2026</td>
           </tr>
@@ -117,7 +125,7 @@
             <td class="board-no">6</td>
             <th scope="row"><a href="cheaters.html">What do cheaters cost honest players?</a><span class="answer">Almost no rating: about half a point at any moment.</span></th>
             <td class="res">0-1</td>
-            <td class="black">648 players, every game of the month</td>
+            <td class="black">Only the cheaters who were caught are counted.</td>
             <td class="site">Lichess and chess.com</td>
             <td class="date">July 2026</td>
           </tr>
@@ -125,7 +133,7 @@
             <td class="board-no">7</td>
             <th scope="row"><a href="rating-inflation.html">Do the sites hand out more points in some years?</a><span class="answer">chess.com does not. Lichess adds a little to every win, by hand.</span></th>
             <td class="res">½-½</td>
-            <td class="black">36.7 million Lichess games, 12.1 million chess.com rating changes</td>
+            <td class="black">Lichess does not publish its past settings: they are measured from the games.</td>
             <td class="site">Lichess and chess.com</td>
             <td class="date">2014 to 2026</td>
           </tr>
@@ -133,7 +141,7 @@
             <td class="board-no">8</td>
             <th scope="row"><a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a><span class="answer">As far as the moves can tell, yes.</span></th>
             <td class="res">1-0</td>
-            <td class="black">19,127 games re-scored with Stockfish</td>
+            <td class="black">Accuracy is not strength: the style of play may have changed.</td>
             <td class="site">Lichess and chess.com</td>
             <td class="date">2014 to 2026</td>
           </tr>
@@ -143,10 +151,10 @@
     </div>
     <!-- /pairings -->
 
-    <p class="source">The data, the code and the full reports are in <a href="https://github.com/Menak49/chess-studies">chess-studies on GitHub</a>.</p>
   </main>
 
   <footer class="site-foot">
+    <p class="foot-source">The code and the full reports are in <a href="https://github.com/Menak49/chess-studies">chess-studies on GitHub</a>.</p>
     <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
     <p>Game data from Lichess and chess.com. Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
   </footer>

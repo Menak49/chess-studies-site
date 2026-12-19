@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- language -->
+  <link rel="alternate" hreflang="en" href="https://menak49.github.io/chess-studies-site/basics-game.html">
+  <link rel="alternate" hreflang="fr" href="https://menak49.github.io/chess-studies-site/fr/basics-game.html">
+  <link rel="alternate" hreflang="x-default" href="https://menak49.github.io/chess-studies-site/basics-game.html">
+  <script src="assets/js/language.js" data-french="fr/basics-game.html"></script>
+  <!-- /language -->
+  <title>How do you read a chess game? | Chess studies</title>
+  <meta name="description" content="What e4, Qh5 and ?? mean, what an opening, a gambit and a trap are, and how an engine judges a move. With a short game to step through.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/menu.js"></script>
+  <script type="module" src="assets/js/basics-game.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Chess studies</a>
+    <!-- studies-menu -->
+    <nav class="head-links" aria-label="Site">
+      <a href="fr/basics-game.html" lang="fr" hreflang="fr" data-language="fr">Français</a>
+      <a href="basics.html" aria-current="page">The basics</a>
+      <a href="puzzle.html">Puzzle</a>
+      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Studies <span class="count">8</span></button>
+    </nav>
+    <dialog class="boards" aria-labelledby="boards-title">
+      <div class="boards-top">
+        <h2 id="boards-title">Pairings</h2>
+        <button type="button" class="close">Close</button>
+      </div>
+      <label class="find">Find a study <input type="search" placeholder="tilt, rating, Lichess"></label>
+      <table class="pairings">
+        <thead><tr><th scope="col">Board</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How people play</th></tr>
+            <tr data-search="do players learn opening traps? how people play yes, when a video makes a trap famous. traps nobody made famous barely moved. eleven traps lichess and chess.com 2018 to 2025"><td class="board-no">1</td><td><a href="opening-traps.html">Do players learn opening traps?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is the game after a loss worse? how people play yes, by about 9 rating points, and 16 after three losses in a row. 972 players, 5 million games chess.com nov 2024 to oct 2026"><td class="board-no">2</td><td><a href="tilt.html">Is the game after a loss worse?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="do chess players get rusty? how people play yes, after a month or more away: about 28 points in the first ten games. a first sample showed none. 1,440 breaks of a month or more chess.com nov 2024 to oct 2026"><td class="board-no">3</td><td><a href="rust.html">Do chess players get rusty?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="is a rating peak real? how people play mostly: a third of a 200-point climb lasts, but the engine sees no better moves. 5,552 climbs by 787 players chess.com nov 2024 to oct 2026"><td class="board-no">4</td><td><a href="rating-peaks.html">Is a rating peak real?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How ratings work</th></tr>
+            <tr data-search="is a rating gap worth what the sites say? how ratings work no. the favourite scores less than the gap predicts, on both sites. 32 million lichess and 6 million chess.com games lichess and chess.com 2014 to 2026"><td class="board-no">5</td><td><a href="rating-gaps.html">Is a rating gap worth what the sites say?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="what do cheaters cost honest players? how ratings work almost no rating: about half a point at any moment. 648 players, every game of the month lichess and chess.com july 2026"><td class="board-no">6</td><td><a href="cheaters.html">What do cheaters cost honest players?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="do the sites hand out more points in some years? how ratings work chess.com does not. lichess adds a little to every win, by hand. 36.7 million lichess games, 12.1 million chess.com rating changes lichess and chess.com 2014 to 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Do the sites hand out more points in some years?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is a 1500 today worth a 1500 in 2014? how ratings work as far as the moves can tell, yes. 19,127 games re-scored with stockfish lichess and chess.com 2014 to 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>No study matches these words. Try a site, a year or a word from a question.</p>
+      <p class="legend-results">1-0 the answer is yes, 0-1 it is no, ½-½ it depends. <a href="./">The full pairings</a></p>
+    </dialog>
+    <!-- /studies-menu -->
+  </header>
+
+  <main class="page">
+    <div class="page-title">
+      <h1>How do you read a chess game?</h1>
+      <p class="lede">Every square has a name, so every move can be written in a few characters. Step through this four-move game and the rest of the page will make sense.</p>
+    </div>
+
+    <figure class="aside diagram" id="basics-board" tabindex="-1">
+      <figcaption class="note">Scholar's mate, the best-known trap in chess. Use the buttons, or click a move.</figcaption>
+    </figure>
+
+    <h2>The board and the moves</h2>
+    <p>Columns go from a to h, rows from 1 to 8. White always starts. A move gives the piece, then the square it lands on.</p>
+    <table class="plain signs">
+      <thead>
+        <tr><th scope="col">You see</th><th scope="col">It means</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">e4</th><td>a pawn goes to e4: pawns have no letter</td></tr>
+        <tr><th scope="row">Qh5</th><td>the queen goes to h5. K is the king, R a rook, B a bishop, N a knight</td></tr>
+        <tr><th scope="row">Qxf7</th><td>the queen captures on f7</td></tr>
+        <tr><th scope="row">3.Qh5</th><td>White's third move</td></tr>
+        <tr><th scope="row">3...Nf6</th><td>Black's third move</td></tr>
+        <tr><th scope="row">+ and #</th><td>check, then checkmate, which ends the game</td></tr>
+        <tr><th scope="row">? and ??</th><td>a mistake, then a blunder, a move that loses on the spot</td></tr>
+        <tr><th scope="row">! and !?</th><td>a strong move, then a daring one</td></tr>
+      </tbody>
+    </table>
+    <p>On the boards of this site, a small drawing of the piece replaces its letter.</p>
+
+    <h2>Openings, gambits and traps</h2>
+    <p>The first moves are called the <strong>opening</strong>. Players repeat the same ones again and again, so they have names: the Petrov Defence, the Englund Gambit.</p>
+    <p>A <strong>gambit</strong> gives something up early, often a pawn, to bring pieces out faster or to set a problem. A <strong>trap</strong> is a position where the obvious reply loses. The study on traps calls <strong>victim</strong> the player who has to find the right answer, and says they <strong>fall for it</strong> when they do not.</p>
+
+    <h2>Who is winning?</h2>
+    <p>The advantage is counted in pawns. A knight or a bishop is worth about three pawns, a rook five, a queen nine. "Two pawns up" means an advantage worth two pawns, even if no pawn was taken: a better position counts too.</p>
+
+    <h2>The engine as a judge</h2>
+    <p>An <strong>engine</strong> is a program that searches millions of positions. The best ones, like Stockfish, beat every human. The studies use it to judge moves: it says how good the position was before and after each one.</p>
+    <p><strong>Accuracy</strong> sums this up for a whole game. At 100, every move was as good as the engine's. It drops each time a move gives some of the advantage away. Moving more slowly helps, so accuracy is only compared between games with the same clock.</p>
+    <p>Accuracy and rating are different things. The rating looks only at results, accuracy only at moves. Some studies compare the two, to see whether a rising rating comes with better moves.</p>
+
+    <!-- pager -->
+    <nav class="pager" aria-label="More basics">
+      <a rel="prev" href="basics-sites.html"><span>Previous</span>How do chess.com and Lichess work?</a>
+      <a rel="next" href="basics-numbers.html"><span>Next</span>How do you read the numbers?</a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="site-foot">
+    <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
+    <p>Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
+  </footer>
+</body>
+</html>

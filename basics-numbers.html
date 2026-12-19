@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- language -->
+  <link rel="alternate" hreflang="en" href="https://menak49.github.io/chess-studies-site/basics-numbers.html">
+  <link rel="alternate" hreflang="fr" href="https://menak49.github.io/chess-studies-site/fr/basics-numbers.html">
+  <link rel="alternate" hreflang="x-default" href="https://menak49.github.io/chess-studies-site/basics-numbers.html">
+  <script src="assets/js/language.js" data-french="fr/basics-numbers.html"></script>
+  <!-- /language -->
+  <title>How do you read the numbers? | Chess studies</title>
+  <meta name="description" content="What a 95% interval is, why a hundred games prove little, and the usual ways a comparison goes wrong. With a calculator and a chart to read.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/menu.js"></script>
+  <script type="module" src="assets/js/basics-numbers.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Chess studies</a>
+    <!-- studies-menu -->
+    <nav class="head-links" aria-label="Site">
+      <a href="fr/basics-numbers.html" lang="fr" hreflang="fr" data-language="fr">Français</a>
+      <a href="basics.html" aria-current="page">The basics</a>
+      <a href="puzzle.html">Puzzle</a>
+      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Studies <span class="count">8</span></button>
+    </nav>
+    <dialog class="boards" aria-labelledby="boards-title">
+      <div class="boards-top">
+        <h2 id="boards-title">Pairings</h2>
+        <button type="button" class="close">Close</button>
+      </div>
+      <label class="find">Find a study <input type="search" placeholder="tilt, rating, Lichess"></label>
+      <table class="pairings">
+        <thead><tr><th scope="col">Board</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How people play</th></tr>
+            <tr data-search="do players learn opening traps? how people play yes, when a video makes a trap famous. traps nobody made famous barely moved. eleven traps lichess and chess.com 2018 to 2025"><td class="board-no">1</td><td><a href="opening-traps.html">Do players learn opening traps?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is the game after a loss worse? how people play yes, by about 9 rating points, and 16 after three losses in a row. 972 players, 5 million games chess.com nov 2024 to oct 2026"><td class="board-no">2</td><td><a href="tilt.html">Is the game after a loss worse?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="do chess players get rusty? how people play yes, after a month or more away: about 28 points in the first ten games. a first sample showed none. 1,440 breaks of a month or more chess.com nov 2024 to oct 2026"><td class="board-no">3</td><td><a href="rust.html">Do chess players get rusty?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="is a rating peak real? how people play mostly: a third of a 200-point climb lasts, but the engine sees no better moves. 5,552 climbs by 787 players chess.com nov 2024 to oct 2026"><td class="board-no">4</td><td><a href="rating-peaks.html">Is a rating peak real?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How ratings work</th></tr>
+            <tr data-search="is a rating gap worth what the sites say? how ratings work no. the favourite scores less than the gap predicts, on both sites. 32 million lichess and 6 million chess.com games lichess and chess.com 2014 to 2026"><td class="board-no">5</td><td><a href="rating-gaps.html">Is a rating gap worth what the sites say?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="what do cheaters cost honest players? how ratings work almost no rating: about half a point at any moment. 648 players, every game of the month lichess and chess.com july 2026"><td class="board-no">6</td><td><a href="cheaters.html">What do cheaters cost honest players?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="do the sites hand out more points in some years? how ratings work chess.com does not. lichess adds a little to every win, by hand. 36.7 million lichess games, 12.1 million chess.com rating changes lichess and chess.com 2014 to 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Do the sites hand out more points in some years?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is a 1500 today worth a 1500 in 2014? how ratings work as far as the moves can tell, yes. 19,127 games re-scored with stockfish lichess and chess.com 2014 to 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>No study matches these words. Try a site, a year or a word from a question.</p>
+      <p class="legend-results">1-0 the answer is yes, 0-1 it is no, ½-½ it depends. <a href="./">The full pairings</a></p>
+    </dialog>
+    <!-- /studies-menu -->
+  </header>
+
+  <main class="page">
+    <div class="page-title">
+      <h1>How do you read the numbers?</h1>
+      <p class="lede">A study never sees every game, and luck is in all of them. So each result comes with a range, and with the reasons it could be wrong. Here is how to read both.</p>
+    </div>
+
+    <form class="aside scoresheet ledger" id="luck-sheet" aria-label="Luck and the number of games">
+      <table>
+        <caption>Two players of exactly equal strength. How far can luck alone push one of them?</caption>
+        <tbody>
+          <tr><th scope="row">Lowest likely score</th><td class="result" data-cell="low"></td></tr>
+          <tr><th scope="row">Highest likely score</th><td class="result" data-cell="high"></td></tr>
+          <tr><th scope="row">In rating points, up or down</th><td class="result" data-cell="points"></td></tr>
+        </tbody>
+      </table>
+      <fieldset class="choice compact">
+        <legend>Games played</legend>
+        <label><input type="radio" name="games" value="20"><span>20</span></label>
+        <label><input type="radio" name="games" value="100" checked><span>100</span></label>
+        <label><input type="radio" name="games" value="1000"><span>1,000</span></label>
+        <label><input type="radio" name="games" value="10000"><span>10,000</span></label>
+      </fieldset>
+      <p class="verdict" aria-live="polite"></p>
+    </form>
+
+    <h2>Why so many games?</h2>
+    <p>Toss a coin 10 times and you may well get 7 heads. Toss it 10,000 times and you will be very close to half. Chess results work the same way. Over a few games luck hides everything; over millions, a difference of a few points shows.</p>
+    <p>The effects in these studies are small. Losing a game costs about 9 rating points in the next one, which is a little over 1 point of score in 100 games. Nobody could see that in their own games.</p>
+
+    <h2>The 95% interval</h2>
+    <p>The games a study looked at are its <strong>sample</strong>. Another sample would give a slightly different number. The <strong>95% interval</strong> is the range that allows for this: if the study were done again and again, about 95 such ranges out of 100 would contain the true value.</p>
+    <p>On the charts, the dot is the estimate and the line its interval. The vertical line at zero means "no difference".</p>
+
+    <section class="figure wide" id="chart-example" aria-labelledby="example-title">
+      <h3 id="example-title">An example: the game after a loss, against the game after a win</h3>
+      <p class="sub">Rating points, from the study on tilt.</p>
+    </section>
+
+    <ul>
+      <li><strong>The first line stays away from zero.</strong> Luck alone is a poor explanation: the effect is there.</li>
+      <li><strong>The second line crosses zero.</strong> The effect may be gone, or be too small to see. That is not proof that it is zero.</li>
+    </ul>
+
+    <h2>Points and percentages</h2>
+    <p>Near an even match, <strong>1 point of score in 100 games is worth about 7 rating points</strong>. That is how the studies turn results into rating points. When a share goes from 27% to 16%, it has dropped by 11 <strong>points of percentage</strong>, not by 11%.</p>
+
+    <h2>Comparing like with like</h2>
+    <p>Most mistakes come from comparing two groups that differ in more than one way. The studies try to avoid three of them:</p>
+    <ul>
+      <li><strong>Different players.</strong> People who take a break may not be like those who carry on. So each one is compared with similar players, called <strong>controls</strong>.</li>
+      <li><strong>Survivors.</strong> If you only look at people still playing today, those who gave up are missing, and they may be the ones who did badly.</li>
+      <li><strong>Picking the peak.</strong> If you choose the moment when a rating is highest, it can only look worse afterwards, even if nothing has changed.</li>
+    </ul>
+    <p>Two things that happen together are not always cause and effect either. Players who climb play more games: that may be why they climb, or winning may make them want to play on.</p>
+
+    <h2>How sure is a study?</h2>
+    <p>Each one ends with its limits, and the pairings on the home page give the main objection next to each answer. Read them: an interval only covers luck, never a wrong method. One study here found the opposite of its first version, and says so.</p>
+
+    <!-- pager -->
+    <nav class="pager" aria-label="More basics">
+      <a rel="prev" href="basics-game.html"><span>Previous</span>How do you read a chess game?</a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="site-foot">
+    <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
+    <p>Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
+  </footer>
+</body>
+</html>

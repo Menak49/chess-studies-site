@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- language -->
+  <link rel="alternate" hreflang="en" href="https://menak49.github.io/chess-studies-site/rust.html">
+  <link rel="alternate" hreflang="fr" href="https://menak49.github.io/chess-studies-site/fr/rust.html">
+  <link rel="alternate" hreflang="x-default" href="https://menak49.github.io/chess-studies-site/rust.html">
+  <script src="../assets/js/language.js"></script>
+  <!-- /language -->
+  <title>Les joueurs d'échecs rouillent-ils ? | Études d'échecs</title>
+  <meta name="description" content="Après un mois ou plus loin de chess.com, on joue environ 28 points de classement sous des joueurs comparables pendant les dix premières parties, et l'effet s'efface lentement. Un premier échantillon disait le contraire.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script type="module" src="../assets/js/menu.js"></script>
+  <script type="module" src="../assets/js/rust.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Études d'échecs</a>
+    <!-- studies-menu -->
+    <nav class="head-links" aria-label="Site">
+      <a href="../rust.html" lang="en" hreflang="en" data-language="en">English</a>
+      <a href="basics.html">Les bases</a>
+      <a href="puzzle.html">Puzzle</a>
+      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Études <span class="count">8</span></button>
+    </nav>
+    <dialog class="boards" aria-labelledby="boards-title">
+      <div class="boards-top">
+        <h2 id="boards-title">Appariements</h2>
+        <button type="button" class="close">Fermer</button>
+      </div>
+      <label class="find">Trouver une étude <input type="search" placeholder="tilt, classement, Lichess"></label>
+      <table class="pairings">
+        <thead><tr><th scope="col">Échiquier</th><th scope="col">Question</th><th scope="col">Résultat</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">Comment on joue</th></tr>
+            <tr data-search="les joueurs apprennent-ils les pièges d&#x27;ouverture ? comment on joue oui, quand une vidéo rend un piège célèbre. les autres pièges n&#x27;ont presque pas bougé. onze pièges lichess et chess.com 2018 à 2025"><td class="board-no">1</td><td><a href="opening-traps.html">Les joueurs apprennent-ils les pièges d'ouverture ?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="joue-t-on moins bien après une défaite ? comment on joue oui, d&#x27;environ 9 points de classement, et 16 après trois défaites de suite. 972 joueurs, 5 millions de parties chess.com nov. 2024 à oct. 2026"><td class="board-no">2</td><td><a href="tilt.html">Joue-t-on moins bien après une défaite ?</a></td><td class="res">1-0</td></tr>
+            <tr class="current" data-search="les joueurs d&#x27;échecs rouillent-ils ? comment on joue oui, après un mois d&#x27;absence ou plus : environ 28 points sur les dix premières parties. un premier échantillon ne montrait rien. 1 440 pauses d&#x27;un mois ou plus chess.com nov. 2024 à oct. 2026"><td class="board-no">3</td><td><a href="rust.html" aria-current="page">Les joueurs d'échecs rouillent-ils ?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="un pic de classement est-il réel ? comment on joue en grande partie : un tiers d&#x27;une montée de 200 points dure, mais le moteur ne voit pas de meilleurs coups. 5 552 montées de 787 joueurs chess.com nov. 2024 à oct. 2026"><td class="board-no">4</td><td><a href="rating-peaks.html">Un pic de classement est-il réel ?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">Comment marchent les classements</th></tr>
+            <tr data-search="un écart de classement vaut-il ce que disent les sites ? comment marchent les classements non. le favori marque moins que l&#x27;écart ne le prévoit, sur les deux sites. 32 millions de parties lichess et 6 millions chess.com lichess et chess.com 2014 à 2026"><td class="board-no">5</td><td><a href="rating-gaps.html">Un écart de classement vaut-il ce que disent les sites ?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="que coûtent les tricheurs aux joueurs honnêtes ? comment marchent les classements presque rien au classement : environ un demi-point à tout moment. 648 joueurs, toutes leurs parties du mois lichess et chess.com juillet 2026"><td class="board-no">6</td><td><a href="cheaters.html">Que coûtent les tricheurs aux joueurs honnêtes ?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="les sites donnent-ils plus de points certaines années ? comment marchent les classements chess.com, non. lichess ajoute un peu à chaque victoire, à la main. 36,7 millions de parties lichess, 12,1 millions de variations chess.com lichess et chess.com 2014 à 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Les sites donnent-ils plus de points certaines années ?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="un 1500 d&#x27;aujourd&#x27;hui vaut-il un 1500 de 2014 ? comment marchent les classements autant que les coups permettent d&#x27;en juger, oui. 19 127 parties réévaluées par stockfish lichess et chess.com 2014 à 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Un 1500 d'aujourd'hui vaut-il un 1500 de 2014 ?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>Aucune étude ne contient ces mots. Essayez un site, une année ou un mot d'une question.</p>
+      <p class="legend-results">1-0 la réponse est oui, 0-1 c'est non, ½-½ ça dépend. <a href="./">Tous les appariements</a></p>
+    </dialog>
+    <!-- /studies-menu -->
+  </header>
+
+  <main class="page">
+    <!-- game-header -->
+    <dl class="game-header wide" aria-label="L'étude comme une partie">
+      <div><dt>Parties</dt><dd>1 440 pauses d'un mois ou plus</dd></div>
+      <div><dt>Site</dt><dd>chess.com</dd></div>
+      <div><dt>Date</dt><dd>Nov. 2024 à oct. 2026</dd></div>
+      <div><dt>Échiquier</dt><dd>3, comment on joue</dd></div>
+      <div><dt>Résultat</dt><dd class="res">1-0</dd></div>
+      <div class="white"><dt>Blancs, la question</dt><dd>Les joueurs d'échecs rouillent-ils ?</dd></div>
+      <div class="black"><dt>Noirs, l'objection</dt><dd>Les joueurs qui ne sont jamais revenus manquent.</dd></div>
+    </dl>
+    <p class="before wide">Vous débutez ? À lire d'abord : <a href="basics-rating.html">le classement Elo</a>, <a href="basics-numbers.html">lire les chiffres</a>.</p>
+    <!-- /game-header -->
+    <div class="page-title">
+      <h1>Les joueurs d'échecs rouillent-ils ?</h1>
+      <p class="lede">Oui, après un mois d'absence ou plus : environ 28 points de classement sous des joueurs comparables sur les dix premières parties, et l'effet s'efface lentement. Mais un premier échantillon de pauses ne montrait aucune rouille, et nous ne savons pas pourquoi. chess.com, novembre 2024 à octobre 2026.</p>
+    </div>
+
+    <form class="aside scoresheet" id="return-sheet" aria-label="Parties après une pause">
+      <table>
+        <caption>Les parties après une pause, comparées à des joueurs qui n'ont arrêté qu'une nuit ou deux. Points de classement.</caption>
+        <thead>
+          <tr><th scope="col">Parties 1 à 10</th><th scope="col">11 à 50</th><th scope="col">51 à 100</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="result cost">&minus;28</td><td class="result cost">&minus;18</td><td class="result cost">&minus;17</td></tr>
+        </tbody>
+      </table>
+      <fieldset class="choice">
+        <legend>Durée de la pause</legend>
+        <label><input type="radio" name="length" value="30 days or more" checked><span>30 jours ou plus</span></label>
+        <label><input type="radio" name="length" value="30-89 days"><span>30 à 89</span></label>
+        <label><input type="radio" name="length" value="90 days or more"><span>90 ou plus</span></label>
+      </fieldset>
+      <p class="verdict" aria-live="polite"></p>
+    </form>
+
+    <h2>Ce que nous avons trouvé</h2>
+    <ul>
+      <li>Après un mois d'absence ou plus, on joue environ <strong>28 points de classement</strong> sous des joueurs comparables qui n'ont arrêté qu'une nuit ou deux, sur les dix premières parties. Il reste 17 points après cent parties.</li>
+      <li>Une pause plus longue n'est pas pire. Après 90 jours ou plus, les dix premières parties coûtent les mêmes 28 points.</li>
+      <li>Un premier échantillon, plus petit, ne montrait aucune rouille. Le hasard l'explique mal et aucune de nos vérifications n'en rend compte. La rouille est probable ; son ampleur est moins certaine que ne le disent les intervalles.</li>
+      <li>Une pause coûte les progrès qu'on aurait faits. Un à trois mois après le retour, les joueurs sont 26 points derrière des joueurs comparables qui ont continué.</li>
+      <li>La gestion du temps rouille aussi : 10 % de temps en plus par coup sur les dix premières parties, et environ 3 défaites au temps de plus pour 100 parties.</li>
+      <li>Après 90 jours d'absence, chess.com fait bouger le classement environ deux fois plus vite à la première partie.</li>
+    </ul>
+
+    <h2>Comment c'est mesuré</h2>
+    <p>Une pause est une période sans aucune partie en direct sur chess.com, classée ou non, après laquelle le joueur revient dans la même cadence. Deux échantillons ont été tirés, tous deux de novembre 2024 à octobre 2026.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col"></th><th scope="col">Premier échantillon</th><th scope="col">Deuxième échantillon</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Joueurs</th><td>972, actifs à l'automne 2026</td><td>4 000 de leurs adversaires</td></tr>
+        <tr><th scope="row">Pauses de 30 jours ou plus</th><td>331</td><td>1 109</td></tr>
+        <tr><th scope="row">Pauses de 90 jours ou plus</th><td>84</td><td>467</td></tr>
+      </tbody>
+    </table>
+    <p>Le premier échantillon ne pouvait contenir que des joueurs encore actifs à l'automne 2026, donc personne qui serait revenu, aurait mal joué et abandonné. Le second a été tiré pour corriger cela et resserrer les intervalles. Ses questions, sa taille et son code ont été fixés avant ses résultats.</p>
+    <p>Chaque pause est comparée à jusqu'à cinq autres joueurs lors d'un arrêt ordinaire de 12 heures à 3 jours : même cadence, même niveau habituel, à peu près autant de parties, vers la même date, et un classement aussi éloigné de leur niveau habituel au moment de l'arrêt. Chaque partie est jugée par rapport au niveau habituel du joueur <strong>avant</strong> la pause, qui reste fixe. Sinon, un joueur revenu plus faible semblerait remis dès que son classement aurait baissé.</p>
+
+    <h2>Les premières parties du retour</h2>
+    <p>C'est la forme que devrait avoir la rouille : un départ bas, puis une lente remontée. 28 points font environ 4 points de score sur 100 parties. Un joueur le ressentirait comme quelques défaites de plus, pas comme un autre niveau.</p>
+
+    <section class="figure wide" id="chart-return" aria-labelledby="return-title">
+      <h3 id="return-title">Niveau de jeu après une pause de 30 jours ou plus, selon les parties jouées depuis le retour</h3>
+      <p class="sub">Points de classement, par rapport à des joueurs comparables après un arrêt ordinaire. Les points sont les estimations, les traits leur intervalle à 95 %.</p>
+    </section>
+
+    <p>Sur les dix premières parties, la perte est proche dans toutes les cadences : 25 points en bullet, 32 en blitz, 24 en rapide. Les joueurs sous 1000 perdent le plus, 56 points.</p>
+
+    <h2>Deux échantillons, deux réponses</h2>
+    <p>Les deux échantillons diffèrent de 42 points sur les dix premières parties, et s'accordent ensuite. Nous avons cherché ce qui pouvait l'expliquer, une fois les deux résultats connus :</p>
+    <ul>
+      <li><strong>Le calcul est le même.</strong> Le code du deuxième échantillon trouve +17 sur le premier.</li>
+      <li><strong>Ce n'est pas le volume de jeu.</strong> Le deuxième échantillon montre une perte à tous les volumes.</li>
+      <li><strong>Autant qu'on puisse en juger, ce n'est pas la façon dont les premiers joueurs ont été choisis.</strong> Appliquer la même sélection au deuxième échantillon, sur l'activité à l'automne 2026, laisse encore une perte de 24 points.</li>
+    </ul>
+    <p>Reste le hasard, ou quelque chose qui nous a échappé. Nous faisons davantage confiance au deuxième échantillon : il a trois fois plus de pauses, ses joueurs n'ont pas été choisis sur ce qu'ils ont fait ensuite, et il a été conçu pour trancher cette question.</p>
+
+    <h2>Les retours sont inégaux</h2>
+    <p>Même avec un millier de pauses, l'intervalle sur les dix premières parties est de &plusmn;13 points. Un retour est bien moins prévisible qu'un jour d'échecs ordinaire.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">Dix premières parties, points de classement</th><th scope="col">Après 30 jours ou plus</th><th scope="col">Après un arrêt ordinaire</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Dispersion du niveau de jeu (écart-type)</th><td>180</td><td>138</td></tr>
+        <tr><th scope="row">due au hasard de dix parties, au plus</th><td>115</td><td>112</td></tr>
+        <tr><th scope="row">due aux différences entre joueurs, au moins</th><td>139</td><td>80</td></tr>
+        <tr><th scope="row">Dispersion de la variation du classement</th><td>46</td><td>26</td></tr>
+      </tbody>
+    </table>
+    <p>Certains joueurs reviennent bien plus faibles, d'autres aussi forts qu'avant, quelques-uns plus forts, et leur classement varie presque deux fois plus que d'habitude. Diviser l'intervalle par deux demanderait environ 16 000 joueurs.</p>
+
+    <h2>Où finit le classement</h2>
+    <p>Un à trois mois après le retour, les joueurs partis ont à peu près retrouvé leur ancien niveau. Ceux qui ont continué ont progressé entre-temps : les joueurs de comparaison ont joué 722 parties en moyenne pendant une pause d'un mois ou plus.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">Classement 30 à 90 jours après le retour, par rapport à l'ancien niveau</th><th scope="col">Partis</th><th scope="col">Ont continué</th><th scope="col">Écart</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Deuxième échantillon, 30 jours ou plus</th><td>+6</td><td>+32</td><td>&minus;26 (&minus;39 à &minus;12)</td></tr>
+        <tr><th scope="row">Premier échantillon, 30 jours ou plus</th><td>+39</td><td>+78</td><td>&minus;39 (&minus;67 à &minus;13)</td></tr>
+      </tbody>
+    </table>
+    <p>Ici les deux échantillons s'accordent. Cette partie est moins solide que celle sur les premières parties, car un joueur qui progresse a moins de raisons de s'arrêter. Pourtant, ceux qui ont fait une pause ne progressaient pas plus lentement avant.</p>
+
+    <h2>La gestion du temps rouille aussi</h2>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">Dix premières parties du retour, après 30 jours ou plus</th><th scope="col">Deuxième échantillon</th><th scope="col">Premier échantillon</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Temps utilisé par coup</th><td>+10 % (8 à 12)</td><td>+7 % (4 à 11)</td></tr>
+        <tr><th scope="row">Défaites au temps, pour 100 parties</th><td>+2,7 (1,6 à 4,3)</td><td>+2,1 (0,0 à 4,5)</td></tr>
+      </tbody>
+    </table>
+    <p>Les joueurs qui reviennent réfléchissent plus longtemps et tombent plus souvent à court de temps. Quelques défaites au temps en plus valent au plus 2 ou 3 points de score sur 100 parties : elles peuvent donc former une bonne partie de la rouille.</p>
+
+    <h2>chess.com fait bouger plus vite le classement de ceux qui reviennent</h2>
+    <p>Entre joueurs réguliers, chess.com fait bouger le classement de 16 &times; (score &minus; score attendu) : une victoire contre un adversaire de même niveau vaut donc 8 points. Après une longue pause le multiplicateur est plus élevé, car le site est moins sûr d'un classement qui n'a pas servi.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">Multiplicateur (médiane)</th><th scope="col">Partie 1</th><th scope="col">2 à 3</th><th scope="col">4 à 6</th><th scope="col">7 à 10</th><th scope="col">11 à 20</th><th scope="col">21 à 40</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">7 à 29 jours d'absence</th><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td></tr>
+        <tr><th scope="row">30 à 89 jours d'absence</th><td>19</td><td>17</td><td>17</td><td>17</td><td>16</td><td>16</td></tr>
+        <tr><th scope="row">90 jours d'absence ou plus</th><td>34</td><td>27</td><td>25</td><td>22</td><td>19</td><td>16</td></tr>
+      </tbody>
+    </table>
+    <p>Après trois mois d'absence, une victoire vaut environ 17 points à la première partie, et une mauvaise soirée coûte d'autant plus. Un retour difficile paraît donc plus difficile encore. Cela ne change pas le niveau de jeu mesuré plus haut, qui est jugé par rapport au niveau d'avant la pause.</p>
+
+    <h2>Part-on parce qu'on perd ?</h2>
+    <p>Un peu, et seulement avant les pauses de moins d'un mois. La dernière partie avant une longue pause est perdue 53 % du temps, contre 51 % avant un arrêt ordinaire. Les longues pauses ressemblent plus à des vacances ou à des examens qu'à un abandon après une défaite.</p>
+
+    <h2>Comment le lire</h2>
+    <ul class="limits">
+      <li><strong>Deux échantillons, deux réponses sur les dix premières parties.</strong> Seul un troisième échantillon pourrait trancher sur l'ampleur.</li>
+      <li><strong>Ceux qui ne sont jamais revenus manquent,</strong> tout comme les retours après octobre 2026.</li>
+      <li><strong>Une pause sur chess.com n'est pas toujours une pause d'échecs.</strong> Ces joueurs ont pu jouer sur Lichess, sur un vrai échiquier ou résoudre des problèmes, ce qui cacherait une part de la rouille.</li>
+      <li><strong>Rien ici ne vaut pour une pause de plusieurs années.</strong> Les plus longues durent environ un an et demi.</li>
+      <li><strong>Des résultats seulement.</strong> Aucun moteur n'a été utilisé.</li>
+      <li><strong>De gros joueurs.</strong> La moitié du deuxième échantillon avait joué 275 parties ou plus dans les 90 jours avant la pause.</li>
+    </ul>
+
+    <p class="source">Le rapport complet, avec tous les tableaux et le code qui les a produits, est dans <a href="https://github.com/Menak49/chess-studies/tree/main/studies/rust">chess-studies sur GitHub</a>.</p>
+    <!-- pager -->
+    <nav class="pager" aria-label="Autres études">
+      <a rel="prev" href="tilt.html"><span>Échiquier précédent</span>Joue-t-on moins bien après une défaite ?</a>
+      <a rel="next" href="rating-peaks.html"><span>Échiquier suivant</span>Un pic de classement est-il réel ?</a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="site-foot">
+    <p>Par Thibault Delaby. Textes et figures sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> : vous pouvez les réutiliser en citant l'auteur avec un lien vers <a href="https://github.com/Menak49/chess-studies">le dépôt source</a>. Code sous licence MIT.</p>
+    <p>Parties de chess.com. Polices : Literata, Public Sans et Noto Sans Symbols 2, sous licence SIL Open Font.</p>
+  </footer>
+</body>
+</html>

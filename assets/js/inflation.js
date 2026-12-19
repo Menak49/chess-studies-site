@@ -1,12 +1,19 @@
 import { lineChart, numbersTable, signed } from "./charts.js";
+import { CADENCE_NAMES, count, fixed, french, loadData, percent, t } from "./text.js";
 
-const data = await (await fetch("data/points.json")).json();
-const CADENCES = [["bullet", "Bullet", "var(--g1)"], ["blitz", "Blitz", "var(--g2)"], ["rapid", "Rapid", "var(--g4)"]];
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const data = await loadData("points");
+const CADENCES = [
+  ["bullet", CADENCE_NAMES.bullet, "var(--g1)"],
+  ["blitz", CADENCE_NAMES.blitz, "var(--g2)"],
+  ["rapid", CADENCE_NAMES.rapid, "var(--g4)"],
+];
+const MONTHS = french
+  ? ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+  : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const monthLabel = (m) => `${MONTHS[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}`;
-const percent = (ratio, d = 1) => {
+const added = (ratio, d = 1) => {
   const v = (ratio - 1) * 100;
-  return Math.abs(v) < 0.05 ? "0%" : `${signed(v, d)}%`;
+  return Math.abs(v) < 0.05 ? percent(0) : percent(signed(v, d));
 };
 
 // The win sheet: one win against an equal opponent, in a chosen year and cadence.
@@ -29,14 +36,16 @@ function showWin() {
     cells.lichess[0].textContent = signed(lichess.win, 1);
     cells.lichess[1].textContent = signed(-lichess.win / lichess.ratio, 1);
   } else {
-    cells.lichess.forEach((td) => { td.textContent = "none"; });
+    cells.lichess.forEach((td) => { td.textContent = t("none", "aucun"); });
   }
   cells.chesscom[0].textContent = signed(chesscom.k / 2, 1);
   cells.chesscom[1].textContent = signed(-chesscom.k / 2, 1);
-  const name = cadence;
   verdict.innerHTML = lichess
-    ? `In ${year}, a Lichess ${name} win between settled players of equal rating brought <strong>${lichess.win.toFixed(1)} points</strong>. The regulator added <strong>${percent(lichess.ratio)}</strong> to the winner's gain.`
-    : `Lichess had no rapid rating before 2018.`;
+    ? t(
+      `In ${year}, a Lichess ${cadence} win between settled players of equal rating brought <strong>${fixed(lichess.win, 1)} points</strong>. The regulator added <strong>${added(lichess.ratio)}</strong> to the winner's gain.`,
+      `En ${year}, sur Lichess en ${CADENCE_NAMES[cadence].toLowerCase()}, une victoire entre joueurs établis de même classement rapportait <strong>${fixed(lichess.win, 1)} points</strong>. Effet du régulateur sur le gain du vainqueur : <strong>${added(lichess.ratio)}</strong>.`,
+    )
+    : t("Lichess had no rapid rating before 2018.", "Lichess n'avait pas de classement rapide avant 2018.");
 }
 
 sheet.addEventListener("input", showWin);
@@ -56,24 +65,24 @@ lineChart(regulator, {
   yMin: 0.99,
   yMax: 1.09,
   yTicks: [1.0, 1.02, 1.04, 1.06, 1.08],
-  format: (v, d = 0) => percent(v, d),
-  step: "month",
-  missing: "no rapid pool",
+  format: (v, d = 0) => added(v, d),
+  step: t("month", "mois"),
+  missing: t("no rapid pool", "pas de classement rapide"),
   events: [
-    { x: 2016 + 6.5 / 12, label: "First regulator removed" },
-    { x: 2025 + 3.5 / 12, label: "Factors written in the code", anchor: "end" },
+    { x: 2016 + 6.5 / 12, label: t("First regulator removed", "Premier régulateur retiré") },
+    { x: 2025 + 3.5 / 12, label: t("Factors written in the code", "Facteurs écrits dans le code"), anchor: "end" },
   ],
-  ariaLabel: "What Lichess adds to the winner's gain between settled players of equal rating, month by month from 2014 to 2026, by cadence",
+  ariaLabel: t("What Lichess adds to the winner's gain between settled players of equal rating, month by month from 2014 to 2026, by cadence", "Ce que Lichess ajoute au gain du vainqueur entre joueurs établis de même classement, mois par mois de 2014 à 2026, par cadence"),
 });
 const months = data.regulator.blitz.map((p) => p.month);
 numbersTable(
   regulator,
-  ["Month", ...CADENCES.map(([, name]) => name)],
+  [t("Month", "Mois"), ...CADENCES.map(([, name]) => name)],
   months.map((m) => [
     monthLabel(m),
     ...CADENCES.map(([cadence]) => {
       const p = data.regulator[cadence].find((q) => q.month === m);
-      return p ? percent(p.y, 1) : "no rapid pool";
+      return p ? added(p.y, 1) : t("no rapid pool", "pas de classement rapide");
     }),
   ]),
 );
@@ -85,7 +94,7 @@ const newcomerSeries = CADENCES.map(([cadence, name, color]) => ({
   color,
   points: data.newcomers
     .filter((r) => r.cadence === cadence)
-    .map((r) => ({ x: r.year, y: r.median, lo: null, hi: null, label: `Joined in ${r.year}`, accounts: r.accounts })),
+    .map((r) => ({ x: r.year, y: r.median, lo: null, hi: null, label: `${t("Joined in", "Inscrits en")} ${r.year}`, accounts: r.accounts })),
 }));
 lineChart(starts, {
   series: newcomerSeries,
@@ -93,18 +102,18 @@ lineChart(starts, {
   yMin: 500,
   yMax: 1300,
   yTicks: [600, 800, 1000, 1200],
-  format: (v) => Math.round(v).toLocaleString("en"),
-  step: "year",
-  ariaLabel: "Median rating of a chess.com newcomer's first opponent, by year joined and cadence",
+  format: (v) => count(Math.round(v)),
+  step: t("year", "année"),
+  ariaLabel: t("Median rating of a chess.com newcomer's first opponent, by year joined and cadence", "Classement médian du premier adversaire d'un nouveau joueur de chess.com, par année d'inscription et cadence"),
 });
 numbersTable(
   starts,
-  ["Joined in", ...CADENCES.map(([, name]) => name)],
+  [t("Joined in", "Inscrits en"), ...CADENCES.map(([, name]) => name)],
   [...new Set(data.newcomers.map((r) => r.year))].sort().map((year) => [
     String(year),
     ...newcomerSeries.map((s) => {
       const q = s.points.find((p) => p.x === year);
-      return q ? `${Math.round(q.y)} (${q.accounts} accounts)` : "none";
+      return q ? `${Math.round(q.y)} (${q.accounts} ${t("accounts", "comptes")})` : t("none", "aucun");
     }),
   ]),
 );

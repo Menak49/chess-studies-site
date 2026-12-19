@@ -36,11 +36,14 @@ Symbols 2 for pieces and figurines (piece letters in moves are figurines).
 - Tables in the text quote the report; charts and the margin pieces read
   `data/`.
 - The studies are a tournament. The home page is the pairings: board, White
-  (the question), result, Black (the games), site and date. The result reads
+  (the question), result, Black (the best objection to the answer), site and date. The result reads
   like a game: 1-0 the answer is yes, 0-1 it is no, ½-½ it depends. Each study
-  opens with the seven tags of a game (Event, Site, Date, Board, White, Black,
-  Result). The menu is the same pairings in a dialog that can be searched, so
+  opens with the seven tags of a game (Games in place of Event, Site, Date,
+  Board, White, Black, Result). The menu is the same pairings in a dialog that can be searched, so
   it holds any number of studies.
+- The basics are for someone who knows nothing about chess. Each page has one
+  thing to try in the margin, and a study links only to the basics it needs.
 - The puzzle scores like a tournament: a right guess is a won game, 1, a wrong
   one a lost game, 0, in red like any loss. Choices follow each answer, so a
-  "yes, but only when" is never marked wrong for "yes".
+  "yes, but only when" is never marked wrong for "yes". They are alike in length
+  and tone, and the right one changes place.

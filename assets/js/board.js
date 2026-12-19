@@ -1,5 +1,7 @@
 // A printed chess diagram, and a line of moves you can step through.
 
+import { french, t } from "./text.js";
+
 const GLYPHS = {
   K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙",
   k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟",
@@ -29,8 +31,13 @@ function squaresOf(boardFen) {
 }
 
 const PIECE_NAMES = { k: "king", q: "queen", r: "rook", b: "bishop", n: "knight", p: "pawn" };
+const FRENCH_PIECES = {
+  K: "roi blanc", Q: "dame blanche", R: "tour blanche", B: "fou blanc", N: "cavalier blanc", P: "pion blanc",
+  k: "roi noir", q: "dame noire", r: "tour noire", b: "fou noir", n: "cavalier noir", p: "pion noir",
+};
 
 function pieceLabel(piece) {
+  if (french) return FRENCH_PIECES[piece];
   const colour = piece === piece.toUpperCase() ? "White" : "Black";
   return `${colour} ${PIECE_NAMES[piece.toLowerCase()]}`;
 }
@@ -110,7 +117,7 @@ function drawPosition(board, boardFen, { from = null, to = null, fell = false, a
     }
     board.append(cell);
   }
-  board.setAttribute("aria-label", `Board: ${described.join(", ")}.`);
+  board.setAttribute("aria-label", `${t("Board:", "Échiquier :")} ${described.join(", ")}.`);
 }
 
 /** A still diagram of one position. */
@@ -131,7 +138,7 @@ export function steppedDiagram(figure, plies, { start = 0, notes = {} } = {}) {
 
   const list = document.createElement("ol");
   list.className = "moves";
-  list.setAttribute("aria-label", "Moves");
+  list.setAttribute("aria-label", t("Moves", "Coups"));
   const buttons = [];
   for (let ply = 1; ply <= last; ply += 1) {
     const item = document.createElement("li");
@@ -162,10 +169,10 @@ export function steppedDiagram(figure, plies, { start = 0, notes = {} } = {}) {
     stepper.append(button);
     return button;
   };
-  const first = make("Start", () => 0);
-  const back = make("Back", () => Math.max(0, current - 1));
-  const next = make("Next move", () => Math.min(last, current + 1));
-  const end = make("End", () => last);
+  const first = make(t("Start", "Début"), () => 0);
+  const back = make(t("Back", "Retour"), () => Math.max(0, current - 1));
+  const next = make(t("Next move", "Coup suivant"), () => Math.min(last, current + 1));
+  const end = make(t("End", "Fin"), () => last);
 
   const comment = document.createElement("p");
   comment.className = "comment";

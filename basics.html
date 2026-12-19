@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- language -->
+  <link rel="alternate" hreflang="en" href="https://menak49.github.io/chess-studies-site/basics.html">
+  <link rel="alternate" hreflang="fr" href="https://menak49.github.io/chess-studies-site/fr/basics.html">
+  <link rel="alternate" hreflang="x-default" href="https://menak49.github.io/chess-studies-site/basics.html">
+  <script src="assets/js/language.js" data-french="fr/basics.html"></script>
+  <!-- /language -->
+  <title>The basics | Chess studies</title>
+  <meta name="description" content="What you need to know before reading the studies: what a rating is, how chess.com and Lichess work, how to read a game and how to read the numbers. No chess knowledge needed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/menu.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Chess studies</a>
+    <!-- studies-menu -->
+    <nav class="head-links" aria-label="Site">
+      <a href="fr/basics.html" lang="fr" hreflang="fr" data-language="fr">Français</a>
+      <a href="basics.html" aria-current="page">The basics</a>
+      <a href="puzzle.html">Puzzle</a>
+      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Studies <span class="count">8</span></button>
+    </nav>
+    <dialog class="boards" aria-labelledby="boards-title">
+      <div class="boards-top">
+        <h2 id="boards-title">Pairings</h2>
+        <button type="button" class="close">Close</button>
+      </div>
+      <label class="find">Find a study <input type="search" placeholder="tilt, rating, Lichess"></label>
+      <table class="pairings">
+        <thead><tr><th scope="col">Board</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How people play</th></tr>
+            <tr data-search="do players learn opening traps? how people play yes, when a video makes a trap famous. traps nobody made famous barely moved. eleven traps lichess and chess.com 2018 to 2025"><td class="board-no">1</td><td><a href="opening-traps.html">Do players learn opening traps?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is the game after a loss worse? how people play yes, by about 9 rating points, and 16 after three losses in a row. 972 players, 5 million games chess.com nov 2024 to oct 2026"><td class="board-no">2</td><td><a href="tilt.html">Is the game after a loss worse?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="do chess players get rusty? how people play yes, after a month or more away: about 28 points in the first ten games. a first sample showed none. 1,440 breaks of a month or more chess.com nov 2024 to oct 2026"><td class="board-no">3</td><td><a href="rust.html">Do chess players get rusty?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="is a rating peak real? how people play mostly: a third of a 200-point climb lasts, but the engine sees no better moves. 5,552 climbs by 787 players chess.com nov 2024 to oct 2026"><td class="board-no">4</td><td><a href="rating-peaks.html">Is a rating peak real?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How ratings work</th></tr>
+            <tr data-search="is a rating gap worth what the sites say? how ratings work no. the favourite scores less than the gap predicts, on both sites. 32 million lichess and 6 million chess.com games lichess and chess.com 2014 to 2026"><td class="board-no">5</td><td><a href="rating-gaps.html">Is a rating gap worth what the sites say?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="what do cheaters cost honest players? how ratings work almost no rating: about half a point at any moment. 648 players, every game of the month lichess and chess.com july 2026"><td class="board-no">6</td><td><a href="cheaters.html">What do cheaters cost honest players?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="do the sites hand out more points in some years? how ratings work chess.com does not. lichess adds a little to every win, by hand. 36.7 million lichess games, 12.1 million chess.com rating changes lichess and chess.com 2014 to 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Do the sites hand out more points in some years?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is a 1500 today worth a 1500 in 2014? how ratings work as far as the moves can tell, yes. 19,127 games re-scored with stockfish lichess and chess.com 2014 to 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>No study matches these words. Try a site, a year or a word from a question.</p>
+      <p class="legend-results">1-0 the answer is yes, 0-1 it is no, ½-½ it depends. <a href="./">The full pairings</a></p>
+    </dialog>
+    <!-- /studies-menu -->
+  </header>
+
+  <main class="page">
+    <div class="page-title">
+      <h1>The basics</h1>
+      <p class="lede">What the studies take for granted, explained from zero. Four short pages, in any order, then a list of the words you will meet. You do not need to play chess to follow.</p>
+    </div>
+
+    <!-- guides -->
+    <ul class="guides">
+      <li>
+        <h2><a href="basics-rating.html">What is a rating?</a></h2>
+        <p>The Elo system: what the number predicts, how many points a win is worth, and what it does not say.</p>
+        <p class="facts">Helps with: <a href="./">every study</a></p>
+      </li>
+      <li>
+        <h2><a href="basics-sites.html">How do chess.com and Lichess work?</a></h2>
+        <p>The clock, bullet, blitz and rapid, and why one player has several ratings.</p>
+        <p class="facts">Helps with: <a href="rating-gaps.html">Is a rating gap worth what the sites say?</a> <a href="cheaters.html">What do cheaters cost honest players?</a> <a href="rating-inflation.html">Do the sites hand out more points in some years?</a> <a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></p>
+      </li>
+      <li>
+        <h2><a href="basics-game.html">How do you read a chess game?</a></h2>
+        <p>How moves are written, what a gambit and a trap are, and how an engine judges a move.</p>
+        <p class="facts">Helps with: <a href="opening-traps.html">Do players learn opening traps?</a> <a href="rating-peaks.html">Is a rating peak real?</a> <a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></p>
+      </li>
+      <li>
+        <h2><a href="basics-numbers.html">How do you read the numbers?</a></h2>
+        <p>Luck, samples and 95% intervals, and how a comparison can mislead.</p>
+        <p class="facts">Helps with: <a href="tilt.html">Is the game after a loss worse?</a> <a href="rust.html">Do chess players get rusty?</a> <a href="rating-peaks.html">Is a rating peak real?</a> <a href="rating-gaps.html">Is a rating gap worth what the sites say?</a></p>
+      </li>
+    </ul>
+    <!-- /guides -->
+
+    <h2>Words you will meet</h2>
+    <dl class="words">
+      <div><dt>Rating</dt><dd>A number that sums up a player's results. Higher is stronger. <a href="basics-rating.html">More</a></dd></div>
+      <div><dt>Rating points</dt><dd>The unit of a rating. A player 100 points above another is expected to score 64 out of 100 against them.</dd></div>
+      <div><dt>Score</dt><dd>A win is 1, a draw one half, a loss 0. Scoring 60% means 60 points out of 100 games.</dd></div>
+      <div><dt>Favourite</dt><dd>The higher-rated of the two players.</dd></div>
+      <div><dt>Cadence</dt><dd>How fast a game is played: bullet, blitz or rapid. <a href="basics-sites.html">More</a></dd></div>
+      <div><dt>Pool</dt><dd>The players who share one rating list, such as Lichess blitz. Each site has one per cadence.</dd></div>
+      <div><dt>Tilt</dt><dd>Playing worse because you have just lost.</dd></div>
+      <div><dt>Opening</dt><dd>The first moves of a game. Many have names. <a href="basics-game.html">More</a></dd></div>
+      <div><dt>Gambit</dt><dd>An opening that gives something up, often a pawn, to get something else.</dd></div>
+      <div><dt>Trap</dt><dd>A position where the natural reply loses.</dd></div>
+      <div><dt>Engine</dt><dd>A program that plays far better than any human and can judge every move. The studies use Stockfish.</dd></div>
+      <div><dt>Accuracy</dt><dd>How close a player's moves are to the engine's, on a scale that stops at 100.</dd></div>
+      <div><dt>Sample</dt><dd>The games or players a study looked at, out of all those that exist. <a href="basics-numbers.html">More</a></dd></div>
+      <div><dt>95% interval</dt><dd>The range where the true value probably is. Narrow means precise.</dd></div>
+      <div><dt>Median</dt><dd>The middle value: half are below, half above.</dd></div>
+    </dl>
+  </main>
+
+  <footer class="site-foot">
+    <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
+    <p>Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
+  </footer>
+</body>
+</html>

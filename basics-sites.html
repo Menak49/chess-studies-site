@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- language -->
+  <link rel="alternate" hreflang="en" href="https://menak49.github.io/chess-studies-site/basics-sites.html">
+  <link rel="alternate" hreflang="fr" href="https://menak49.github.io/chess-studies-site/fr/basics-sites.html">
+  <link rel="alternate" hreflang="x-default" href="https://menak49.github.io/chess-studies-site/basics-sites.html">
+  <script src="assets/js/language.js" data-french="fr/basics-sites.html"></script>
+  <!-- /language -->
+  <title>How do chess.com and Lichess work? | Chess studies</title>
+  <meta name="description" content="The two sites the studies use, what bullet, blitz and rapid mean, what 3+2 stands for, and why the same player has several ratings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/menu.js"></script>
+  <script type="module" src="assets/js/basics-sites.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Chess studies</a>
+    <!-- studies-menu -->
+    <nav class="head-links" aria-label="Site">
+      <a href="fr/basics-sites.html" lang="fr" hreflang="fr" data-language="fr">Français</a>
+      <a href="basics.html" aria-current="page">The basics</a>
+      <a href="puzzle.html">Puzzle</a>
+      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Studies <span class="count">8</span></button>
+    </nav>
+    <dialog class="boards" aria-labelledby="boards-title">
+      <div class="boards-top">
+        <h2 id="boards-title">Pairings</h2>
+        <button type="button" class="close">Close</button>
+      </div>
+      <label class="find">Find a study <input type="search" placeholder="tilt, rating, Lichess"></label>
+      <table class="pairings">
+        <thead><tr><th scope="col">Board</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How people play</th></tr>
+            <tr data-search="do players learn opening traps? how people play yes, when a video makes a trap famous. traps nobody made famous barely moved. eleven traps lichess and chess.com 2018 to 2025"><td class="board-no">1</td><td><a href="opening-traps.html">Do players learn opening traps?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is the game after a loss worse? how people play yes, by about 9 rating points, and 16 after three losses in a row. 972 players, 5 million games chess.com nov 2024 to oct 2026"><td class="board-no">2</td><td><a href="tilt.html">Is the game after a loss worse?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="do chess players get rusty? how people play yes, after a month or more away: about 28 points in the first ten games. a first sample showed none. 1,440 breaks of a month or more chess.com nov 2024 to oct 2026"><td class="board-no">3</td><td><a href="rust.html">Do chess players get rusty?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="is a rating peak real? how people play mostly: a third of a 200-point climb lasts, but the engine sees no better moves. 5,552 climbs by 787 players chess.com nov 2024 to oct 2026"><td class="board-no">4</td><td><a href="rating-peaks.html">Is a rating peak real?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How ratings work</th></tr>
+            <tr data-search="is a rating gap worth what the sites say? how ratings work no. the favourite scores less than the gap predicts, on both sites. 32 million lichess and 6 million chess.com games lichess and chess.com 2014 to 2026"><td class="board-no">5</td><td><a href="rating-gaps.html">Is a rating gap worth what the sites say?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="what do cheaters cost honest players? how ratings work almost no rating: about half a point at any moment. 648 players, every game of the month lichess and chess.com july 2026"><td class="board-no">6</td><td><a href="cheaters.html">What do cheaters cost honest players?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="do the sites hand out more points in some years? how ratings work chess.com does not. lichess adds a little to every win, by hand. 36.7 million lichess games, 12.1 million chess.com rating changes lichess and chess.com 2014 to 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Do the sites hand out more points in some years?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is a 1500 today worth a 1500 in 2014? how ratings work as far as the moves can tell, yes. 19,127 games re-scored with stockfish lichess and chess.com 2014 to 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>No study matches these words. Try a site, a year or a word from a question.</p>
+      <p class="legend-results">1-0 the answer is yes, 0-1 it is no, ½-½ it depends. <a href="./">The full pairings</a></p>
+    </dialog>
+    <!-- /studies-menu -->
+  </header>
+
+  <main class="page">
+    <div class="page-title">
+      <h1>How do chess.com and Lichess work?</h1>
+      <p class="lede">They are the two big sites where people play chess online. You press a button, the site finds you an opponent close to your rating, and the clock starts. How much time you get decides almost everything else.</p>
+    </div>
+
+    <form class="aside scoresheet ledger" id="clock-sheet" aria-label="Time on the clock">
+      <table>
+        <caption>Pick a clock, and see what each site calls it.</caption>
+        <tbody>
+          <tr><th scope="row">Each player starts with</th><td class="result" data-cell="start"></td></tr>
+          <tr><th scope="row">Added after each move</th><td class="result" data-cell="added"></td></tr>
+          <tr><th scope="row">On chess.com</th><td class="result" data-cell="chesscom"></td></tr>
+          <tr><th scope="row">On Lichess</th><td class="result" data-cell="lichess"></td></tr>
+        </tbody>
+      </table>
+      <fieldset class="choice compact">
+        <legend>Clock</legend>
+        <label><input type="radio" name="clock" value="1+0"><span>1+0</span></label>
+        <label><input type="radio" name="clock" value="3+0"><span>3+0</span></label>
+        <label><input type="radio" name="clock" value="3+2" checked><span>3+2</span></label>
+        <label><input type="radio" name="clock" value="5+5"><span>5+5</span></label>
+        <label><input type="radio" name="clock" value="10+0"><span>10+0</span></label>
+        <label><input type="radio" name="clock" value="15+10"><span>15+10</span></label>
+      </fieldset>
+      <p class="verdict" aria-live="polite"></p>
+    </form>
+
+    <h2>The clock</h2>
+    <p>Each player has their own clock, which runs only during their turn. If it reaches zero, they lose, whatever the position. This is called <strong>losing on time</strong>.</p>
+    <p>A clock is written with two numbers. <strong>3+2</strong> means 3 minutes each to start with, and 2 seconds added after every move. <strong>3+0</strong> means 3 minutes and nothing more.</p>
+
+    <h2>Bullet, blitz, rapid</h2>
+    <p>The sites sort games by speed. The studies call each speed a <strong>cadence</strong>. To compare clocks, count the starting time plus 40 times what each move adds.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">Time for each player</th><th scope="col">chess.com</th><th scope="col">Lichess</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Bullet</th><td>under 3 minutes</td><td>under 3 minutes</td></tr>
+        <tr><th scope="row">Blitz</th><td>3 to 10 minutes</td><td>3 to 8 minutes</td></tr>
+        <tr><th scope="row">Rapid</th><td>10 minutes or more</td><td>8 to 25 minutes</td></tr>
+      </tbody>
+    </table>
+    <p>The limits can change. Until September 2020, a 10-minute game was blitz on chess.com; since then it has been rapid. One of the studies got its first answer wrong because of that.</p>
+
+    <h2>One player, several ratings</h2>
+    <p>Each site keeps a separate rating for each cadence, because being fast and being deep are not the same skill. A list of players rated together is called a <strong>pool</strong>: chess.com blitz is one, Lichess blitz another.</p>
+    <p>Only <strong>rated</strong> games move a rating. Players can also choose casual games, which count for nothing.</p>
+
+    <h2>What differs between the two sites</h2>
+    <table class="plain compare">
+      <thead>
+        <tr><th scope="col"></th><th scope="col">chess.com</th><th scope="col">Lichess</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Run by</th><td>a company, with paid options</td><td>a non-profit, entirely free</td></tr>
+        <tr><th scope="row">A new player starts</th><td>at a level they choose</td><td>at 1500</td></tr>
+        <tr><th scope="row">A win between equals is worth</th><td>about 8 points</td><td>about 6 or 7 points</td></tr>
+        <tr><th scope="row">The same rapid player reads about</th><td>1200</td><td>1565</td></tr>
+        <tr><th scope="row">Games are published</th><td>player by player</td><td>all at once, every month</td></tr>
+      </tbody>
+    </table>
+    <p>So a rating means nothing without its site and its cadence. To go from one to another, use the <a href="rating-drift.html">converter</a>.</p>
+
+    <h2>Cheaters</h2>
+    <p>Cheating online mostly means copying the moves of an engine, a program far stronger than any human. The sites look for it and close the accounts they catch. They may then give back some of the points their opponents lost.</p>
+
+    <!-- pager -->
+    <nav class="pager" aria-label="More basics">
+      <a rel="prev" href="basics-rating.html"><span>Previous</span>What is a rating?</a>
+      <a rel="next" href="basics-game.html"><span>Next</span>How do you read a chess game?</a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="site-foot">
+    <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
+    <p>Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
+  </footer>
+</body>
+</html>
