@@ -1,7 +1,10 @@
+import { t } from "./text.js";
+
 // The puzzle: guess each answer before reading the study. A right answer is a
 // won game (1), a wrong one a lost game (0), written on the reader's scoresheet.
-// The score stays in this browser.
-const KEY = "chess-studies-puzzle";
+// The score stays in this browser. Change the key when the choices change: a saved
+// guess is the position of a choice.
+const KEY = "chess-studies-puzzle-2";
 
 function load() {
   try {
@@ -32,7 +35,7 @@ function paintPuzzle(puzzle) {
     button.toggleAttribute("data-picked", Boolean(entry) && button.dataset.guess === entry.guess);
   }
   if (entry) {
-    puzzle.querySelector(".verdict").textContent = entry.right ? "Right." : "Not this time.";
+    puzzle.querySelector(".verdict").textContent = entry.right ? t("Right.", "Exact.") : t("Not this time.", "Pas cette fois.");
   }
 }
 

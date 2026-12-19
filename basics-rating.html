@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- language -->
+  <link rel="alternate" hreflang="en" href="https://menak49.github.io/chess-studies-site/basics-rating.html">
+  <link rel="alternate" hreflang="fr" href="https://menak49.github.io/chess-studies-site/fr/basics-rating.html">
+  <link rel="alternate" hreflang="x-default" href="https://menak49.github.io/chess-studies-site/basics-rating.html">
+  <script src="assets/js/language.js" data-french="fr/basics-rating.html"></script>
+  <!-- /language -->
+  <title>What is a rating? | Chess studies</title>
+  <meta name="description" content="How the Elo system turns results into a number: the predicted score, how many points a win is worth, and what a rating does not say. With a calculator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/menu.js"></script>
+  <script type="module" src="assets/js/basics-rating.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Chess studies</a>
+    <!-- studies-menu -->
+    <nav class="head-links" aria-label="Site">
+      <a href="fr/basics-rating.html" lang="fr" hreflang="fr" data-language="fr">Français</a>
+      <a href="basics.html" aria-current="page">The basics</a>
+      <a href="puzzle.html">Puzzle</a>
+      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Studies <span class="count">8</span></button>
+    </nav>
+    <dialog class="boards" aria-labelledby="boards-title">
+      <div class="boards-top">
+        <h2 id="boards-title">Pairings</h2>
+        <button type="button" class="close">Close</button>
+      </div>
+      <label class="find">Find a study <input type="search" placeholder="tilt, rating, Lichess"></label>
+      <table class="pairings">
+        <thead><tr><th scope="col">Board</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How people play</th></tr>
+            <tr data-search="do players learn opening traps? how people play yes, when a video makes a trap famous. traps nobody made famous barely moved. eleven traps lichess and chess.com 2018 to 2025"><td class="board-no">1</td><td><a href="opening-traps.html">Do players learn opening traps?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is the game after a loss worse? how people play yes, by about 9 rating points, and 16 after three losses in a row. 972 players, 5 million games chess.com nov 2024 to oct 2026"><td class="board-no">2</td><td><a href="tilt.html">Is the game after a loss worse?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="do chess players get rusty? how people play yes, after a month or more away: about 28 points in the first ten games. a first sample showed none. 1,440 breaks of a month or more chess.com nov 2024 to oct 2026"><td class="board-no">3</td><td><a href="rust.html">Do chess players get rusty?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="is a rating peak real? how people play mostly: a third of a 200-point climb lasts, but the engine sees no better moves. 5,552 climbs by 787 players chess.com nov 2024 to oct 2026"><td class="board-no">4</td><td><a href="rating-peaks.html">Is a rating peak real?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How ratings work</th></tr>
+            <tr data-search="is a rating gap worth what the sites say? how ratings work no. the favourite scores less than the gap predicts, on both sites. 32 million lichess and 6 million chess.com games lichess and chess.com 2014 to 2026"><td class="board-no">5</td><td><a href="rating-gaps.html">Is a rating gap worth what the sites say?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="what do cheaters cost honest players? how ratings work almost no rating: about half a point at any moment. 648 players, every game of the month lichess and chess.com july 2026"><td class="board-no">6</td><td><a href="cheaters.html">What do cheaters cost honest players?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="do the sites hand out more points in some years? how ratings work chess.com does not. lichess adds a little to every win, by hand. 36.7 million lichess games, 12.1 million chess.com rating changes lichess and chess.com 2014 to 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Do the sites hand out more points in some years?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is a 1500 today worth a 1500 in 2014? how ratings work as far as the moves can tell, yes. 19,127 games re-scored with stockfish lichess and chess.com 2014 to 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>No study matches these words. Try a site, a year or a word from a question.</p>
+      <p class="legend-results">1-0 the answer is yes, 0-1 it is no, ½-½ it depends. <a href="./">The full pairings</a></p>
+    </dialog>
+    <!-- /studies-menu -->
+  </header>
+
+  <main class="page">
+    <div class="page-title">
+      <h1>What is a rating?</h1>
+      <p class="lede">A number that predicts results. Compare two players' ratings and you get the score each should make. After the game, both ratings move towards what really happened.</p>
+    </div>
+
+    <form class="aside scoresheet ledger converter even" id="elo-sheet" aria-label="Elo calculator">
+      <p class="caption">Try it: two ratings, and what one game between them is worth.</p>
+      <div class="fields">
+        <label>You
+          <input type="number" name="you" min="100" max="3000" step="50" value="1500" inputmode="numeric">
+        </label>
+        <label>Your opponent
+          <input type="number" name="opponent" min="100" max="3000" step="50" value="1700" inputmode="numeric">
+        </label>
+      </div>
+      <table>
+        <tbody>
+          <tr><th scope="row">Your predicted score in 100 games</th><td class="result" data-cell="expected"></td></tr>
+          <tr><th scope="row">If you win</th><td class="result" data-cell="win"></td></tr>
+          <tr><th scope="row">If you draw</th><td class="result" data-cell="draw"></td></tr>
+          <tr><th scope="row">If you lose</th><td class="result" data-cell="loss"></td></tr>
+        </tbody>
+      </table>
+      <p class="verdict" aria-live="polite"></p>
+    </form>
+
+    <h2>A rating is a prediction</h2>
+    <p>The system is called Elo, after Arpad Elo, the physicist who designed it. Its idea is simple: only the <strong>gap</strong> between two ratings matters. 1500 against 1400 is the same match as 2100 against 2000.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">Rating gap</th><th scope="col">The stronger player should score</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">0 points</th><td>50 out of 100</td></tr>
+        <tr><th scope="row">100 points</th><td>64 out of 100</td></tr>
+        <tr><th scope="row">200 points</th><td>76 out of 100</td></tr>
+        <tr><th scope="row">400 points</th><td>91 out of 100</td></tr>
+      </tbody>
+    </table>
+    <p>A win counts 1, a draw one half and a loss 0. So 64 out of 100 can be 64 wins and 36 losses, or fewer wins and some draws.</p>
+
+    <h2>How it moves after a game</h2>
+    <p>The site compares your result with the prediction. Do better and you gain points; do worse and you lose some. Between regular players, chess.com uses this rule:</p>
+    <p class="formula">change = 16 &times; (score &minus; predicted score)</p>
+    <p>Take a 1500 who beats a 1700. The prediction was 0.24, the score is 1, so they gain 16 &times; 0.76, about 12 points. Had they lost, as expected, they would have dropped only 4. Beating someone stronger pays more, and losing to them costs less.</p>
+    <p>This is also why a rating corrects itself. If yours is too low, you win more than predicted and it climbs. It stops when your results match the prediction.</p>
+
+    <h2>A rating is never exact</h2>
+    <p>Even if you always play equally well, you win some and lose some, and your rating goes up and down around your real level. A move of 50 points in an evening usually means nothing.</p>
+    <p>Sites also keep track of how sure they are. A new account, or one that has not played for months, has an uncertain rating, so it moves faster. This refinement is called Glicko: chess.com uses Glicko, and Lichess a later version, Glicko-2. The studies call this uncertainty the <strong>rating deviation</strong>.</p>
+
+    <h2>What a rating does not say</h2>
+    <ul>
+      <li><strong>It does not measure how well you play, only how well you score</strong> against the others on the same list. If everyone improves together, nobody's rating moves.</li>
+      <li><strong>It does not carry over.</strong> A blitz rating is not a rapid rating, and 1500 on chess.com is not 1500 on Lichess.</li>
+      <li><strong>It does not settle one game.</strong> A player 200 points lower still scores 24 out of 100.</li>
+    </ul>
+
+    <!-- pager -->
+    <nav class="pager" aria-label="More basics">
+      <a rel="next" href="basics-sites.html"><span>Next</span>How do chess.com and Lichess work?</a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="site-foot">
+    <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
+    <p>Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
+  </footer>
+</body>
+</html>

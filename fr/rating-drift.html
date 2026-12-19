@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- language -->
+  <link rel="alternate" hreflang="en" href="https://menak49.github.io/chess-studies-site/rating-drift.html">
+  <link rel="alternate" hreflang="fr" href="https://menak49.github.io/chess-studies-site/fr/rating-drift.html">
+  <link rel="alternate" hreflang="x-default" href="https://menak49.github.io/chess-studies-site/rating-drift.html">
+  <script src="../assets/js/language.js"></script>
+  <!-- /language -->
+  <title>Un 1500 d'aujourd'hui vaut-il un 1500 de 2014 ? | Études d'échecs</title>
+  <meta name="description" content="À temps de jeu fixe, un classement chess.com ou Lichess représente la même qualité de coups en 2026 qu'en 2014. Et 1200 en rapide sur chess.com correspond à environ 1565 en rapide sur Lichess. 19 127 parties réévaluées par Stockfish.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script type="module" src="../assets/js/menu.js"></script>
+  <script type="module" src="../assets/js/drift.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Études d'échecs</a>
+    <!-- studies-menu -->
+    <nav class="head-links" aria-label="Site">
+      <a href="../rating-drift.html" lang="en" hreflang="en" data-language="en">English</a>
+      <a href="basics.html">Les bases</a>
+      <a href="puzzle.html">Puzzle</a>
+      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Études <span class="count">8</span></button>
+    </nav>
+    <dialog class="boards" aria-labelledby="boards-title">
+      <div class="boards-top">
+        <h2 id="boards-title">Appariements</h2>
+        <button type="button" class="close">Fermer</button>
+      </div>
+      <label class="find">Trouver une étude <input type="search" placeholder="tilt, classement, Lichess"></label>
+      <table class="pairings">
+        <thead><tr><th scope="col">Échiquier</th><th scope="col">Question</th><th scope="col">Résultat</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">Comment on joue</th></tr>
+            <tr data-search="les joueurs apprennent-ils les pièges d&#x27;ouverture ? comment on joue oui, quand une vidéo rend un piège célèbre. les autres pièges n&#x27;ont presque pas bougé. onze pièges lichess et chess.com 2018 à 2025"><td class="board-no">1</td><td><a href="opening-traps.html">Les joueurs apprennent-ils les pièges d'ouverture ?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="joue-t-on moins bien après une défaite ? comment on joue oui, d&#x27;environ 9 points de classement, et 16 après trois défaites de suite. 972 joueurs, 5 millions de parties chess.com nov. 2024 à oct. 2026"><td class="board-no">2</td><td><a href="tilt.html">Joue-t-on moins bien après une défaite ?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="les joueurs d&#x27;échecs rouillent-ils ? comment on joue oui, après un mois d&#x27;absence ou plus : environ 28 points sur les dix premières parties. un premier échantillon ne montrait rien. 1 440 pauses d&#x27;un mois ou plus chess.com nov. 2024 à oct. 2026"><td class="board-no">3</td><td><a href="rust.html">Les joueurs d'échecs rouillent-ils ?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="un pic de classement est-il réel ? comment on joue en grande partie : un tiers d&#x27;une montée de 200 points dure, mais le moteur ne voit pas de meilleurs coups. 5 552 montées de 787 joueurs chess.com nov. 2024 à oct. 2026"><td class="board-no">4</td><td><a href="rating-peaks.html">Un pic de classement est-il réel ?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">Comment marchent les classements</th></tr>
+            <tr data-search="un écart de classement vaut-il ce que disent les sites ? comment marchent les classements non. le favori marque moins que l&#x27;écart ne le prévoit, sur les deux sites. 32 millions de parties lichess et 6 millions chess.com lichess et chess.com 2014 à 2026"><td class="board-no">5</td><td><a href="rating-gaps.html">Un écart de classement vaut-il ce que disent les sites ?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="que coûtent les tricheurs aux joueurs honnêtes ? comment marchent les classements presque rien au classement : environ un demi-point à tout moment. 648 joueurs, toutes leurs parties du mois lichess et chess.com juillet 2026"><td class="board-no">6</td><td><a href="cheaters.html">Que coûtent les tricheurs aux joueurs honnêtes ?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="les sites donnent-ils plus de points certaines années ? comment marchent les classements chess.com, non. lichess ajoute un peu à chaque victoire, à la main. 36,7 millions de parties lichess, 12,1 millions de variations chess.com lichess et chess.com 2014 à 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Les sites donnent-ils plus de points certaines années ?</a></td><td class="res">½-½</td></tr>
+            <tr class="current" data-search="un 1500 d&#x27;aujourd&#x27;hui vaut-il un 1500 de 2014 ? comment marchent les classements autant que les coups permettent d&#x27;en juger, oui. 19 127 parties réévaluées par stockfish lichess et chess.com 2014 à 2026"><td class="board-no">8</td><td><a href="rating-drift.html" aria-current="page">Un 1500 d'aujourd'hui vaut-il un 1500 de 2014 ?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>Aucune étude ne contient ces mots. Essayez un site, une année ou un mot d'une question.</p>
+      <p class="legend-results">1-0 la réponse est oui, 0-1 c'est non, ½-½ ça dépend. <a href="./">Tous les appariements</a></p>
+    </dialog>
+    <!-- /studies-menu -->
+  </header>
+
+  <main class="page">
+    <!-- game-header -->
+    <dl class="game-header wide" aria-label="L'étude comme une partie">
+      <div><dt>Parties</dt><dd>19 127 parties réévaluées par Stockfish</dd></div>
+      <div><dt>Site</dt><dd>Lichess et chess.com</dd></div>
+      <div><dt>Date</dt><dd>2014 à 2026</dd></div>
+      <div><dt>Échiquier</dt><dd>8, comment marchent les classements</dd></div>
+      <div><dt>Résultat</dt><dd class="res">1-0</dd></div>
+      <div class="white"><dt>Blancs, la question</dt><dd>Un 1500 d'aujourd'hui vaut-il un 1500 de 2014 ?</dd></div>
+      <div class="black"><dt>Noirs, l'objection</dt><dd>La précision n'est pas la force : le style de jeu a pu changer.</dd></div>
+    </dl>
+    <p class="before wide">Vous débutez ? À lire d'abord : <a href="basics-rating.html">le classement Elo</a>, <a href="basics-sites.html">les deux sites</a>, <a href="basics-game.html">lire une partie</a>.</p>
+    <!-- /game-header -->
+    <div class="page-title">
+      <h1>Un 1500 d'aujourd'hui vaut-il un 1500 de 2014 ?</h1>
+      <p class="lede">Autant que les coups permettent d'en juger, oui. À temps de jeu fixe, aucun des quatre classements ne montre de changement entre 2014 et 2026 dans la qualité de jeu d'un niveau donné. Une première version de cette étude disait que les classements chess.com étaient devenus plus faciles à atteindre. Elle se trompait.</p>
+    </div>
+
+    <form class="aside scoresheet ledger converter" id="converter" aria-label="Convertisseur de classement">
+      <p class="caption">Convertissez un classement de 2026 entre les quatre classements.</p>
+      <div class="fields">
+        <label>De
+          <select name="from">
+            <option>chess.com blitz</option>
+            <option value="chess.com rapid" selected>chess.com rapide</option>
+            <option>Lichess blitz</option>
+            <option value="Lichess rapid">Lichess rapide</option>
+          </select>
+        </label>
+        <label>Classement
+          <input type="number" name="rating" min="800" max="2200" step="50" value="1200" inputmode="numeric">
+        </label>
+      </div>
+      <table>
+        <thead>
+          <tr><th scope="col">En</th><th scope="col">Environ</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="verdict" aria-live="polite"></p>
+    </form>
+
+    <h2>Ce que nous avons trouvé</h2>
+    <ul>
+      <li><strong>À temps de jeu fixe, rien n'a bougé.</strong> En blitz 3+0 et avec un seul temps de jeu en rapide par site, aucun des quatre classements ne montre de changement détectable de la précision à niveau égal entre 2014 et 2026.</li>
+      <li><strong>Tous temps de jeu mélangés, seul le blitz de Lichess bouge,</strong> et ses classements sont devenus plus difficiles à atteindre, pas plus faciles : un 1500 en blitz sur Lichess jouait avec 1,65 point de précision de moins en 2014 qu'en 2026.</li>
+      <li><strong>Les classements Lichess sont plus hauts.</strong> En 2026, 1200 en rapide sur chess.com correspond à environ 1565 en rapide sur Lichess, et 1200 en blitz sur chess.com à environ 1590 en blitz sur Lichess.</li>
+      <li><strong>La première version de l'étude se trompait.</strong> Elle trouvait que les classements chess.com étaient devenus plus faciles à atteindre. chess.com a fait passer les parties de 10 minutes du blitz au rapide en 2020, et si l'on ne compare que les temps de jeu qui n'ont jamais changé de catégorie, l'écart disparaît.</li>
+    </ul>
+
+    <h2>Comment c'est mesuré</h2>
+    <p>Des parties classées de blitz et de rapide de chess.com et Lichess, de 2014 à 2026, des mêmes mois chaque année : 19 127 parties, qui donnent 24 193 mesures d'un joueur dans une partie, classements de 600 à 2400. Chaque partie a été réévaluée par Stockfish à la même profondeur, pour que l'échelle de précision soit identique d'une année et d'un site à l'autre. Les chiffres de précision des sites étaient inutilisables : celui de chess.com n'existe que pour les parties que quelqu'un a fait analyser, et sa formule a changé au fil des ans.</p>
+    <p>Pour chaque classement, un modèle compare chaque année à 2026, au même niveau et au même temps de jeu. Les deux sites, ainsi que le blitz et le rapide, ne sont jamais mélangés. Un point de précision vaut très grossièrement 100 à 250 points de classement : les écarts de moins d'un demi-point environ se perdent donc dans le bruit.</p>
+
+    <h2>Un classement est-il devenu plus facile à atteindre ?</h2>
+    <p>La comparaison la plus propre garde un seul temps de jeu : 3+0 en blitz, et 15+10 sur chess.com ou 10+0 sur Lichess en rapide. Avec un temps identique chaque année, il n'y a rien à corriger.</p>
+
+    <section class="figure wide" id="chart-versus" aria-labelledby="versus-title">
+      <h3 id="versus-title">De combien un même classement jouait plus précisément la première année qu'en 2026</h3>
+      <p class="sub">Points de précision à classement égal. Au-dessus de zéro, ce classement demandait alors de meilleurs coups : il est devenu plus facile à atteindre. Sous zéro, plus difficile. Les points sont les estimations, les traits leur intervalle à 95 %.</p>
+    </section>
+
+    <p>Avec un seul temps de jeu, tous les intervalles contiennent zéro. Avec tous les temps, et un modèle qui compare à temps égal, seul le blitz de Lichess bouge, et dans le mauvais sens pour une inflation : un classement blitz de Lichess est plus difficile à atteindre qu'en 2014. Il a plongé en 2020-2021 et s'est en partie rétabli, alors que le rapide de Lichess, avec le même système aux mêmes dates, ne montre rien de tel. Cela ressemble plus à la vague de nouveaux joueurs de la pandémie, dans la cadence que les débutants utilisent le plus, qu'à un changement du système, mais la méthode ne peut pas le confirmer.</p>
+
+    <section class="figure wide" id="chart-years" aria-labelledby="years-title">
+      <h3 id="years-title">Chaque année par rapport à 2026, à classement égal</h3>
+      <p class="sub">Points de précision, avec des bandes à 95 %. Une année seule peut bouger d'un point ou deux sans raison : regardez la tendance.</p>
+      <fieldset class="choice compact">
+        <legend>Classement</legend>
+        <label><input type="radio" name="pool" value="chess.com blitz"><span>chess.com blitz</span></label>
+        <label><input type="radio" name="pool" value="chess.com rapid"><span>chess.com rapide</span></label>
+        <label><input type="radio" name="pool" value="Lichess blitz" checked><span>Lichess blitz</span></label>
+        <label><input type="radio" name="pool" value="Lichess rapid"><span>Lichess rapide</span></label>
+      </fieldset>
+    </section>
+
+    <h2>Convertir entre chess.com et Lichess</h2>
+    <p>Le convertisseur s'appuie sur des personnes qui ont un classement établi des deux côtés : un classement est associé à celui qui occupe le même rang, en pourcentage, chez ces mêmes personnes dans l'autre. Convertir dans un sens puis dans l'autre redonne le classement de départ. Les paires au sein de chess.com et de Lichess viennent de 1 642 et 5 294 personnes ; les paires entre sites, de 112 à 195 personnes qui indiquent leur compte chess.com sur Lichess. Le tableau a une ligne tous les 200 points, et le convertisseur lit en ligne droite entre deux lignes.</p>
+    <p>La précision ne pouvait pas faire ce travail. Sa courbe en fonction du classement est si peu pentue qu'un bruit ordinaire devient une grosse erreur de classement : l'équivalent Lichess d'un 1500 chess.com bougeait de 145 points en médiane d'une année à l'autre.</p>
+
+    <h2>Pourquoi la première version se trompait</h2>
+    <p>L'étude a commencé par comparer chess.com en 2018-2019 et en 2024-2025. Les joueurs de même classement jouaient moins bien dans la seconde période, et nous en avions conclu que les classements étaient devenus plus faciles à atteindre. Mais le 10 septembre 2020, chess.com a fait passer les parties de 10 minutes du blitz au rapide. Avant, le « rapide » était surtout fait de parties de 15 minutes et plus ; après, les parties de 10 minutes en forment l'essentiel. Les parties plus courtes sont jouées moins précisément quel que soit le classement, donc le « rapide » semblait moins bon pour une raison qui n'a rien à voir avec les classements.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">chess.com rapide, 2024-2025 par rapport à 2018-2019</th><th scope="col">Points de précision</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Méthode de la première étude, sans tenir compte du temps de jeu</th><td>&minus;1,95 (&minus;2,54 à &minus;1,35)</td></tr>
+        <tr><th scope="row">À temps de jeu égal, par le modèle</th><td>&minus;1,22 (&minus;1,92 à &minus;0,53)</td></tr>
+        <tr><th scope="row">Seulement les temps qui n'ont jamais changé de catégorie</th><td>&minus;0,04 (&minus;0,93 à +0,85)</td></tr>
+      </tbody>
+    </table>
+    <p>En comparant ce qui est comparable, l'écart disparaît. L'écart en blitz de la première version venait d'un petit échantillon et n'a pas tenu sur le plus grand.</p>
+
+    <h2>Comment le lire</h2>
+    <ul class="limits">
+      <li><strong>Des survivants, d'autant plus qu'on remonte loin.</strong> Les vieilles parties ne se lisent que sur des comptes qui existent encore : un échantillon de 2014 est donc plus filtré qu'un échantillon de 2025.</li>
+      <li><strong>La précision n'est pas la force.</strong> Si le style de jeu à un classement donné a changé, la précision bouge sans que la force bouge.</li>
+      <li><strong>Un moteur, une profondeur.</strong> L'échelle est identique d'une année et d'un site à l'autre, mais ces chiffres ne sont pas les précisions de chess.com et ne doivent pas être cités comme telles.</li>
+      <li><strong>Les systèmes de classement ont changé.</strong> Les planchers, les classements de départ et le traitement des nouveaux comptes par Lichess ont bougé au fil des ans ; l'effet d'une année les mélange avec la population qui jouait.</li>
+      <li><strong>Le convertisseur donne un niveau.</strong> Les personnes qui relient leurs comptes sont sans doute plus sérieuses que la moyenne, et les deux classements d'une même personne s'écartent souvent bien plus que la conversion.</li>
+    </ul>
+
+    <p class="source">Le rapport complet, avec tous les tableaux, les formules de conversion et le code, est dans <a href="https://github.com/Menak49/chess-studies/tree/main/studies/elo-drift">chess-studies sur GitHub</a>.</p>
+    <!-- pager -->
+    <nav class="pager" aria-label="Autres études">
+      <a rel="prev" href="rating-inflation.html"><span>Échiquier précédent</span>Les sites donnent-ils plus de points certaines années ?</a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="site-foot">
+    <p>Par Thibault Delaby. Textes et figures sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> : vous pouvez les réutiliser en citant l'auteur avec un lien vers <a href="https://github.com/Menak49/chess-studies">le dépôt source</a>. Code sous licence MIT.</p>
+    <p>Parties de chess.com et Lichess, positions évaluées par Stockfish. Polices : Literata, Public Sans et Noto Sans Symbols 2, sous licence SIL Open Font.</p>
+  </footer>
+</body>
+</html>

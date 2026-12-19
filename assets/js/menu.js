@@ -24,13 +24,15 @@ if (dialog && button) {
       dialog.close();
     }
   });
+  // Accents do not count: "ecart" finds "écart".
+  const plain = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
   search.addEventListener("input", () => {
-    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const words = plain(search.value).split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const body of bodies) {
       let inSection = 0;
       for (const row of body.querySelectorAll("tr[data-search]")) {
-        row.hidden = !words.every((word) => row.dataset.search.includes(word));
+        row.hidden = !words.every((word) => plain(row.dataset.search).includes(word));
         if (!row.hidden) inSection += 1;
       }
       body.hidden = inSection === 0;

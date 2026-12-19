@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- language -->
+  <link rel="alternate" hreflang="en" href="https://menak49.github.io/chess-studies-site/basics.html">
+  <link rel="alternate" hreflang="fr" href="https://menak49.github.io/chess-studies-site/fr/basics.html">
+  <link rel="alternate" hreflang="x-default" href="https://menak49.github.io/chess-studies-site/basics.html">
+  <script src="../assets/js/language.js"></script>
+  <!-- /language -->
+  <title>Les bases | Études d'échecs</title>
+  <meta name="description" content="Ce qu'il faut savoir avant de lire les études : ce qu'est un classement Elo, comment marchent chess.com et Lichess, comment lire une partie et comment lire les chiffres. Sans rien connaître aux échecs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script type="module" src="../assets/js/menu.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Études d'échecs</a>
+    <!-- studies-menu -->
+    <nav class="head-links" aria-label="Site">
+      <a href="../basics.html" lang="en" hreflang="en" data-language="en">English</a>
+      <a href="basics.html" aria-current="page">Les bases</a>
+      <a href="puzzle.html">Puzzle</a>
+      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Études <span class="count">8</span></button>
+    </nav>
+    <dialog class="boards" aria-labelledby="boards-title">
+      <div class="boards-top">
+        <h2 id="boards-title">Appariements</h2>
+        <button type="button" class="close">Fermer</button>
+      </div>
+      <label class="find">Trouver une étude <input type="search" placeholder="tilt, classement, Lichess"></label>
+      <table class="pairings">
+        <thead><tr><th scope="col">Échiquier</th><th scope="col">Question</th><th scope="col">Résultat</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">Comment on joue</th></tr>
+            <tr data-search="les joueurs apprennent-ils les pièges d&#x27;ouverture ? comment on joue oui, quand une vidéo rend un piège célèbre. les autres pièges n&#x27;ont presque pas bougé. onze pièges lichess et chess.com 2018 à 2025"><td class="board-no">1</td><td><a href="opening-traps.html">Les joueurs apprennent-ils les pièges d'ouverture ?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="joue-t-on moins bien après une défaite ? comment on joue oui, d&#x27;environ 9 points de classement, et 16 après trois défaites de suite. 972 joueurs, 5 millions de parties chess.com nov. 2024 à oct. 2026"><td class="board-no">2</td><td><a href="tilt.html">Joue-t-on moins bien après une défaite ?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="les joueurs d&#x27;échecs rouillent-ils ? comment on joue oui, après un mois d&#x27;absence ou plus : environ 28 points sur les dix premières parties. un premier échantillon ne montrait rien. 1 440 pauses d&#x27;un mois ou plus chess.com nov. 2024 à oct. 2026"><td class="board-no">3</td><td><a href="rust.html">Les joueurs d'échecs rouillent-ils ?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="un pic de classement est-il réel ? comment on joue en grande partie : un tiers d&#x27;une montée de 200 points dure, mais le moteur ne voit pas de meilleurs coups. 5 552 montées de 787 joueurs chess.com nov. 2024 à oct. 2026"><td class="board-no">4</td><td><a href="rating-peaks.html">Un pic de classement est-il réel ?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">Comment marchent les classements</th></tr>
+            <tr data-search="un écart de classement vaut-il ce que disent les sites ? comment marchent les classements non. le favori marque moins que l&#x27;écart ne le prévoit, sur les deux sites. 32 millions de parties lichess et 6 millions chess.com lichess et chess.com 2014 à 2026"><td class="board-no">5</td><td><a href="rating-gaps.html">Un écart de classement vaut-il ce que disent les sites ?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="que coûtent les tricheurs aux joueurs honnêtes ? comment marchent les classements presque rien au classement : environ un demi-point à tout moment. 648 joueurs, toutes leurs parties du mois lichess et chess.com juillet 2026"><td class="board-no">6</td><td><a href="cheaters.html">Que coûtent les tricheurs aux joueurs honnêtes ?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="les sites donnent-ils plus de points certaines années ? comment marchent les classements chess.com, non. lichess ajoute un peu à chaque victoire, à la main. 36,7 millions de parties lichess, 12,1 millions de variations chess.com lichess et chess.com 2014 à 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Les sites donnent-ils plus de points certaines années ?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="un 1500 d&#x27;aujourd&#x27;hui vaut-il un 1500 de 2014 ? comment marchent les classements autant que les coups permettent d&#x27;en juger, oui. 19 127 parties réévaluées par stockfish lichess et chess.com 2014 à 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Un 1500 d'aujourd'hui vaut-il un 1500 de 2014 ?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>Aucune étude ne contient ces mots. Essayez un site, une année ou un mot d'une question.</p>
+      <p class="legend-results">1-0 la réponse est oui, 0-1 c'est non, ½-½ ça dépend. <a href="./">Tous les appariements</a></p>
+    </dialog>
+    <!-- /studies-menu -->
+  </header>
+
+  <main class="page">
+    <div class="page-title">
+      <h1>Les bases</h1>
+      <p class="lede">Ce que les études supposent connu, expliqué depuis zéro. Quatre pages courtes, dans l'ordre que vous voulez, puis la liste des mots que vous allez croiser. Pas besoin de jouer aux échecs pour suivre.</p>
+    </div>
+
+    <!-- guides -->
+    <ul class="guides">
+      <li>
+        <h2><a href="basics-rating.html">Qu'est-ce qu'un classement Elo ?</a></h2>
+        <p>Ce que le nombre prédit, combien de points rapporte une victoire, et ce qu'il ne dit pas.</p>
+        <p class="facts">Utile pour : <a href="./">toutes les études</a></p>
+      </li>
+      <li>
+        <h2><a href="basics-sites.html">Comment marchent chess.com et Lichess ?</a></h2>
+        <p>La pendule, le bullet, le blitz et le rapide, et pourquoi un joueur a plusieurs classements.</p>
+        <p class="facts">Utile pour : <a href="rating-gaps.html">Un écart de classement vaut-il ce que disent les sites ?</a> <a href="cheaters.html">Que coûtent les tricheurs aux joueurs honnêtes ?</a> <a href="rating-inflation.html">Les sites donnent-ils plus de points certaines années ?</a> <a href="rating-drift.html">Un 1500 d'aujourd'hui vaut-il un 1500 de 2014 ?</a></p>
+      </li>
+      <li>
+        <h2><a href="basics-game.html">Comment lire une partie d'échecs ?</a></h2>
+        <p>Comment s'écrivent les coups, ce que sont un gambit et un piège, et comment un moteur juge un coup.</p>
+        <p class="facts">Utile pour : <a href="opening-traps.html">Les joueurs apprennent-ils les pièges d'ouverture ?</a> <a href="rating-peaks.html">Un pic de classement est-il réel ?</a> <a href="rating-drift.html">Un 1500 d'aujourd'hui vaut-il un 1500 de 2014 ?</a></p>
+      </li>
+      <li>
+        <h2><a href="basics-numbers.html">Comment lire les chiffres ?</a></h2>
+        <p>La chance, les échantillons, l'intervalle à 95 %, et comment une comparaison peut tromper.</p>
+        <p class="facts">Utile pour : <a href="tilt.html">Joue-t-on moins bien après une défaite ?</a> <a href="rust.html">Les joueurs d'échecs rouillent-ils ?</a> <a href="rating-peaks.html">Un pic de classement est-il réel ?</a> <a href="rating-gaps.html">Un écart de classement vaut-il ce que disent les sites ?</a></p>
+      </li>
+    </ul>
+    <!-- /guides -->
+
+    <h2>Les mots que vous allez croiser</h2>
+    <dl class="words">
+      <div><dt>Classement</dt><dd>Un nombre qui résume les résultats d'un joueur, souvent appelé « Elo ». Plus il est haut, plus le joueur est fort. <a href="basics-rating.html">En savoir plus</a></dd></div>
+      <div><dt>Points de classement</dt><dd>L'unité du classement. Un joueur classé 100 points au-dessus d'un autre devrait marquer 64 points sur 100 contre lui.</dd></div>
+      <div><dt>Score</dt><dd>Une victoire vaut 1, une nulle un demi, une défaite 0. Marquer 60 %, c'est faire 60 points en 100 parties.</dd></div>
+      <div><dt>Favori</dt><dd>Le mieux classé des deux joueurs.</dd></div>
+      <div><dt>Cadence</dt><dd>La vitesse d'une partie : bullet, blitz ou rapide. <a href="basics-sites.html">En savoir plus</a></dd></div>
+      <div><dt>Temps de jeu</dt><dd>Le réglage exact de la pendule, par exemple 3+2.</dd></div>
+      <div><dt>Tilt</dt><dd>Jouer moins bien parce qu'on vient de perdre.</dd></div>
+      <div><dt>Ouverture</dt><dd>Les premiers coups d'une partie. Beaucoup ont un nom. <a href="basics-game.html">En savoir plus</a></dd></div>
+      <div><dt>Gambit</dt><dd>Une ouverture qui sacrifie quelque chose, souvent un pion, pour obtenir autre chose.</dd></div>
+      <div><dt>Piège</dt><dd>Une position où la réponse naturelle perd.</dd></div>
+      <div><dt>Moteur</dt><dd>Un programme qui joue bien mieux que n'importe quel humain et sait juger chaque coup. Les études utilisent Stockfish.</dd></div>
+      <div><dt>Précision</dt><dd>À quel point les coups d'un joueur sont proches de ceux du moteur, sur une échelle qui s'arrête à 100.</dd></div>
+      <div><dt>Échantillon</dt><dd>Les parties ou les joueurs qu'une étude a regardés, parmi tous ceux qui existent. <a href="basics-numbers.html">En savoir plus</a></dd></div>
+      <div><dt>Intervalle à 95 %</dt><dd>La fourchette où se trouve sans doute la vraie valeur. Étroite, elle est précise.</dd></div>
+      <div><dt>Médiane</dt><dd>La valeur du milieu : la moitié est en dessous, la moitié au-dessus.</dd></div>
+    </dl>
+  </main>
+
+  <footer class="site-foot">
+    <p>Par Thibault Delaby. Textes et figures sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a> : vous pouvez les réutiliser en citant l'auteur avec un lien vers <a href="https://github.com/Menak49/chess-studies">le dépôt source</a>. Code sous licence MIT.</p>
+    <p>Polices : Literata, Public Sans et Noto Sans Symbols 2, sous licence SIL Open Font.</p>
+  </footer>
+</body>
+</html>

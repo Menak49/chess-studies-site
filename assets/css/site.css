@@ -39,6 +39,10 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Figurines (the piece letters in move text) fall back to the chess glyph font. */
@@ -142,8 +146,9 @@ strong {
    can search. It holds any number of studies. */
 .head-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.5rem 1.25rem;
 }
 
 .head-links a {
@@ -360,21 +365,31 @@ button:active {
 }
 
 .site-foot {
+  /* At the bottom of the window when the page is short. */
+  margin-top: auto;
   border-top: 1px solid var(--rule);
   padding: 1.5rem clamp(1rem, 4vw, 3rem) 2.5rem;
   font-size: 0.9rem;
   color: var(--ink-soft);
+  text-align: center;
 }
 
 .site-foot p {
   max-width: 48rem;
-  margin-bottom: 0.5rem;
+  margin: 0 auto 0.5rem;
+  text-wrap: balance;
+}
+
+.site-foot .foot-source {
+  margin-bottom: var(--step);
+  font: 600 1.35rem/1.35 var(--serif);
+  color: var(--ink);
 }
 
 /* --- Home: the pairings sheet ---------------------------------------- */
 
 /* One board per study, with the columns of a tournament's pairings: board,
-   White (the question), result, Black (the games), site and date. */
+   White (the question), result, Black (the objection), site and date. */
 table.pairings {
   width: 100%;
   border-collapse: collapse;
@@ -511,6 +526,16 @@ table.pairings {
     padding-bottom: 0.75rem;
   }
 
+  /* The column heads are hidden here, so the objection names itself. */
+  .pairings.big .black::before {
+    content: "Objection: ";
+    font-weight: 700;
+  }
+
+  .pairings.big .black:lang(fr)::before {
+    content: "Objection\a0: ";
+  }
+
   .pairings.big tr.section th {
     display: block;
   }
@@ -552,6 +577,7 @@ table.pairings {
 .board {
   display: grid;
   grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, minmax(0, 1fr));
   aspect-ratio: 1;
   border: 2px solid var(--ink);
   container-type: inline-size;
@@ -685,6 +711,7 @@ table.pairings {
 
 .stepper {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
@@ -960,6 +987,10 @@ table.pairings {
 
 .chart .row-label.group {
   font-weight: 700;
+  /* A paper edge, so the zero line does not run through a long heading. */
+  stroke: var(--paper);
+  stroke-width: 5px;
+  paint-order: stroke;
 }
 
 .tooltip {
@@ -1306,7 +1337,13 @@ table.plain td {
   font-size: 1.2rem;
 }
 
-.game-header + .page-title {
+.before {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.before + .page-title {
   margin-top: calc(var(--step) * 1.5);
 }
 
@@ -1315,9 +1352,108 @@ table.plain td {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .game-header > :first-child,
   .game-header .white,
   .game-header .black {
     grid-column: 1 / -1;
+  }
+}
+
+/* --- The basics: guides and the words of the studies ------------------- */
+
+.guides {
+  list-style: none;
+  padding: 0;
+  margin: calc(var(--step) * 1.5) 0 0;
+}
+
+.guides li {
+  margin: 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.guides h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.45rem;
+}
+
+.guides h2 a {
+  text-decoration: none;
+}
+
+.guides h2 a:hover {
+  text-decoration: underline;
+}
+
+.guides p {
+  margin: 0;
+}
+
+.guides .facts {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.guides .facts a + a {
+  margin-left: 0.6rem;
+}
+
+.words {
+  margin: 0;
+}
+
+.words div {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 0.2rem 1.25rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.words dt {
+  font: 600 1.05rem/1.5 var(--serif);
+}
+
+.words dd {
+  margin: 0;
+}
+
+.formula {
+  font: 600 1.25rem/1.4 var(--serif);
+}
+
+.converter.even .fields {
+  grid-template-columns: 1fr 1fr;
+}
+
+table.plain.signs td {
+  text-align: left;
+  white-space: normal;
+}
+
+/* Words instead of numbers in the cells. */
+table.plain.compare {
+  table-layout: fixed;
+}
+
+table.plain.compare td {
+  white-space: normal;
+}
+
+table.plain.signs th:first-child {
+  white-space: nowrap;
+  padding-right: 1.5rem;
+}
+
+table.plain.signs thead th {
+  text-align: left;
+}
+
+@media (max-width: 40rem) {
+  .words div {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1454,6 +1590,16 @@ table.plain td {
 
 /* On a phone the text tables wrap instead of running off the screen. */
 @media (max-width: 40rem) {
+  table.plain {
+    font-size: 0.85rem;
+    hyphens: auto;
+  }
+
+  table.plain th,
+  table.plain td {
+    padding-inline: 0.3rem;
+  }
+
   table.plain td {
     white-space: normal;
   }

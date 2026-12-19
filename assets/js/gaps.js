@@ -1,12 +1,17 @@
 import { intervalChart, lineChart, numbersTable, signed } from "./charts.js";
+import { CADENCE_NAMES, count, fixed, loadData, percent, range, t } from "./text.js";
 
-const data = await (await fetch("data/gaps.json")).json();
+const data = await loadData("gaps");
 const SITES = [["lichess", "Lichess"], ["chesscom", "chess.com"]];
-const CADENCES = [["bullet", "Bullet", "var(--g1)"], ["blitz", "Blitz", "var(--g2)"], ["rapid", "Rapid", "var(--g4)"]];
+const CADENCES = [
+  ["bullet", CADENCE_NAMES.bullet, "var(--g1)"],
+  ["blitz", CADENCE_NAMES.blitz, "var(--g2)"],
+  ["rapid", CADENCE_NAMES.rapid, "var(--g4)"],
+];
 const GAPS = ["1-49", "50-99", "100-149", "150-199", "200-299", "300-399", "400-599", "600 and more"];
-const gapWords = (g) => (g === "600 and more" ? "600 points or more" : `${g.replace("-", " to ")} points`);
+const gapWords = (g) => (g === "600 and more" ? t("600 points or more", "600 points ou plus") : `${range(...g.split("-"))} points`);
 const curve = (site, cadence, gap) => data.curve.find((r) => r.site === site && r.cadence === cadence && r.gap === gap);
-const score = (v) => (v * 100).toFixed(1);
+const score = (v) => fixed(v * 100, 1);
 
 // The gap sheet: pick a rating gap, read what the favourite should score and scores, in blitz.
 const sheet = document.getElementById("gap-sheet");
@@ -25,7 +30,10 @@ function showGap(gap) {
     cells.short[i].textContent = signed((r.observed - r.expected) * 100, 1);
   });
   const [lichess, chesscom] = rows;
-  verdict.innerHTML = `In blitz, players ${gapWords(gap)} apart score as the formula expects of players <strong>${lichess.gap_as_scored}</strong> points apart on Lichess and <strong>${chesscom.gap_as_scored}</strong> on chess.com.`;
+  verdict.innerHTML = t(
+    `In blitz, players ${gapWords(gap)} apart score as the formula expects of players <strong>${lichess.gap_as_scored}</strong> points apart on Lichess and <strong>${chesscom.gap_as_scored}</strong> on chess.com.`,
+    `En blitz, avec un écart de ${gapWords(gap)}, le favori marque ce que la formule prévoit pour un écart de <strong>${lichess.gap_as_scored}</strong> points sur Lichess et de <strong>${chesscom.gap_as_scored}</strong> sur chess.com.`,
+  );
 }
 
 sheet.addEventListener("change", (event) => showGap(event.target.value));
@@ -65,11 +73,11 @@ toggle(document.getElementById("chart-curve"), {
     for (const gap of GAPS) {
       const r = curve(site, cadence, gap);
       rows.push({
-        label: gap.replace("600 and more", "600 or more"),
-        title: `${name}, ${cadence}, gap of ${gapWords(gap)}`,
+        label: gap.replace("600 and more", t("600 or more", "600 ou plus")),
+        title: `${name}, ${CADENCE_NAMES[cadence].toLowerCase()}, ${t("gap of", "écart de")} ${gapWords(gap)}`,
         ...r.surplus,
         r,
-        tip: `Predicted ${score(r.expected)}%, scored ${score(r.observed)}%`,
+        tip: `${t("Predicted", "Prévu :")} ${percent(score(r.expected))}, ${t("scored", "marqué :")} ${percent(score(r.observed))}`,
       });
     }
   }
@@ -78,16 +86,26 @@ toggle(document.getElementById("chart-curve"), {
     domain: [-20, 2],
     ticks: [-20, -15, -10, -5, 0],
     format: (v, d = 0) => signed(v, d),
-    unit: " per 100 games",
-    ariaLabel: `The favourite's score minus the predicted score, per 100 games, by rating gap, ${cadence}`,
-    zeroLabel: "as the formula predicts",
+    unit: t(" per 100 games", " pour 100 parties"),
+    ariaLabel: t(
+      `The favourite's score minus the predicted score, per 100 games, by rating gap, ${cadence}`,
+      `Score du favori moins score prévu, pour 100 parties, par écart de classement, ${CADENCE_NAMES[cadence].toLowerCase()}`,
+    ),
+    zeroLabel: t("as the formula predicts", "selon la formule"),
   });
   numbersTable(
     target,
-    ["", "Games", "Predicted", "Scored", "Difference per 100 games", "95% interval"],
+    [
+      "",
+      t("Games", "Parties"),
+      t("Predicted", "Prévu"),
+      t("Scored", "Marqué"),
+      t("Difference per 100 games", "Écart pour 100 parties"),
+      t("95% interval", "Intervalle à 95 %"),
+    ],
     rows.filter((r) => !r.heading).map(({ title, r }) => [
-      title, r.games.toLocaleString("en"), `${score(r.expected)}%`, `${score(r.observed)}%`,
-      signed(r.surplus.est, 1), `${signed(r.surplus.lo, 1)} to ${signed(r.surplus.hi, 1)}`,
+      title, count(r.games), percent(score(r.expected)), percent(score(r.observed)),
+      signed(r.surplus.est, 1), range(signed(r.surplus.lo, 1), signed(r.surplus.hi, 1)),
     ]),
   );
 });
@@ -109,20 +127,23 @@ toggle(document.getElementById("chart-years"), {
     yMin: 0.3,
     yMax: 1.2,
     yTicks: [0.4, 0.6, 0.8, 1.0, 1.2],
-    format: (v) => v.toFixed(2),
-    step: "year",
-    missing: "no rapid pool",
-    ariaLabel: `What a rating point is worth against the formula, year by year, on ${site === "lichess" ? "Lichess" : "chess.com"}, by cadence`,
+    format: (v) => fixed(v, 2),
+    step: t("year", "année"),
+    missing: t("no rapid pool", "pas de classement rapide"),
+    ariaLabel: t(
+      `What a rating point is worth against the formula, year by year, on ${site === "lichess" ? "Lichess" : "chess.com"}, by cadence`,
+      `Ce que vaut un point de classement par rapport à la formule, année par année, sur ${site === "lichess" ? "Lichess" : "chess.com"}, par cadence`,
+    ),
   });
   const years = [...new Set(series.flatMap((s) => s.points.map((p) => p.x)))].sort();
   numbersTable(
     target,
-    ["Year", ...series.map((s) => s.name)],
+    [t("Year", "Année"), ...series.map((s) => s.name)],
     years.map((year) => [
       String(year),
       ...series.map((s) => {
         const p = s.points.find((q) => q.x === year);
-        return p ? `${p.y.toFixed(2)} (${p.lo.toFixed(2)} to ${p.hi.toFixed(2)})` : "no rapid pool";
+        return p ? `${fixed(p.y, 2)} (${range(fixed(p.lo, 2), fixed(p.hi, 2))})` : t("no rapid pool", "pas de classement rapide");
       }),
     ]),
   );
