@@ -2,8 +2,20 @@
 
 A static site that presents the results of
 [chess-studies](https://github.com/Menak49/chess-studies) to players who will
-not read the full reports. Two studies so far: opening traps
-(`opening-traps.html`) and tilt (`tilt.html`).
+not read the full reports. The home page lists the studies as a tournament's
+pairings, one board per study; `puzzle.html` asks the reader to guess each
+answer first. One page per study:
+
+| Page | Study in chess-studies |
+|---|---|
+| `opening-traps.html` | trap-immunity |
+| `tilt.html` | tilt |
+| `rust.html` | rust |
+| `rating-peaks.html` | rating-peaks |
+| `rating-gaps.html` | calibration |
+| `cheaters.html` | cheaters |
+| `rating-inflation.html` | rating-inflation |
+| `rating-drift.html` | elo-drift |
 
 ## View it locally
 
@@ -19,7 +31,7 @@ then open <http://localhost:8000>.
 
 The site computes nothing. `tools/build_data.py` reads the tables each study
 tracks in chess-studies (`studies/<name>/reports/tables/`) and writes
-`data/traps.json` and `data/tilt.json`, which the pages load. After a study's
+one file per study in `data/`, which the pages load. After a study's
 tables change:
 
 ```bash
@@ -32,15 +44,32 @@ stops if a board line no longer matches the study's own trap definition.
 The text of each page is written by hand from the study's report. When a
 report changes, its page has to be reread.
 
+## Adding a study
+
+The list of studies lives in `tools/nav.py` only: question, section, result,
+answer, sample, site, date and the puzzle's choices. Write the page, add its
+entry, then run
+
+```bash
+python tools/nav.py
+```
+
+It writes, between marker comments, the header and its pairings dialog on
+every page, the pairings on the home page, the game header and the
+previous/next links on each study, and the questions on the puzzle page.
+
 ## Layout
 
 | Path | What it is |
 |---|---|
-| `index.html`, `opening-traps.html`, `tilt.html` | The pages |
+| `*.html` | The pages |
 | `assets/css/site.css` | The only stylesheet |
 | `assets/js/board.js` | The chess diagram and the move stepper |
 | `assets/js/charts.js` | Line, interval and before/after charts, with tooltips and tables |
-| `assets/js/traps.js`, `tilt.js`, `home.js` | What each page draws |
+| `assets/js/menu.js` | The pairings dialog and its search |
+| `assets/js/puzzle.js` | The puzzle and the reader's scoresheet, kept in the browser |
+| `assets/js/<page>.js` | What each page draws |
+| `tools/nav.py` | The list of studies, written into every page |
 | `data/` | Built by `tools/build_data.py`, committed so the site needs nothing else |
 | `DESIGN.md` | The design choices, to keep new pages consistent |
 

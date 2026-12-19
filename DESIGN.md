@@ -1,7 +1,9 @@
 # Design notes
 
 The site should read like a chess book, not like a dashboard. One loud element
-per page, the board or the scoresheet; everything else stays quiet.
+per page, a board or a scoresheet in the page's margin that the reader can
+play with (a losing streak, a break, a rating gap, a rating to convert);
+everything else stays quiet.
 
 ## Tokens
 
@@ -13,7 +15,7 @@ per page, the board or the scoresheet; everything else stays quiet.
 | Rule | `#d9dce6` | Hairlines between sections and table rows |
 | Tint | `#eef1f9` | Hover, the "next game" cell |
 | Red | `#b3261e` | Only a losing move: `??`, the square of a blunder, the cost of a loss |
-| Rating ramp | `#8fa3d9` `#5a75c4` `#2f4a9a` `#16245a` | Rating groups, light = weaker. Checked as an ordinal ramp |
+| Rating ramp | `#8fa3d9` `#5a75c4` `#2f4a9a` `#16245a` | Rating groups, light = weaker. Checked as an ordinal ramp. Cadences use it too: bullet g1, blitz g2, rapid g4 |
 
 Type: Literata for titles, Public Sans for text, numbers and charts, Noto Sans
 Symbols 2 for pieces and figurines (piece letters in moves are figurines).
@@ -30,3 +32,15 @@ Symbols 2 for pieces and figurines (piece letters in moves are figurines).
   focus, and a "Show the numbers" table.
 - Numbers on a page are the study's own, read from `data/`. Where the text
   quotes a number, it is the report's.
+- A series that is a simulation (luck alone) is dashed, never a new hue.
+- Tables in the text quote the report; charts and the margin pieces read
+  `data/`.
+- The studies are a tournament. The home page is the pairings: board, White
+  (the question), result, Black (the games), site and date. The result reads
+  like a game: 1-0 the answer is yes, 0-1 it is no, ½-½ it depends. Each study
+  opens with the seven tags of a game (Event, Site, Date, Board, White, Black,
+  Result). The menu is the same pairings in a dialog that can be searched, so
+  it holds any number of studies.
+- The puzzle scores like a tournament: a right guess is a won game, 1, a wrong
+  one a lost game, 0, in red like any loss. Choices follow each answer, so a
+  "yes, but only when" is never marked wrong for "yes".

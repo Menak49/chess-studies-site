@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is a rating gap worth what the sites say? | Chess studies</title>
+  <meta name="description" content="The favourite scores less than the rating gap predicts, at every gap, on chess.com and Lichess. A rating point is worth about three quarters of what the formula says on Lichess, three fifths on chess.com.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/menu.js"></script>
+  <script type="module" src="assets/js/gaps.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Chess studies</a>
+    <!-- studies-menu -->
+    <nav class="head-links" aria-label="Site">
+      <a href="puzzle.html">Puzzle</a>
+      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Studies <span class="count">8</span></button>
+    </nav>
+    <dialog class="boards" aria-labelledby="boards-title">
+      <div class="boards-top">
+        <h2 id="boards-title">Pairings</h2>
+        <button type="button" class="close">Close</button>
+      </div>
+      <label class="find">Find a study <input type="search" placeholder="tilt, rating, Lichess"></label>
+      <table class="pairings">
+        <thead><tr><th scope="col">Board</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How people play</th></tr>
+            <tr data-search="do players learn opening traps? how people play yes, when a video makes a trap famous. traps nobody made famous barely moved. eleven traps lichess and chess.com 2018 to 2025"><td class="board-no">1</td><td><a href="opening-traps.html">Do players learn opening traps?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is the game after a loss worse? how people play yes, by about 9 rating points, and 16 after three losses in a row. 972 players, 5 million games chess.com nov 2024 to oct 2026"><td class="board-no">2</td><td><a href="tilt.html">Is the game after a loss worse?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="do chess players get rusty? how people play yes, after a month or more away: about 28 points in the first ten games. a first sample showed none. 1,440 breaks of a month or more chess.com nov 2024 to oct 2026"><td class="board-no">3</td><td><a href="rust.html">Do chess players get rusty?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="is a rating peak real? how people play mostly: a third of a 200-point climb lasts, but the engine sees no better moves. 5,552 climbs by 787 players chess.com nov 2024 to oct 2026"><td class="board-no">4</td><td><a href="rating-peaks.html">Is a rating peak real?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How ratings work</th></tr>
+            <tr class="current" data-search="is a rating gap worth what the sites say? how ratings work no. the favourite scores less than the gap predicts, on both sites. 32 million lichess and 6 million chess.com games lichess and chess.com 2014 to 2026"><td class="board-no">5</td><td><a href="rating-gaps.html" aria-current="page">Is a rating gap worth what the sites say?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="what do cheaters cost honest players? how ratings work almost no rating: about half a point at any moment. 648 players, every game of the month lichess and chess.com july 2026"><td class="board-no">6</td><td><a href="cheaters.html">What do cheaters cost honest players?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="do the sites hand out more points in some years? how ratings work chess.com does not. lichess adds a little to every win, by hand. 36.7 million lichess games, 12.1 million chess.com rating changes lichess and chess.com 2014 to 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Do the sites hand out more points in some years?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is a 1500 today worth a 1500 in 2014? how ratings work as far as the moves can tell, yes. 19,127 games re-scored with stockfish lichess and chess.com 2014 to 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>No study matches these words. Try a site, a year or a word from a question.</p>
+      <p class="legend-results">1-0 the answer is yes, 0-1 it is no, ½-½ it depends. <a href="./">The full pairings</a></p>
+    </dialog>
+    <!-- /studies-menu -->
+  </header>
+
+  <main class="page">
+    <!-- game-header -->
+    <dl class="game-header wide" aria-label="The study as a game">
+      <div><dt>Event</dt><dd>Chess studies</dd></div>
+      <div><dt>Site</dt><dd>Lichess and chess.com</dd></div>
+      <div><dt>Date</dt><dd>2014 to 2026</dd></div>
+      <div><dt>Board</dt><dd>5, how ratings work</dd></div>
+      <div><dt>Result</dt><dd class="res">0-1</dd></div>
+      <div class="white"><dt>White</dt><dd>Is a rating gap worth what the sites say?</dd></div>
+      <div class="black"><dt>Black</dt><dd>32 million Lichess and 6 million chess.com games</dd></div>
+    </dl>
+    <!-- /game-header -->
+    <div class="page-title">
+      <h1>Is a rating gap worth what the sites say?</h1>
+      <p class="lede">No. The favourite scores less than the gap predicts, at every gap and on both sites. A rating point is worth about three quarters of what the formula says on Lichess and three fifths on chess.com, and less every year since 2016.</p>
+    </div>
+
+    <form class="aside scoresheet ledger" id="gap-sheet" aria-label="Rating gap">
+      <table>
+        <caption>What the favourite scores in 100 blitz games against a lower-rated opponent.</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Lichess</th><th scope="col">chess.com</th></tr>
+        </thead>
+        <tbody>
+          <tr data-row="expected"><th scope="row">The formula predicts</th><td class="result soft"></td><td class="result soft"></td></tr>
+          <tr data-row="observed"><th scope="row">The favourite scores</th><td class="result"></td><td class="result"></td></tr>
+          <tr data-row="short"><th scope="row">Short by</th><td class="result cost"></td><td class="result cost"></td></tr>
+        </tbody>
+      </table>
+      <fieldset class="choice compact">
+        <legend>Rating gap, points</legend>
+        <label><input type="radio" name="gap" value="1-49"><span>1-49</span></label>
+        <label><input type="radio" name="gap" value="50-99"><span>50-99</span></label>
+        <label><input type="radio" name="gap" value="100-149"><span>100-149</span></label>
+        <label><input type="radio" name="gap" value="150-199"><span>150-199</span></label>
+        <label><input type="radio" name="gap" value="200-299"><span>200-299</span></label>
+        <label><input type="radio" name="gap" value="300-399" checked><span>300-399</span></label>
+        <label><input type="radio" name="gap" value="400-599"><span>400-599</span></label>
+        <label><input type="radio" name="gap" value="600 and more"><span>600+</span></label>
+      </fieldset>
+      <p class="verdict" aria-live="polite"></p>
+    </form>
+
+    <h2>What we found</h2>
+    <ul>
+      <li><strong>The favourite scores less than the rating gap predicts,</strong> at every gap and on both sites. In Lichess blitz, a player 300 to 399 points higher is expected to score 88% and scores 82%. On chess.com, 71%.</li>
+      <li><strong>Heavy favourites are not underrated.</strong> We expected them to win even more than predicted and found the reverse. At 400 points or more, they score 6 points per 100 games below the prediction on Lichess and 15 on chess.com.</li>
+      <li><strong>Noisy ratings explain only part of it.</strong> Simulated players whose results follow the formula exactly still show a flatter curve when read on their ratings, but much less flat than the real one.</li>
+      <li><strong>It has been getting worse for ten years.</strong> On Lichess, a rating point was worth 0.81 of the formula in blitz in 2014 and 0.64 in 2026.</li>
+      <li><strong>White is worth 13 to 24 rating points.</strong> Between equal ratings, White scores 51.4% to 52.0%.</li>
+    </ul>
+
+    <h2>The question</h2>
+    <p>Both sites turn a rating gap into a predicted score with the Elo curve: 64% at 100 points, 76% at 200, 91% at 400. Ratings then move by how far the result is from that prediction. If the prediction is wrong, ratings still move, but every study that compares a result with the predicted one inherits the error.</p>
+
+    <h2>How it was measured</h2>
+    <p>No new games and no engine: only results and the ratings before each game.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">Source</th><th scope="col">Games</th><th scope="col">Years</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Lichess dumps, every game of 12 slices a month</th><td>32.1 million</td><td>2014 to 2026</td></tr>
+        <tr><th scope="row">chess.com, the 972 tilt players' whole timelines</th><td>5.1 million</td><td>2024 to 2026</td></tr>
+        <tr><th scope="row">chess.com, a sample spread over levels, by year</th><td>1.06 million</td><td>2014 to 2026</td></tr>
+      </tbody>
+    </table>
+    <p>None of these sources picked games by their result. The favourite's surplus is their mean score minus the mean predicted score, per 100 games. A fitted curve sums it up in one number, b: what a rating point is worth against the formula, where 1 means the formula is right. The definitions, questions, checks and code were committed before the results were looked at.</p>
+
+    <h2>The favourite scores less than predicted</h2>
+    <section class="figure wide" id="chart-curve" aria-labelledby="curve-title">
+      <h3 id="curve-title">The favourite's score above the prediction, by rating gap</h3>
+      <p class="sub">Per 100 games. Dots are estimates, lines their 95% interval, often too short to see on Lichess.</p>
+    </section>
+    <p>The shortfall grows with the gap up to about 400 points, then shrinks a little, because near 100% there is not much room left to miss. On chess.com large gaps are rare, 0.2% to 0.5% of games against 2.5% to 4% on Lichess: chess.com pairs players very close, and a large gap there often means something unusual, which may be why the shortfall is so large.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">What a rating point is worth (b)</th><th scope="col">Bullet</th><th scope="col">Blitz</th><th scope="col">Rapid</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Lichess</th><td>0.79</td><td>0.75</td><td>0.69</td></tr>
+        <tr><th scope="row">chess.com</th><td>0.60</td><td>0.53</td><td>0.71</td></tr>
+      </tbody>
+    </table>
+    <p>On Lichess, b rises with the level, from 0.67-0.75 under 1200 to 0.85-0.89 above 2400. Ratings predict results best among the strongest players.</p>
+
+    <h2>Noisy ratings explain only part of it</h2>
+    <p>A rating is an estimate. It wanders around a player's strength, up after a good run, down after a bad one, so the gap between two ratings is partly noise, and even an exact formula gives a flatter curve when read on ratings. To see how much, players of fixed strength were simulated, with results that follow the formula exactly and ratings that move as on each site.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">Simulation: the formula exactly right</th><th scope="col">b read on ratings</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">chess.com</th><td>0.88</td></tr>
+        <tr><th scope="row">Lichess since 2020</th><td>0.94</td></tr>
+        <tr><th scope="row">Lichess before 2020</th><td>0.89</td></tr>
+      </tbody>
+    </table>
+    <p>Noise brings b down to about 0.9. The real values, 0.5 to 0.8, need something more. Strength itself may change from day to day, or players may improve faster than their rating follows. These data cannot tell.</p>
+
+    <h2>Over the years</h2>
+    <section class="figure wide" id="chart-years" aria-labelledby="years-title">
+      <h3 id="years-title">What a rating point is worth against the formula, year by year</h3>
+      <p class="sub">b, where 1 means the formula is right, with 95% bands. chess.com comes from a smaller sample, hence the wide bands.</p>
+    </section>
+    <p>On Lichess the fall is steady from 2016 to 2022 and stops after that. It is not a jump at a change of the rating system. chess.com shows the same fall in every cadence; its rapid held at about 1 until 2020. One guess is the wave of new players after 2020, many of them improving quickly. We did not test it, and the Lichess fall started four years earlier.</p>
+
+    <h2>White is worth 13 to 24 rating points</h2>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">White, between equal ratings</th><th scope="col">Bullet</th><th scope="col">Blitz</th><th scope="col">Rapid</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Lichess, White's score</th><td>51.5%</td><td>51.8%</td><td>52.0%</td></tr>
+        <tr><th scope="row">Lichess, in rating points</th><td>13.2</td><td>16.7</td><td>20.0</td></tr>
+        <tr><th scope="row">chess.com, White's score</th><td>51.4%</td><td>51.8%</td><td>51.9%</td></tr>
+        <tr><th scope="row">chess.com, in rating points</th><td>16.0</td><td>24.1</td><td>18.5</td></tr>
+      </tbody>
+    </table>
+    <p>The edge is much the same at every level and does not move over 2014-2026. It only grows at the top of Lichess, where White scores 52.4% to 52.9% above 2400.</p>
+
+    <h2>A tempting filter would have hidden part of it</h2>
+    <p>Keeping only the games where both ratings moved little looks like a natural way to drop new accounts. But how far a rating moves depends on the result. A new account that beats a much stronger player gains a lot and is dropped; the same account losing as expected moves little and stays. The filter keeps the expected results and drops the upsets, so the favourite looks stronger: on the Lichess dumps it cuts the shortfall at 400 points or more in half. It should not be used for anything that compares results with a prediction.</p>
+
+    <h2>How to read it</h2>
+    <ul class="limits">
+      <li><strong>The cause is not established.</strong> Rating noise explains part of the gap; the rest is only described.</li>
+      <li><strong>Lichess's own prediction uses the rating deviation,</strong> which the dumps do not give. For two settled players it is a few percent flatter than the Elo curve, far from the gap measured here.</li>
+      <li><strong>The chess.com samples are not the whole site,</strong> and large gaps are rare in both.</li>
+      <li><strong>chess.com opponents' ratings are worked back with the site's rule,</strong> which makes the curve look a little steeper than it is.</li>
+      <li><strong>Results only.</strong> Nothing here says whether the favourite played worse moves or only lost more often.</li>
+    </ul>
+
+    <p class="source">The full report, with every table and the code that produced them, is in <a href="https://github.com/Menak49/chess-studies/tree/main/studies/calibration">chess-studies on GitHub</a>.</p>
+    <!-- pager -->
+    <nav class="pager" aria-label="More studies">
+      <a rel="prev" href="rating-peaks.html"><span>Previous board</span>Is a rating peak real?</a>
+      <a rel="next" href="cheaters.html"><span>Next board</span>What do cheaters cost honest players?</a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="site-foot">
+    <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
+    <p>Game data from chess.com and Lichess. Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
+  </footer>
+</body>
+</html>

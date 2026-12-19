@@ -132,10 +132,14 @@ export function numbersTable(container, headers, rows, summary = "Show the numbe
 
 /**
  * Lines over time with their 95% bands.
- * series: [{ name, color, points: [{ x, y, lo, hi, label }] }]
+ * series: [{ name, color, dash?, points: [{ x, y, lo, hi, label }] }]
+ * By default x is a year and y starts at 0; xTicks, xFormat and yMin change that.
  */
-export function lineChart(container, { series, xDomain, yMax, yTicks, format, events = [], height = 300, ariaLabel }) {
-  legend(container, series.map((s) => ({ label: s.name, color: s.color })));
+export function lineChart(container, {
+  series, xDomain, yMin = 0, yMax, yTicks, format, events = [], height = 300, ariaLabel,
+  xTicks = null, xFormat = String, step = "quarter", missing = "too few games", endLabels = true,
+}) {
+  legend(container, series.map((s) => ({ label: s.name, color: s.color, shape: s.dash ? "dashed" : "" })));
   const xs = [...new Set(series.flatMap((s) => s.points.map((p) => p.x)))].sort((a, b) => a - b);
 
   frame(container, (svg, width, tip) => {
@@ -145,7 +149,8 @@ export function lineChart(container, { series, xDomain, yMax, yTicks, format, ev
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", ariaLabel);
     const x = scale(xDomain, [m.left, width - m.right]);
-    const y = scale([0, yMax], [height - m.bottom, m.top]);
+    const y = scale([yMin, yMax], [height - m.bottom, m.top]);
+    const base = y(yMin);
 
     const grid = el("g", { class: "grid" }, svg);
     const axis = el("g", { class: "axis" }, svg);
@@ -153,18 +158,24 @@ export function lineChart(container, { series, xDomain, yMax, yTicks, format, ev
       el("line", { x1: m.left, x2: width - m.right, y1: y(t), y2: y(t) }, grid);
       text(axis, m.left - 8, y(t) + 4, format(t), { class: "tick", "text-anchor": "end" }).classList.add("tick");
     }
-    el("line", { x1: m.left, x2: width - m.right, y1: y(0), y2: y(0) }, axis);
-    const step = narrow ? 2 : 1;
-    for (let year = xDomain[0]; year <= xDomain[1]; year += step) {
-      el("line", { x1: x(year), x2: x(year), y1: y(0), y2: y(0) + 5 }, axis);
-      const t = text(axis, x(year), height - m.bottom + 19, String(year), { "text-anchor": "middle" });
-      t.classList.add("tick");
+    el("line", { x1: m.left, x2: width - m.right, y1: base, y2: base }, axis);
+    if (yMin < 0) el("line", { class: "zero", x1: m.left, x2: width - m.right, y1: y(0), y2: y(0) }, svg);
+    let ticks = xTicks;
+    if (!ticks) {
+      ticks = [];
+      for (let year = xDomain[0]; year <= xDomain[1]; year += 1) ticks.push(year);
+    }
+    if (narrow && ticks.length > 7) ticks = ticks.filter((_, i) => i % 2 === 0);
+    for (const t of ticks) {
+      el("line", { x1: x(t), x2: x(t), y1: base, y2: base + 5 }, axis);
+      const label = text(axis, x(t), height - m.bottom + 19, xFormat(t), { "text-anchor": "middle" });
+      label.classList.add("tick");
     }
 
     for (const ev of events) {
       const g = el("g", { class: "event" }, svg);
-      el("line", { x1: x(ev.x), x2: x(ev.x), y1: m.top - 6, y2: y(0) }, g);
-      text(g, x(ev.x) + 5, m.top - 8, ev.label);
+      el("line", { x1: x(ev.x), x2: x(ev.x), y1: m.top - 6, y2: base }, g);
+      text(g, x(ev.x) + (ev.anchor === "end" ? -5 : 5), m.top - 8, ev.label, { "text-anchor": ev.anchor || "start" });
     }
 
     const segments = (points, key) => {
@@ -183,7 +194,7 @@ export function lineChart(container, { series, xDomain, yMax, yTicks, format, ev
     for (const s of series) {
       for (const run of segments(s.points, "lo")) {
         const top = run.map((p) => `${x(p.x)},${y(Math.min(p.hi, yMax))}`);
-        const bottom = run.slice().reverse().map((p) => `${x(p.x)},${y(p.lo)}`);
+        const bottom = run.slice().reverse().map((p) => `${x(p.x)},${y(Math.max(p.lo, yMin))}`);
         el("polygon", { points: [...top, ...bottom].join(" "), fill: s.color, "fill-opacity": 0.16 }, svg);
       }
     }
@@ -192,12 +203,13 @@ export function lineChart(container, { series, xDomain, yMax, yTicks, format, ev
         el("polyline", {
           points: run.map((p) => `${x(p.x)},${y(p.y)}`).join(" "),
           fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round",
+          ...(s.dash ? { "stroke-dasharray": "5 4" } : {}),
         }, svg);
       }
     }
 
     // Direct labels at the line ends, pushed apart so they never overlap.
-    if (!narrow) {
+    if (!narrow && endLabels) {
       const ends = series.map((s) => {
         const lastPoint = [...s.points].reverse().find((p) => p.y != null);
         return { s, y: y(lastPoint.y) };
@@ -210,11 +222,11 @@ export function lineChart(container, { series, xDomain, yMax, yTicks, format, ev
       }
     }
 
-    const cross = el("line", { class: "crosshair", y1: m.top, y2: y(0), visibility: "hidden" }, svg);
+    const cross = el("line", { class: "crosshair", y1: m.top, y2: base, visibility: "hidden" }, svg);
     const dots = series.map((s) => el("circle", { r: 4.5, fill: s.color, stroke: "var(--paper)", "stroke-width": 2, visibility: "hidden" }, svg));
     const hit = el("rect", {
-      class: "hit", x: m.left, y: m.top, width: width - m.left - m.right, height: y(0) - m.top, tabindex: 0,
-      "aria-label": `${ariaLabel}. Use the left and right arrow keys to read each quarter.`,
+      class: "hit", x: m.left, y: m.top, width: width - m.left - m.right, height: base - m.top, tabindex: 0,
+      "aria-label": `${ariaLabel}. Use the left and right arrow keys to read each ${step}.`,
     }, svg);
 
     let index = -1;
@@ -234,7 +246,7 @@ export function lineChart(container, { series, xDomain, yMax, yTicks, format, ev
         } else dots[k].setAttribute("visibility", "hidden");
         if (p && p.label) head = p.label;
         const value = p && p.y != null ? p.y : -Infinity;
-        return { value, html: `<div class="t-row" style="color:${s.color}"><span class="swatch"></span><span class="k">${s.name}</span><span class="v">${p && p.y != null ? format(p.y, 1) : "too few games"}</span></div>` };
+        return { value, html: `<div class="t-row" style="color:${s.color}"><span class="swatch"></span><span class="k">${s.name}</span><span class="v">${p && p.y != null ? format(p.y, 1) : missing}</span></div>` };
       }).sort((a, b) => b.value - a.value).map((r) => r.html);
       const yTop = Math.min(...series.map((s) => {
         const p = s.points.find((q) => q.x === at);

@@ -9,20 +9,58 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
   <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/menu.js"></script>
   <script type="module" src="assets/js/traps.js"></script>
 </head>
 <body>
   <header class="site-head">
     <a class="site-name" href="./">Chess studies</a>
-    <nav aria-label="Studies">
-      <ul>
-        <li><a href="opening-traps.html" aria-current="page">Opening traps</a></li>
-        <li><a href="tilt.html">Tilt</a></li>
-      </ul>
+    <!-- studies-menu -->
+    <nav class="head-links" aria-label="Site">
+      <a href="puzzle.html">Puzzle</a>
+      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Studies <span class="count">8</span></button>
     </nav>
+    <dialog class="boards" aria-labelledby="boards-title">
+      <div class="boards-top">
+        <h2 id="boards-title">Pairings</h2>
+        <button type="button" class="close">Close</button>
+      </div>
+      <label class="find">Find a study <input type="search" placeholder="tilt, rating, Lichess"></label>
+      <table class="pairings">
+        <thead><tr><th scope="col">Board</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How people play</th></tr>
+            <tr class="current" data-search="do players learn opening traps? how people play yes, when a video makes a trap famous. traps nobody made famous barely moved. eleven traps lichess and chess.com 2018 to 2025"><td class="board-no">1</td><td><a href="opening-traps.html" aria-current="page">Do players learn opening traps?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is the game after a loss worse? how people play yes, by about 9 rating points, and 16 after three losses in a row. 972 players, 5 million games chess.com nov 2024 to oct 2026"><td class="board-no">2</td><td><a href="tilt.html">Is the game after a loss worse?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="do chess players get rusty? how people play yes, after a month or more away: about 28 points in the first ten games. a first sample showed none. 1,440 breaks of a month or more chess.com nov 2024 to oct 2026"><td class="board-no">3</td><td><a href="rust.html">Do chess players get rusty?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="is a rating peak real? how people play mostly: a third of a 200-point climb lasts, but the engine sees no better moves. 5,552 climbs by 787 players chess.com nov 2024 to oct 2026"><td class="board-no">4</td><td><a href="rating-peaks.html">Is a rating peak real?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How ratings work</th></tr>
+            <tr data-search="is a rating gap worth what the sites say? how ratings work no. the favourite scores less than the gap predicts, on both sites. 32 million lichess and 6 million chess.com games lichess and chess.com 2014 to 2026"><td class="board-no">5</td><td><a href="rating-gaps.html">Is a rating gap worth what the sites say?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="what do cheaters cost honest players? how ratings work almost no rating: about half a point at any moment. 648 players, every game of the month lichess and chess.com july 2026"><td class="board-no">6</td><td><a href="cheaters.html">What do cheaters cost honest players?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="do the sites hand out more points in some years? how ratings work chess.com does not. lichess adds a little to every win, by hand. 36.7 million lichess games, 12.1 million chess.com rating changes lichess and chess.com 2014 to 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Do the sites hand out more points in some years?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is a 1500 today worth a 1500 in 2014? how ratings work as far as the moves can tell, yes. 19,127 games re-scored with stockfish lichess and chess.com 2014 to 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>No study matches these words. Try a site, a year or a word from a question.</p>
+      <p class="legend-results">1-0 the answer is yes, 0-1 it is no, ½-½ it depends. <a href="./">The full pairings</a></p>
+    </dialog>
+    <!-- /studies-menu -->
   </header>
 
   <main class="page">
+    <!-- game-header -->
+    <dl class="game-header wide" aria-label="The study as a game">
+      <div><dt>Event</dt><dd>Chess studies</dd></div>
+      <div><dt>Site</dt><dd>Lichess and chess.com</dd></div>
+      <div><dt>Date</dt><dd>2018 to 2025</dd></div>
+      <div><dt>Board</dt><dd>1, how people play</dd></div>
+      <div><dt>Result</dt><dd class="res">½-½</dd></div>
+      <div class="white"><dt>White</dt><dd>Do players learn opening traps?</dd></div>
+      <div class="black"><dt>Black</dt><dd>Eleven traps</dd></div>
+    </dl>
+    <!-- /game-header -->
     <div class="page-title">
       <h1>Do players learn opening traps?</h1>
       <p class="lede">When a video makes a trap famous, the players it targets learn to avoid it. Most traps nobody made famous catch as many players as ever. Lichess and chess.com, 2018 to 2025.</p>
@@ -119,6 +157,11 @@
     </ul>
 
     <p class="source">The full report, with every table and the code that produced them, is in <a href="https://github.com/Menak49/chess-studies/tree/main/studies/trap-immunity">chess-studies on GitHub</a>.</p>
+    <!-- pager -->
+    <nav class="pager" aria-label="More studies">
+      <a rel="next" href="tilt.html"><span>Next board</span>Is the game after a loss worse?</a>
+    </nav>
+    <!-- /pager -->
   </main>
 
   <footer class="site-foot">

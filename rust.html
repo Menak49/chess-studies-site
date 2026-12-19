@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do chess players get rusty? | Chess studies</title>
+  <meta name="description" content="After a month or more away from chess.com, players play about 28 rating points below similar players in their first ten games, and it fades slowly. A first sample said the opposite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/menu.js"></script>
+  <script type="module" src="assets/js/rust.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Chess studies</a>
+    <!-- studies-menu -->
+    <nav class="head-links" aria-label="Site">
+      <a href="puzzle.html">Puzzle</a>
+      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Studies <span class="count">8</span></button>
+    </nav>
+    <dialog class="boards" aria-labelledby="boards-title">
+      <div class="boards-top">
+        <h2 id="boards-title">Pairings</h2>
+        <button type="button" class="close">Close</button>
+      </div>
+      <label class="find">Find a study <input type="search" placeholder="tilt, rating, Lichess"></label>
+      <table class="pairings">
+        <thead><tr><th scope="col">Board</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How people play</th></tr>
+            <tr data-search="do players learn opening traps? how people play yes, when a video makes a trap famous. traps nobody made famous barely moved. eleven traps lichess and chess.com 2018 to 2025"><td class="board-no">1</td><td><a href="opening-traps.html">Do players learn opening traps?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is the game after a loss worse? how people play yes, by about 9 rating points, and 16 after three losses in a row. 972 players, 5 million games chess.com nov 2024 to oct 2026"><td class="board-no">2</td><td><a href="tilt.html">Is the game after a loss worse?</a></td><td class="res">1-0</td></tr>
+            <tr class="current" data-search="do chess players get rusty? how people play yes, after a month or more away: about 28 points in the first ten games. a first sample showed none. 1,440 breaks of a month or more chess.com nov 2024 to oct 2026"><td class="board-no">3</td><td><a href="rust.html" aria-current="page">Do chess players get rusty?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="is a rating peak real? how people play mostly: a third of a 200-point climb lasts, but the engine sees no better moves. 5,552 climbs by 787 players chess.com nov 2024 to oct 2026"><td class="board-no">4</td><td><a href="rating-peaks.html">Is a rating peak real?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How ratings work</th></tr>
+            <tr data-search="is a rating gap worth what the sites say? how ratings work no. the favourite scores less than the gap predicts, on both sites. 32 million lichess and 6 million chess.com games lichess and chess.com 2014 to 2026"><td class="board-no">5</td><td><a href="rating-gaps.html">Is a rating gap worth what the sites say?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="what do cheaters cost honest players? how ratings work almost no rating: about half a point at any moment. 648 players, every game of the month lichess and chess.com july 2026"><td class="board-no">6</td><td><a href="cheaters.html">What do cheaters cost honest players?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="do the sites hand out more points in some years? how ratings work chess.com does not. lichess adds a little to every win, by hand. 36.7 million lichess games, 12.1 million chess.com rating changes lichess and chess.com 2014 to 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Do the sites hand out more points in some years?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is a 1500 today worth a 1500 in 2014? how ratings work as far as the moves can tell, yes. 19,127 games re-scored with stockfish lichess and chess.com 2014 to 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>No study matches these words. Try a site, a year or a word from a question.</p>
+      <p class="legend-results">1-0 the answer is yes, 0-1 it is no, ½-½ it depends. <a href="./">The full pairings</a></p>
+    </dialog>
+    <!-- /studies-menu -->
+  </header>
+
+  <main class="page">
+    <!-- game-header -->
+    <dl class="game-header wide" aria-label="The study as a game">
+      <div><dt>Event</dt><dd>Chess studies</dd></div>
+      <div><dt>Site</dt><dd>chess.com</dd></div>
+      <div><dt>Date</dt><dd>Nov 2024 to Oct 2026</dd></div>
+      <div><dt>Board</dt><dd>3, how people play</dd></div>
+      <div><dt>Result</dt><dd class="res">1-0</dd></div>
+      <div class="white"><dt>White</dt><dd>Do chess players get rusty?</dd></div>
+      <div class="black"><dt>Black</dt><dd>1,440 breaks of a month or more</dd></div>
+    </dl>
+    <!-- /game-header -->
+    <div class="page-title">
+      <h1>Do chess players get rusty?</h1>
+      <p class="lede">Yes, after a month or more away: about 28 rating points below similar players in the first ten games, and it fades slowly. But a first sample of breaks showed no rust, and we do not know why. chess.com, November 2024 to October 2026.</p>
+    </div>
+
+    <form class="aside scoresheet" id="return-sheet" aria-label="Games after a break">
+      <table>
+        <caption>The games after a break, against players who only took a night or two off. Rating points.</caption>
+        <thead>
+          <tr><th scope="col">Games 1 to 10</th><th scope="col">11 to 50</th><th scope="col">51 to 100</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="result cost">&minus;28</td><td class="result cost">&minus;18</td><td class="result cost">&minus;17</td></tr>
+        </tbody>
+      </table>
+      <fieldset class="choice">
+        <legend>Length of the break</legend>
+        <label><input type="radio" name="length" value="30 days or more" checked><span>30 days or more</span></label>
+        <label><input type="radio" name="length" value="30-89 days"><span>30 to 89</span></label>
+        <label><input type="radio" name="length" value="90 days or more"><span>90 or more</span></label>
+      </fieldset>
+      <p class="verdict" aria-live="polite"></p>
+    </form>
+
+    <h2>What we found</h2>
+    <ul>
+      <li>After a month or more away, players play about <strong>28 rating points</strong> below similar players who only took a night or two off, in their first ten games. It is still 17 points after a hundred games.</li>
+      <li>A longer break is not worse. After 90 days or more, the first ten games cost the same 28 points.</li>
+      <li>A first, smaller sample showed no rust at all. Chance is a poor explanation and none of our checks accounts for it. Rust is likely; how much is less certain than the intervals say.</li>
+      <li>A break costs the progress you would have made. One to three months after the return, players stand 26 points behind similar players who kept playing.</li>
+      <li>The clock is rusty too: 10% more time per move in the first ten games, and about 3 more games lost on time per 100.</li>
+      <li>After 90 days away, chess.com moves your rating about twice as fast in the first game.</li>
+    </ul>
+
+    <h2>How it was measured</h2>
+    <p>A break is a gap with no live game of any kind on chess.com, rated or not, after which the player comes back in the same cadence. Two samples were drawn, both over November 2024 to October 2026.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col"></th><th scope="col">First sample</th><th scope="col">Second sample</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Players</th><td>972, active in autumn 2026</td><td>4,000 of their opponents</td></tr>
+        <tr><th scope="row">Breaks of 30 days or more</th><td>331</td><td>1,109</td></tr>
+        <tr><th scope="row">Breaks of 90 days or more</th><td>84</td><td>467</td></tr>
+      </tbody>
+    </table>
+    <p>The first sample could only contain players still active in autumn 2026, so not someone who came back, played badly and quit. The second was drawn to fix that and to narrow the intervals. Its questions, size and code were committed before its results.</p>
+    <p>Each break is set against up to five other players at an ordinary pause of 12 hours to 3 days: same cadence, same usual level, about as much play, around the same date, and a rating as far from their usual level when they stopped. Every game is judged against the player's usual level <strong>before</strong> the break, which stays fixed. Otherwise a player who comes back weaker would look recovered as soon as their rating dropped.</p>
+
+    <h2>The first games back</h2>
+    <p>This is the shape rust should have: a low start, then a slow climb. 28 points is about 4 points of score in 100 games. A player would feel it as a few more losses, not as a different level.</p>
+
+    <section class="figure wide" id="chart-return" aria-labelledby="return-title">
+      <h3 id="return-title">Strength after a break of 30 days or more, by games since the return</h3>
+      <p class="sub">Rating points, against similar players back from an ordinary pause. Dots are estimates, lines their 95% interval.</p>
+    </section>
+
+    <p>Over the first ten games the loss is close in every cadence: 25 points in bullet, 32 in blitz, 24 in rapid. Players under 1000 lose the most, 56 points.</p>
+
+    <h2>Two samples, two answers</h2>
+    <p>The two samples differ on the first ten games, by 42 points, and agree after that. We checked what could explain it, once both results were known:</p>
+    <ul>
+      <li><strong>The calculation is the same.</strong> The second sample's code finds +17 on the first sample.</li>
+      <li><strong>It is not the volume of play.</strong> The second sample shows a loss at every volume.</li>
+      <li><strong>As far as we can tell, it is not how the first players were chosen.</strong> Giving the second sample the same selection, on activity in autumn 2026, still leaves a loss of 24 points.</li>
+    </ul>
+    <p>That leaves chance, or something we have not thought of. We trust the second sample more: it has three times as many breaks, its players were not chosen on what they did afterwards, and it was designed to settle this question.</p>
+
+    <h2>Returns are uneven</h2>
+    <p>Even with a thousand breaks, the interval on the first ten games is &plusmn;13 points. A return is much less predictable than an ordinary day of chess.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">First ten games, rating points</th><th scope="col">After 30 days or more</th><th scope="col">After an ordinary pause</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Spread of strength (standard deviation)</th><td>180</td><td>138</td></tr>
+        <tr><th scope="row">due to the luck of ten games, at most</th><td>115</td><td>112</td></tr>
+        <tr><th scope="row">due to players differing, at least</th><td>139</td><td>80</td></tr>
+        <tr><th scope="row">Spread of the rating change</th><td>46</td><td>26</td></tr>
+      </tbody>
+    </table>
+    <p>Some players come back much weaker, others as strong as before, a few stronger, and their rating swings almost twice as much as usual. Halving the interval would take about 16,000 players.</p>
+
+    <h2>Where the rating ends up</h2>
+    <p>One to three months after the return, players who left are back at about their old level. Those who kept playing have moved on in the meantime: the controls played 722 games on average during a break of a month or more.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">Rating 30 to 90 days after the return, against the old level</th><th scope="col">Left</th><th scope="col">Kept playing</th><th scope="col">Difference</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Second sample, 30 days or more</th><td>+6</td><td>+32</td><td>&minus;26 (&minus;39 to &minus;12)</td></tr>
+        <tr><th scope="row">First sample, 30 days or more</th><td>+39</td><td>+78</td><td>&minus;39 (&minus;67 to &minus;13)</td></tr>
+      </tbody>
+    </table>
+    <p>Here the two samples agree. This part rests on weaker ground than the first games, because a player who is improving is less likely to stop. Yet those who took a break were not improving more slowly beforehand.</p>
+
+    <h2>The clock is rusty too</h2>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">First ten games back, after 30 days or more</th><th scope="col">Second sample</th><th scope="col">First sample</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Time used per move</th><td>+10% (8 to 12)</td><td>+7% (4 to 11)</td></tr>
+        <tr><th scope="row">Games lost on time, per 100</th><td>+2.7 (1.6 to 4.3)</td><td>+2.1 (0.0 to 4.5)</td></tr>
+      </tbody>
+    </table>
+    <p>Players who come back think longer and run out of time more often. A few extra losses on time are worth at most 2 or 3 points of score in 100 games, so they may be a good part of the rust.</p>
+
+    <h2>chess.com moves a returning player's rating faster</h2>
+    <p>Between regular players, chess.com moves a rating by 16 &times; (score &minus; expected score), so a win against an equal opponent is worth 8 points. After a long break the multiplier is higher, because the site is less sure of a rating that has not been used.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">Multiplier (median)</th><th scope="col">Game 1</th><th scope="col">2 to 3</th><th scope="col">4 to 6</th><th scope="col">7 to 10</th><th scope="col">11 to 20</th><th scope="col">21 to 40</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">7 to 29 days away</th><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td><td>16</td></tr>
+        <tr><th scope="row">30 to 89 days away</th><td>19</td><td>17</td><td>17</td><td>17</td><td>16</td><td>16</td></tr>
+        <tr><th scope="row">90 days or more away</th><td>34</td><td>27</td><td>25</td><td>22</td><td>19</td><td>16</td></tr>
+      </tbody>
+    </table>
+    <p>After three months away, a win is worth about 17 points in the first game, and a bad evening costs as much more. It makes a rough return look rougher. It does not change the strength measured above, which is judged against the level before the break.</p>
+
+    <h2>Do people leave because they are losing?</h2>
+    <p>A little, and only before breaks of less than a month. The last game before a long break is lost 53% of the time, against 51% before an ordinary pause. Long breaks look more like holidays or exams than like giving up after a defeat.</p>
+
+    <h2>How to read it</h2>
+    <ul class="limits">
+      <li><strong>Two samples, two answers on the first ten games.</strong> Only a third sample could settle the size.</li>
+      <li><strong>Those who never came back are missing,</strong> and so are returns after October 2026.</li>
+      <li><strong>A break from chess.com is not always a break from chess.</strong> These players may have played on Lichess, over the board or solved puzzles, which would hide some rust.</li>
+      <li><strong>Nothing here applies to a break of several years.</strong> The longest last about a year and a half.</li>
+      <li><strong>Results only.</strong> No engine was run.</li>
+      <li><strong>Heavy players.</strong> Half of the second sample had played 275 games or more in the 90 days before the break.</li>
+    </ul>
+
+    <p class="source">The full report, with every table and the code that produced them, is in <a href="https://github.com/Menak49/chess-studies/tree/main/studies/rust">chess-studies on GitHub</a>.</p>
+    <!-- pager -->
+    <nav class="pager" aria-label="More studies">
+      <a rel="prev" href="tilt.html"><span>Previous board</span>Is the game after a loss worse?</a>
+      <a rel="next" href="rating-peaks.html"><span>Next board</span>Is a rating peak real?</a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="site-foot">
+    <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
+    <p>Game data from chess.com. Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
+  </footer>
+</body>
+</html>

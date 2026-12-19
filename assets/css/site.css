@@ -138,28 +138,168 @@ strong {
   text-decoration: none;
 }
 
-.site-head nav ul {
+/* The header: the puzzle, and the pairings of every study in a dialog you
+   can search. It holds any number of studies. */
+.head-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  align-items: center;
+  gap: 1.25rem;
 }
 
-.site-head nav li + li {
-  margin-top: 0;
-}
-
-.site-head nav a {
+.head-links a {
+  font-weight: 700;
+  font-size: 0.95rem;
   text-decoration: none;
+}
+
+.head-links a:hover,
+.head-links a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.menu-button {
+  font: 700 0.95rem/1 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 0.45rem 0.8rem;
+  min-height: 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.menu-button:hover {
+  background: var(--tint);
+}
+
+.menu-button .count {
+  font-weight: 400;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.boards {
+  width: min(46rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 3rem);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 1.25rem 1.5rem 1rem;
+  color: var(--ink);
+}
+
+.boards::backdrop {
+  background: rgb(27 35 64 / 0.45);
+}
+
+.boards-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.boards-top h2 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.boards .close {
+  font: 700 0.9rem/1 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+}
+
+.find {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.find input {
+  font: 400 1rem var(--sans);
+  color: var(--ink);
+  padding: 0.55rem 0.7rem;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 4px;
+}
+
+.find input:focus-visible {
+  border-color: var(--ink);
+}
+
+.boards .empty {
   color: var(--ink-soft);
 }
 
-.site-head nav a:hover,
-.site-head nav a[aria-current="page"] {
-  color: var(--ink);
+.legend-results {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 40rem) {
+  .boards {
+    padding: 1rem;
+  }
+}
+
+/* Previous and next study, at the foot of each study. */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 2rem;
+  margin-top: calc(var(--step) * 1.5);
+  padding-top: var(--step);
+  border-top: 2px solid var(--ink);
+}
+
+.pager a {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.pager a:hover {
   text-decoration: underline;
+}
+
+.pager a span {
+  display: block;
+  font: 400 0.85rem/1.4 var(--sans);
+  color: var(--ink-soft);
+  margin-bottom: 0.2rem;
+}
+
+.pager a[rel="next"] {
+  grid-column: 2;
+  text-align: right;
+}
+
+@media (max-width: 40rem) {
+  .pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pager a[rel="next"] {
+    grid-column: 1;
+    text-align: left;
+  }
 }
 
 /* Text column, a margin for the diagrams, and room for wide figures. */
@@ -231,51 +371,148 @@ strong {
   margin-bottom: 0.5rem;
 }
 
-/* --- Home ------------------------------------------------------------ */
+/* --- Home: the pairings sheet ---------------------------------------- */
 
-.contents {
-  list-style: none;
-  padding: 0;
-  margin: calc(var(--step) * 1.5) 0 0;
-  border-top: 2px solid var(--ink);
-}
-
-.contents > li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.5rem 2.5rem;
-  align-items: center;
-  padding: calc(var(--step) * 1.25) 0;
-  border-bottom: 1px solid var(--rule);
-  margin: 0;
-}
-
-.contents h2 {
-  font-size: 1.6rem;
-  margin: 0 0 0.6rem;
-}
-
-.contents h2 a {
-  text-decoration: none;
-}
-
-.contents h2 a:hover {
-  text-decoration: underline;
-}
-
-.contents p {
-  margin: 0 0 0.5rem;
-  max-width: 34rem;
-}
-
-.contents .facts {
-  color: var(--ink-soft);
+/* One board per study, with the columns of a tournament's pairings: board,
+   White (the question), result, Black (the games), site and date. */
+table.pairings {
+  width: 100%;
+  border-collapse: collapse;
   font-size: 0.95rem;
 }
 
-@media (max-width: 40rem) {
-  .contents > li {
-    grid-template-columns: 1fr;
+.pairings caption {
+  text-align: left;
+  font: 600 1.2rem/1.3 var(--serif);
+  margin-bottom: 0.6rem;
+}
+
+.pairings th,
+.pairings td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pairings thead th {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink);
+  padding-block: 0.4rem;
+}
+
+.pairings tr.section th {
+  font: 600 1.05rem/1.3 var(--serif);
+  padding-top: 1.1rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.pairings .board-no {
+  width: 3.5rem;
+  text-align: center;
+  font: 600 1.1rem/1.4 var(--serif);
+  background: var(--tint);
+  font-variant-numeric: tabular-nums;
+}
+
+.pairings .res {
+  width: 4.5rem;
+  text-align: center;
+  font: 600 1rem/1.5 var(--serif);
+  white-space: nowrap;
+}
+
+.pairings a {
+  text-decoration: none;
+}
+
+.pairings a:hover {
+  text-decoration: underline;
+}
+
+.pairings tr.current td {
+  background: var(--tint);
+}
+
+.pairings tr.current a {
+  font-weight: 700;
+}
+
+.pairings.big {
+  margin-top: calc(var(--step) * 1.5);
+}
+
+.pairings.big tbody th {
+  font: 600 1.15rem/1.3 var(--serif);
+  width: 40%;
+}
+
+.pairings.big .answer {
+  display: block;
+  margin-top: 0.3rem;
+  font: 400 0.92rem/1.45 var(--sans);
+  color: var(--ink-soft);
+}
+
+.pairings.big .black,
+.pairings.big .site,
+.pairings.big .date {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.pairings.big .date {
+  white-space: nowrap;
+}
+
+.puzzle-call {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.home-board .note {
+  margin-top: 0.75rem;
+}
+
+/* Narrow screens: each board becomes a block, the extra columns a line under it. */
+@media (max-width: 52rem) {
+  .pairings.big thead {
+    display: none;
+  }
+
+  .pairings.big tbody tr:not(.section) {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .pairings.big tbody tr:not(.section) > * {
+    border: 0;
+  }
+
+  .pairings.big tbody th {
+    width: auto;
+  }
+
+  .pairings.big .board-no {
+    grid-row: span 4;
+  }
+
+  .pairings.big .black,
+  .pairings.big .site,
+  .pairings.big .date {
+    grid-column: 2 / -1;
+    padding-block: 0 0.15rem;
+  }
+
+  .pairings.big .date {
+    padding-bottom: 0.75rem;
+  }
+
+  .pairings.big tr.section th {
+    display: block;
   }
 }
 
@@ -531,7 +768,7 @@ strong {
   color: var(--red);
 }
 
-.streak-choice {
+.choice {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -540,18 +777,18 @@ strong {
   border: 0;
 }
 
-.streak-choice legend {
+.choice legend {
   font-size: 0.95rem;
   margin-bottom: 0.45rem;
   padding: 0;
 }
 
-.streak-choice label {
+.choice label {
   position: relative;
   cursor: pointer;
 }
 
-.streak-choice input {
+.choice input {
   position: absolute;
   opacity: 0;
   inset: 0;
@@ -559,7 +796,7 @@ strong {
   cursor: pointer;
 }
 
-.streak-choice span {
+.choice span {
   display: inline-block;
   font-size: 0.9rem;
   font-weight: 600;
@@ -569,12 +806,12 @@ strong {
   min-height: 2.5rem;
 }
 
-.streak-choice input:checked + span {
+.choice input:checked + span {
   background: var(--ink);
   color: var(--paper);
 }
 
-.streak-choice input:focus-visible + span {
+.choice input:focus-visible + span {
   outline: 2px solid var(--g3);
   outline-offset: 2px;
 }
@@ -884,34 +1121,13 @@ table.plain thead th {
 }
 
 @media print {
-  .site-head nav,
+  .head-links,
+  .pager,
   .stepper,
   .toggle,
   details.numbers summary {
     display: none;
   }
-}
-
-/* Small versions on the home page. */
-.diagram.mini {
-  width: 13rem;
-}
-
-.contents + .source {
-  border-top: 0;
-}
-
-.scoresheet.mini {
-  width: 13rem;
-}
-
-.scoresheet.mini .result {
-  height: 2.6rem;
-  font-size: 1.35rem;
-}
-
-.scoresheet.mini .next .result {
-  font-size: 1.05rem;
 }
 
 table.plain tbody th {
@@ -929,4 +1145,316 @@ table.plain td {
 
 .figure .sub {
   max-width: 40rem;
+}
+
+.legend .swatch.dashed {
+  border-top-style: dashed;
+}
+
+/* --- Ledgers: a scoresheet with a label on each row ------------------- */
+
+.scoresheet.ledger tbody th {
+  text-align: left;
+  font-weight: 400;
+  font-size: 0.88rem;
+  line-height: 1.3;
+  padding: 0.4rem 0.5rem;
+}
+
+.scoresheet.ledger td.result {
+  height: auto;
+  padding: 0.4rem 0.3rem;
+  font-size: 1.3rem;
+}
+
+.scoresheet td.result.cost {
+  color: var(--red);
+}
+
+.scoresheet thead + tbody td.result.cost {
+  font-family: var(--sans);
+  font-size: 1.3rem;
+  background: var(--tint);
+}
+
+.scoresheet.ledger td.result.soft {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.scoresheet .result small {
+  display: block;
+  font: 400 0.75rem/1.3 var(--sans);
+  color: var(--ink-soft);
+}
+
+.choice.compact span {
+  padding: 0.45rem 0.6rem;
+  min-height: 2.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- The rating converter (rating drift) ------------------------------ */
+
+.converter .fields {
+  display: grid;
+  grid-template-columns: 1fr 7rem;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.converter label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.converter select,
+.converter input {
+  font: 600 1rem/1.2 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 0.5rem 0.55rem;
+  min-height: 2.6rem;
+  width: 100%;
+}
+
+.converter input {
+  font: 600 1.3rem/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+
+.converter .flag {
+  display: block;
+  font: 400 0.72rem/1.3 var(--sans);
+  color: var(--ink-soft);
+}
+
+/* --- Year slider (inflation) ------------------------------------------ */
+
+.year-pick {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.8rem;
+  align-items: center;
+  margin: 0.9rem 0 0;
+}
+
+.year-pick output {
+  font: 600 1.6rem/1 var(--serif);
+  font-variant-numeric: tabular-nums;
+  grid-row: span 2;
+}
+
+.year-pick label {
+  font-size: 0.9rem;
+}
+
+.year-pick input[type="range"] {
+  width: 100%;
+  accent-color: var(--ink);
+  margin: 0;
+  min-height: 2rem;
+}
+
+.converter .caption {
+  font-size: 0.95rem;
+  margin: 0 0 0.6rem;
+}
+
+.figure .choice {
+  margin: 0 0 0.75rem;
+}
+
+/* --- A study's header: the seven tags of a game ----------------------- */
+
+.game-header {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: calc(var(--step) * 2) 0 0;
+  border: 1.5px solid var(--ink);
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.game-header > div {
+  border: 1.5px solid var(--ink);
+  border-width: 0 1.5px 1.5px 0;
+  padding: 0.35rem 0.65rem 0.5rem;
+}
+
+.game-header .white {
+  grid-column: span 3;
+}
+
+.game-header .black {
+  grid-column: span 2;
+}
+
+.game-header dt {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.game-header dd {
+  margin: 0;
+  font: 600 1rem/1.3 var(--serif);
+}
+
+.game-header .res {
+  font-size: 1.2rem;
+}
+
+.game-header + .page-title {
+  margin-top: calc(var(--step) * 1.5);
+}
+
+@media (max-width: 52rem) {
+  .game-header {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-header .white,
+  .game-header .black {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --- Puzzle: guess, then read ------------------------------------------- */
+
+.puzzles {
+  list-style: none;
+  padding: 0;
+  margin: calc(var(--step) * 0.5) 0 0;
+}
+
+.puzzle {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+.puzzle .board-no {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  font: 600 1.2rem/1 var(--serif);
+  background: var(--tint);
+}
+
+.puzzle[data-state="solved"] .board-no {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.puzzle h2 {
+  font-size: 1.45rem;
+  margin: 0.2rem 0 0;
+}
+
+.puzzle .facts {
+  margin: 0.35rem 0 0.9rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.guesses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.guesses button {
+  font: 700 0.95rem/1.25 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.guesses button:hover:not(:disabled) {
+  background: var(--tint);
+}
+
+.guesses button:disabled {
+  cursor: default;
+  color: var(--ink-soft);
+  border-color: var(--rule);
+}
+
+/* The right answer is filled with ink; a wrong pick is a lost game, so it is red. */
+.guesses button[data-right] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.guesses button[data-picked]:not([data-right]) {
+  color: var(--red);
+  border-color: var(--red);
+  text-decoration: line-through;
+}
+
+.reveal {
+  margin-top: 1rem;
+}
+
+.reveal p {
+  margin: 0 0 0.4rem;
+}
+
+.puzzle-score {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.puzzle-score th,
+.puzzle-score td {
+  padding-inline: 0;
+}
+
+.puzzle-score .result {
+  font-size: 1.35rem;
+  height: 2.8rem;
+}
+
+.puzzle-score .result.lost {
+  color: var(--red);
+}
+
+.puzzle-score .verdict {
+  margin: 0.75rem 0 0.5rem;
+  min-height: 0;
+}
+
+.pz-reset {
+  font: 400 0.9rem var(--sans);
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 70rem) {
+  .puzzle-score {
+    position: static;
+  }
+}
+
+/* On a phone the text tables wrap instead of running off the screen. */
+@media (max-width: 40rem) {
+  table.plain td {
+    white-space: normal;
+  }
 }

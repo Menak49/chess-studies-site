@@ -200,6 +200,251 @@ def build_tilt(source: Path) -> dict:
     }
 
 
+def interval(row: dict[str, str], est: str, lo: str, hi: str, digits: int = 4) -> dict:
+    return {"est": rounded(row[est], digits), "lo": rounded(row[lo], digits), "hi": rounded(row[hi], digits)}
+
+
+def build_peaks(source: Path) -> dict:
+    tables = source / "studies/rating-peaks/reports/tables"
+    chance = [
+        {
+            "gain": int(row["gain"]),
+            "climbs": int(float(row["played"])),
+            "luck": rounded(row["share_constant"]),
+            "luck_lo": rounded(row["share_constant_low"]),
+            "luck_hi": rounded(row["share_constant_high"]),
+            "luck_trend": rounded(row["share_slow"]),
+            "falls": int(float(row["falls"])),
+        }
+        for row in read_csv(tables / "chance.csv") if row["cadence"] == "all"
+    ]
+    paths = {}
+    for row in read_csv(tables / "paths.csv"):
+        se = float(row["se"]) * 1.96
+        paths.setdefault(row["who"], []).append({
+            "x": int(row["day"]),
+            "y": rounded(row["mean"], 1),
+            "lo": round(float(row["mean"]) - se, 1),
+            "hi": round(float(row["mean"]) + se, 1),
+        })
+
+    def followup(name: str) -> list[dict]:
+        return [
+            {
+                "grouping": row["grouping"],
+                "group": row["group"],
+                "climbs": int(row["climbs"]),
+                "dip": rounded(row["dip"], 1),
+                "height": rounded(row["height"], 1),
+                "change": rounded(row["change"], 1),
+                "control_change": rounded(row["control_change"], 1),
+                "excess": interval(row, "excess", "excess_low", "excess_high", 1),
+                "kept": interval(row, "kept", "kept_low", "kept_high", 3) if row["kept"] else None,
+            }
+            for row in read_csv(tables / name)
+        ]
+
+    accuracy = {row["estimate"]: interval(row, "value", "low", "high", 3) for row in read_csv(tables / "accuracy.csv")}
+    habits = {row["who"]: row for row in read_csv(tables / "habits.csv")}
+    sample = read_csv(tables / "sample.csv")[0]
+    return {
+        "sample": {"players": int(sample["players"]), "games": int(sample["games"]), "climbs": int(sample["climbs"]),
+                   "followed": int(sample["followed"])},
+        "chance": chance,
+        "paths": paths,
+        "followup": followup("followup.csv"),
+        "followup_any": followup("followup_any_control.csv"),
+        "accuracy": accuracy,
+        "habits": {
+            who: {
+                "games_per_day": rounded(row["games_per_day_ratio"], 2),
+                "think": rounded(row["think_ratio"], 2),
+                "still_playing": rounded(row["still_playing"], 3),
+            }
+            for who, row in habits.items()
+        },
+    }
+
+
+def build_rust(source: Path) -> dict:
+    tables = source / "studies/rust/reports/tables"
+    strength = []
+    for row in read_csv(tables / "second_strength.csv"):
+        strength.append({
+            "sample": row["sample"],
+            "group": row["group"],
+            "measure": row["measure"],
+            "breaks": int(row["breaks"]),
+            "after_break": rounded(row["after_break"], 1),
+            "after_pause": rounded(row["after_pause"], 1),
+            "difference": interval(row, "difference", "difference_low", "difference_high", 4),
+        })
+    speed = [
+        {"length": row["length"], "games": f'{row["from_game"]}-{row["to_game"]}' if row["from_game"] != row["to_game"] else row["from_game"],
+         "k": rounded(row["k_median"], 1)}
+        for row in read_csv(tables / "rating_speed.csv")
+    ]
+    spread = {row["group"]: {k: rounded(row[k], 0) for k in ("spread", "spread_luck", "spread_players", "rating_swing")}
+              for row in read_csv(tables / "second_spread.csv")}
+    return {"strength": strength, "speed": speed, "spread": spread}
+
+
+def build_cheaters(source: Path) -> dict:
+    tables = source / "studies/cheaters/reports/tables"
+    prevalence = {row["site"]: row for row in read_csv(tables / "prevalence.csv")
+                  if row["cadence"] == "all" and row["level"] == "all"}
+    cost = {row["site"]: row for row in read_csv(tables / "net_cost.csv")
+            if row["cadence"] == "all" and row["level"] == "all"}
+    refunds = {row["site"]: row for row in read_csv(tables / "refunds.csv")
+               if row["cadence"] == "all" and row["level"] == "all"}
+    month = {
+        site: {
+            "players": int(prevalence[site]["players"]),
+            "games_per_player": round(int(prevalence[site]["games"]) / int(prevalence[site]["players"]), 1),
+            "flagged_games_per_player": round(int(prevalence[site]["games_vs_flagged"]) / int(prevalence[site]["players"]), 1),
+            "share": interval(prevalence[site], "share_vs_flagged_pct", "ci_low", "ci_high", 2),
+            "met_one": rounded(prevalence[site]["players_meeting_one_pct"], 1),
+            "points_before": interval(cost[site], "points_per_month_before_refunds", "before_ci_low", "before_ci_high", 1),
+            "refunded": interval(refunds[site], "refunded_pct", "ci_low", "ci_high", 1),
+            "deficit": interval(cost[site], "lasting_deficit_after_refunds", "deficit_after_ci_low", "deficit_after_ci_high", 2),
+            "deficit_before": rounded(cost[site]["lasting_deficit_before_refunds"], 2),
+        }
+        for site in ("chess.com", "Lichess")
+    }
+    results = [
+        {"site": row["site"], "opponent": row["opponent"], "games": int(row["games"]),
+         "score": rounded(row["score_pct"], 1), "expected": rounded(row["expected_pct"], 1),
+         **interval(row, "score_minus_expected_pct", "ci_low", "ci_high", 2)}
+        for row in read_csv(tables / "results_vs_flagged.csv") if row["cadence"] == "all" and row["level"] == "all"
+    ]
+    cadence = [
+        {"site": row["site"], "cadence": row["cadence"], "games": int(row["games"]),
+         "share": interval(row, "share_vs_flagged_pct", "share_ci_low", "share_ci_high", 2),
+         "score": interval(row, "score_minus_expected_pct", "score_ci_low", "score_ci_high", 1),
+         "refunded": interval(row, "refunded_pct", "refunded_ci_low", "refunded_ci_high", 1),
+         "deficit": interval(row, "lasting_deficit_after_refunds", "deficit_ci_low", "deficit_ci_high", 2)}
+        for row in read_csv(tables / "by_cadence.csv")
+    ]
+    lag = [
+        {"lag": row["last_game_to_ban"], "losses": int(row["losses_to_banned"]),
+         **interval(row, "refunded_pct", "ci_low", "ci_high", 1)}
+        for row in read_csv(tables / "refunds_by_lag.csv")
+    ]
+    return {"month": month, "results": results, "cadence": cadence, "lag": lag}
+
+
+def build_gaps(source: Path) -> dict:
+    tables = source / "studies/calibration/reports/tables"
+    curve = [
+        {"site": row["site"], "cadence": row["cadence"], "gap": row["gap"], "games": int(row["games"]),
+         "expected": rounded(row["expected"]), "observed": rounded(row["observed"]),
+         "surplus": interval(row, "surplus", "surplus_low", "surplus_high", 2),
+         "gap_as_scored": rounded(row["gap_as_scored"], 0)}
+        for row in read_csv(tables / "curve.csv")
+    ]
+    fits = [
+        {"grouping": row["grouping"], "site": row["site"], "cadence": row["cadence"], "group": row["group"],
+         "b": interval(row, "b", "b_low", "b_high", 3),
+         "white": interval(row, "white_points", "white_points_low", "white_points_high", 1)}
+        for row in read_csv(tables / "fit.csv") if row["grouping"] in ("cadence", "year")
+    ]
+    return {"curve": curve, "fits": fits}
+
+
+def monthly_x(month: str) -> float:
+    year, number = month.split("-")
+    return round(int(year) + (int(number) - 0.5) / 12, 4)
+
+
+def build_points(source: Path) -> dict:
+    tables = source / "studies/rating-inflation/reports/tables"
+    regulator = {}
+    for row in read_csv(tables / "lichess_dumps.csv"):
+        if row["speed"] not in ("bullet", "blitz", "rapid") or row["ratio"] == "":
+            continue
+        se = float(row["ratio_se"]) * 1.96
+        regulator.setdefault(row["speed"], []).append({
+            "month": row["month"],
+            "x": monthly_x(row["month"]),
+            "y": rounded(row["ratio"]),
+            "lo": round(float(row["ratio"]) - se, 4),
+            "hi": round(float(row["ratio"]) + se, 4),
+        })
+    for points in regulator.values():
+        points.sort(key=lambda p: p["x"])
+    yearly = [
+        {"year": int(row["year"]), "cadence": row["speed"], "ratio": rounded(row["ratio"]),
+         "win": rounded(row["win_equal"], 1), "net_per_game": rounded(row["net_per_game"], 2),
+         "settled_per_100": rounded(row["settled_gain_per_100"], 1)}
+        for row in read_csv(tables / "lichess_yearly.csv")
+    ]
+    k_by_year: dict[tuple[int, str], list[float]] = {}
+    for row in read_csv(tables / "chesscom_k.csv"):
+        k_by_year.setdefault((int(row["month"][:4]), row["cadence"]), []).append(float(row["k"]))
+    chesscom_k = [
+        {"year": year, "cadence": cadence, "k": round(sum(ks) / len(ks), 2)}
+        for (year, cadence), ks in sorted(k_by_year.items())
+    ]
+    newcomers = [
+        {"year": int(row["joined_year"]), "cadence": row["cadence"], "median": rounded(row["start_median"], 0),
+         "accounts": int(row["accounts"])}
+        for row in read_csv(tables / "chesscom_newcomers.csv")
+    ]
+    return {"regulator": regulator, "yearly": yearly, "chesscom_k": chesscom_k, "newcomers": newcomers}
+
+
+#: elo-drift pools, in the report's words.
+POOLS = {("chesscom", "blitz"): "chess.com blitz", ("chesscom", "rapid"): "chess.com rapid",
+         ("lichess", "blitz"): "Lichess blitz", ("lichess", "rapid"): "Lichess rapid"}
+
+#: The one clock of each pool in part 1 of elo-drift.
+FOCUS_CLOCKS = {"chess.com blitz": "3+0", "chess.com rapid": "15+10", "Lichess blitz": "3+0", "Lichess rapid": "10+0"}
+
+#: The conversion table is fitted between these ratings (elo-drift, "Conversion table").
+CONVERSION_RANGE = (500, 2800)
+
+
+def build_drift(source: Path) -> dict:
+    tables = source / "studies/elo-drift/reports/tables"
+
+    def effects(name: str) -> dict:
+        series = {}
+        for row in read_csv(tables / name):
+            pool = POOLS[(row["platform"], row["time_class"])]
+            series.setdefault(pool, []).append({"year": int(row["year"]), **interval(row, "effect", "ci_low", "ci_high", 2)})
+            reference = int(row["reference_year"])
+        for points in series.values():
+            points.append({"year": reference, "est": 0.0, "lo": None, "hi": None})
+            points.sort(key=lambda p: p["year"])
+        return series
+
+    conversion = [
+        {"from": row["from"], "rating": int(row["rating"]), "to": row["to"],
+         "est": rounded(row["equivalent"], 0), "lo": rounded(row["ci_low"], 0), "hi": rounded(row["ci_high"], 0),
+         "extrapolated": row["extrapolated"] == "True",
+         "outside": not CONVERSION_RANGE[0] <= float(row["equivalent"]) <= CONVERSION_RANGE[1],
+         "people": int(row["people"]), "source": row["source"]}
+        for row in read_csv(tables / "conversion_table.csv")
+    ]
+    first = [
+        {"cadence": row["time_class"], "label": row["label"], **interval(row, "gap", "ci_low", "ci_high", 2)}
+        for row in read_csv(tables / "first_study_gaps.csv")
+    ]
+    return {
+        "clocks": FOCUS_CLOCKS,
+        "focus": effects("focus_year_effects.csv"),
+        "all": effects("year_effects.csv"),
+        "conversion": conversion,
+        "first_study": first,
+    }
+
+
+BUILDS = (
+    ("traps", build_traps), ("tilt", build_tilt), ("peaks", build_peaks), ("rust", build_rust),
+    ("cheaters", build_cheaters), ("gaps", build_gaps), ("points", build_points), ("drift", build_drift),
+)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--source", type=Path, default=SITE.parent / "chess-studies",
@@ -207,7 +452,7 @@ def main() -> None:
     args = parser.parse_args()
     out = SITE / "data"
     out.mkdir(exist_ok=True)
-    for name, build in (("traps", build_traps), ("tilt", build_tilt)):
+    for name, build in BUILDS:
         path = out / f"{name}.json"
         path.write_text(json.dumps(build(args.source), separators=(",", ":")) + "\n", encoding="utf-8")
         print(f"wrote {path.relative_to(SITE)} ({path.stat().st_size // 1024} KB)")
