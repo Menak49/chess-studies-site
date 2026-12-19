@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is a rating peak real? | Chess studies</title>
+  <meta name="description" content="A climb of 200 rating points in a month is rarely luck, and about a third of it lasts. But the moves of climbers do not get better than anyone else's. 937 chess.com players, 2024 to 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/menu.js"></script>
+  <script type="module" src="assets/js/peaks.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Chess studies</a>
+    <!-- studies-menu -->
+    <nav class="head-links" aria-label="Site">
+      <a href="puzzle.html">Puzzle</a>
+      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Studies <span class="count">8</span></button>
+    </nav>
+    <dialog class="boards" aria-labelledby="boards-title">
+      <div class="boards-top">
+        <h2 id="boards-title">Pairings</h2>
+        <button type="button" class="close">Close</button>
+      </div>
+      <label class="find">Find a study <input type="search" placeholder="tilt, rating, Lichess"></label>
+      <table class="pairings">
+        <thead><tr><th scope="col">Board</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How people play</th></tr>
+            <tr data-search="do players learn opening traps? how people play yes, when a video makes a trap famous. traps nobody made famous barely moved. eleven traps lichess and chess.com 2018 to 2025"><td class="board-no">1</td><td><a href="opening-traps.html">Do players learn opening traps?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is the game after a loss worse? how people play yes, by about 9 rating points, and 16 after three losses in a row. 972 players, 5 million games chess.com nov 2024 to oct 2026"><td class="board-no">2</td><td><a href="tilt.html">Is the game after a loss worse?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="do chess players get rusty? how people play yes, after a month or more away: about 28 points in the first ten games. a first sample showed none. 1,440 breaks of a month or more chess.com nov 2024 to oct 2026"><td class="board-no">3</td><td><a href="rust.html">Do chess players get rusty?</a></td><td class="res">1-0</td></tr>
+            <tr class="current" data-search="is a rating peak real? how people play mostly: a third of a 200-point climb lasts, but the engine sees no better moves. 5,552 climbs by 787 players chess.com nov 2024 to oct 2026"><td class="board-no">4</td><td><a href="rating-peaks.html" aria-current="page">Is a rating peak real?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How ratings work</th></tr>
+            <tr data-search="is a rating gap worth what the sites say? how ratings work no. the favourite scores less than the gap predicts, on both sites. 32 million lichess and 6 million chess.com games lichess and chess.com 2014 to 2026"><td class="board-no">5</td><td><a href="rating-gaps.html">Is a rating gap worth what the sites say?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="what do cheaters cost honest players? how ratings work almost no rating: about half a point at any moment. 648 players, every game of the month lichess and chess.com july 2026"><td class="board-no">6</td><td><a href="cheaters.html">What do cheaters cost honest players?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="do the sites hand out more points in some years? how ratings work chess.com does not. lichess adds a little to every win, by hand. 36.7 million lichess games, 12.1 million chess.com rating changes lichess and chess.com 2014 to 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Do the sites hand out more points in some years?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is a 1500 today worth a 1500 in 2014? how ratings work as far as the moves can tell, yes. 19,127 games re-scored with stockfish lichess and chess.com 2014 to 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>No study matches these words. Try a site, a year or a word from a question.</p>
+      <p class="legend-results">1-0 the answer is yes, 0-1 it is no, ½-½ it depends. <a href="./">The full pairings</a></p>
+    </dialog>
+    <!-- /studies-menu -->
+  </header>
+
+  <main class="page">
+    <!-- game-header -->
+    <dl class="game-header wide" aria-label="The study as a game">
+      <div><dt>Event</dt><dd>Chess studies</dd></div>
+      <div><dt>Site</dt><dd>chess.com</dd></div>
+      <div><dt>Date</dt><dd>Nov 2024 to Oct 2026</dd></div>
+      <div><dt>Board</dt><dd>4, how people play</dd></div>
+      <div><dt>Result</dt><dd class="res">½-½</dd></div>
+      <div class="white"><dt>White</dt><dd>Is a rating peak real?</dd></div>
+      <div class="black"><dt>Black</dt><dd>5,552 climbs by 787 players</dd></div>
+    </dl>
+    <!-- /game-header -->
+    <div class="page-title">
+      <h1>Is a rating peak real?</h1>
+      <p class="lede">Mostly, at 200 points in a month. Luck alone makes about one such climb in six, and a third of the height is still there one to three months later. But the engine sees no better moves behind it. 937 chess.com players, November 2024 to October 2026.</p>
+    </div>
+
+    <form class="aside scoresheet" id="climb-sheet" aria-label="Climbs and luck">
+      <table>
+        <caption>Climbs in 30 days on chess.com, and the share a player whose strength never moves would make.</caption>
+        <thead>
+          <tr><th scope="col">Climbs seen</th><th scope="col">Made by luck alone</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="result">5,552</td><td class="result">17%</td></tr>
+        </tbody>
+      </table>
+      <fieldset class="choice compact">
+        <legend>Gain in 30 days, rating points</legend>
+        <label><input type="radio" name="gain" value="100"><span>100</span></label>
+        <label><input type="radio" name="gain" value="150"><span>150</span></label>
+        <label><input type="radio" name="gain" value="200" checked><span>200</span></label>
+        <label><input type="radio" name="gain" value="250"><span>250</span></label>
+        <label><input type="radio" name="gain" value="300"><span>300</span></label>
+      </fieldset>
+      <p class="verdict" aria-live="polite"></p>
+    </form>
+
+    <h2>What we found</h2>
+    <ul>
+      <li><strong>Luck alone rarely gives 200 points in a month.</strong> It would make 17% of the climbs we see. But 100 points mean very little: three climbs of 100 in four would happen to a player whose strength never moves.</li>
+      <li><strong>Much of a climb is a way back up.</strong> Of the 200 points, 81 on average only bring the player back to their usual level. The top stands 122 points above it.</li>
+      <li><strong>About a third of the height is still there</strong> one to three months later: 44 points more than similar players who did not climb.</li>
+      <li><strong>It depends on where the climb started.</strong> Players who went 150 points or more above their usual level kept 64% of it. Those who mostly recovered from a bad patch gained nothing.</li>
+      <li><strong>Climbers play more, not differently:</strong> 31% more games a day during the climb, with the same clocks and the same opponents.</li>
+      <li><strong>Their moves did not get better than anyone else's.</strong> Stockfish scored games before and after 378 high climbs. The extra rating should have put climbers 0.26 accuracy points ahead. They are 0.10 behind.</li>
+    </ul>
+
+    <h2>How it was measured</h2>
+    <p>The games come from the tilt study: 937 chess.com players, every rated bullet, blitz and rapid game from November 2024 to October 2026, 5.0 million games. A climb is the first moment a rating stands 200 points above its lowest point of the last 30 days. There are 5,552 of them, by 787 players. Half take 8 days or less, and half take 158 games or fewer.</p>
+    <p>Looking at what happens after a peak is misleading on its own. A peak is picked because it is high, and part of the height is luck that will not come back, so the rating drops even when the player has improved. Climbers are compared instead with their own usual level before the climb, and with players of the same level who did not climb.</p>
+    <p>To count luck, every player's two years were played again by simulation, with the same dates and the same opponents' rating gaps, but with a strength that does not move. The climbs left in those careers are luck.</p>
+
+    <h2>The rating around the top</h2>
+    <p>At the top, climbers stand 122 points above their usual level. They lose about 40 in the first two weeks, then stop falling. The controls went up too, by 45 points without any climb: these players were still playing in autumn 2026, and their ratings tend to rise. What remains is 44 points.</p>
+
+    <section class="figure wide" id="chart-path" aria-labelledby="path-title">
+      <h3 id="path-title">Rating against the usual level, around the top of a 200-point climb</h3>
+      <p class="sub">Rating points, mean of 3,398 climbs with their 95% band, in days from the top. The simulated climbs are pure luck.</p>
+    </section>
+
+    <p>Climbs made by luck reach 94 points above the usual level and are back to zero in two weeks. Real climbs do not behave like that.</p>
+
+    <h2>Where the climb started matters most</h2>
+    <p>Nearly half the climbs top out under 100 points above the usual level. The player had dropped well under it and came back. One to three months later they are 27 points <em>behind</em> similar players, so the gain only looked like one. When the climb started at the usual level or above, most of the points stay. Rapid climbs last best.</p>
+
+    <section class="figure wide" id="chart-kept" aria-labelledby="kept-title">
+      <h3 id="kept-title">What is left 30 to 90 days after the top</h3>
+      <p class="sub">Rating points, climbers against similar players who did not climb. Dots are estimates, lines their 95% interval.</p>
+    </section>
+
+    <p>These controls did not climb during the same span, which also removes some players who were improving. With controls picked whether they climbed or not, the difference falls to 34 points and the share kept from 36% to 28%. Neither is the true one.</p>
+
+    <h2>Climbers play more</h2>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">During the climb, against the weeks before</th><th scope="col">Climbers</th><th scope="col">Controls</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Games per day</th><td>&times;1.31</td><td>&times;0.91</td></tr>
+        <tr><th scope="row">Time used per move</th><td>&times;0.98</td><td>&times;1.00</td></tr>
+        <tr><th scope="row">Rating gap to the opponents</th><td>+0.2</td><td>+0.2</td></tr>
+        <tr><th scope="row">Still playing 30 to 90 days later</th><td>96%</td><td>89%</td></tr>
+      </tbody>
+    </table>
+    <p>Playing more can be a cause (practice), a consequence (winning makes people want to play on), or plain arithmetic: more games in a month give more chances to reach 200 points. Nothing suggests that climbers pick weaker opponents, and quick losses, the sign of games thrown to lower a rating, are no more common before the low point of a climb.</p>
+
+    <h2>Did the moves get better?</h2>
+    <p>One climb per player was drawn among those that ended 150 points or more above the usual level, and set against a control of the same level. Stockfish scored up to 40 games from the weeks before and 40 from 30 to 90 days after, at the same clock: 59,081 games. The games of the climb itself were left out, because they were picked for being won.</p>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">From before to after</th><th scope="col">Climbers</th><th scope="col">Controls</th><th scope="col">Difference</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Rating</th><td>+156</td><td>+65</td><td>+91</td></tr>
+        <tr><th scope="row">Accuracy expected from the rating</th><td>+0.46</td><td>+0.19</td><td>+0.26</td></tr>
+        <tr><th scope="row">Accuracy measured</th><td>+0.29</td><td>+0.38</td><td>&minus;0.10 (&minus;0.33 to +0.12)</td></tr>
+        <tr><th scope="row">Blunders per 100 moves</th><td>&minus;0.34</td><td>&minus;0.35</td><td>+0.02</td></tr>
+      </tbody>
+    </table>
+    <p>Both groups play a little better than before, and by the same amount. The gain the climbers' rating calls for is outside the interval. Yet over all the players followed, accuracy does rise with the rating, by about 60% of what it should. So the points last, but the engine does not see where they come from. Climbers may have been underrated from the start, or gained something accuracy does not count, like handling the clock.</p>
+
+    <h2>How to read it</h2>
+    <ul class="limits">
+      <li><strong>Accuracy only covers the highest climbs,</strong> 150 points or more above the usual level, and a gain of 0.1 would not have been seen.</li>
+      <li><strong>The players are survivors.</strong> They were chosen for being active in autumn 2026. Someone who climbed, fell back and quit in 2025 is not here. This probably makes climbs look more lasting than they are.</li>
+      <li><strong>The share kept depends on the controls,</strong> 36% or 28%.</li>
+      <li><strong>Heavy players.</strong> Half the climbs take 158 games in 8 days. The results may not carry over to someone who plays 10 games a week.</li>
+      <li><strong>chess.com only.</strong> 200 points do not mean the same thing on Lichess.</li>
+    </ul>
+
+    <p class="source">The full report, with every table and the code that produced them, is in <a href="https://github.com/Menak49/chess-studies/tree/main/studies/rating-peaks">chess-studies on GitHub</a>.</p>
+    <!-- pager -->
+    <nav class="pager" aria-label="More studies">
+      <a rel="prev" href="rust.html"><span>Previous board</span>Do chess players get rusty?</a>
+      <a rel="next" href="rating-gaps.html"><span>Next board</span>Is a rating gap worth what the sites say?</a>
+    </nav>
+    <!-- /pager -->
+  </main>
+
+  <footer class="site-foot">
+    <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
+    <p>Game data from chess.com. Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
+  </footer>
+</body>
+</html>
