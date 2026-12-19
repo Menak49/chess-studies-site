@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is the game after a loss worse? | Chess studies</title>
+  <meta name="description" content="After a loss, the next game goes about 9 rating points worse than after a win. Waiting a minute changes nothing; a break of a few hours removes most of it. 972 chess.com players, 5 million games.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/tilt.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Chess studies</a>
+    <nav aria-label="Studies">
+      <ul>
+        <li><a href="opening-traps.html">Opening traps</a></li>
+        <li><a href="tilt.html" aria-current="page">Tilt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="page-title">
+      <h1>Is the game after a loss worse?</h1>
+      <p class="lede">Yes, by about 9 rating points, for the same player at the same point of a session. Waiting a minute changes nothing. A break of a few hours removes most of it. 972 chess.com players, November 2024 to October 2026.</p>
+    </div>
+
+    <form class="aside scoresheet" id="scoresheet" aria-label="Losing streak">
+      <table>
+        <caption>Your last three games, and what the next one is worth against a game after a win.</caption>
+        <thead>
+          <tr><th scope="col">Game 1</th><th scope="col">Game 2</th><th scope="col">Game 3</th><th scope="col" class="next">Next</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="result">1</td><td class="result">1</td><td class="result">0</td><td class="next"><span class="result">&minus;7</span></td></tr>
+        </tbody>
+      </table>
+      <fieldset class="streak-choice">
+        <legend>Losses in a row</legend>
+        <label><input type="radio" name="streak" value="1" checked><span>1</span></label>
+        <label><input type="radio" name="streak" value="2"><span>2</span></label>
+        <label><input type="radio" name="streak" value="3+"><span>3 or more</span></label>
+      </fieldset>
+      <p class="verdict" aria-live="polite"></p>
+    </form>
+
+    <h2>What we found</h2>
+    <ul>
+      <li>After a loss, the next game goes about <strong>9 rating points</strong> worse than after a win, for the same player at the same point of a session. After three losses in a row, about 16.</li>
+      <li>It is the same at bullet, blitz and rapid, and at every level.</li>
+      <li>Waiting 30 seconds or 10 minutes before the next game changes nothing. A break of a few hours removes most of it.</li>
+      <li>After a loss, players stop more often. Those who go on start sooner and play faster, but the ones who speed up are not the ones who lose more.</li>
+      <li>Players differ, and the difference lasts: the most affected third lose about 20 points after a loss, the least affected third nothing.</li>
+    </ul>
+
+    <h2>How it was measured</h2>
+    <p>972 chess.com players, 324 each at bullet, blitz and rapid, spread evenly from 400 to 2199, with every game they finished from November 2024 to October 2026: 5,175,022 games. Most games follow another one closely. The median wait between two games of a session is 9 seconds.</p>
+    <p>Each game is scored against what the two ratings predicted. Winning a game you were expected to win half the time counts +0.5; losing it, &minus;0.5. A difference of 0.01 in that score is worth about 7 rating points, which is how the results below are given.</p>
+    <p>Each player is compared with themselves. A game after a loss is compared with a game after a win at the same point in a session, so that a player's level, fatigue and the choice to keep playing do not drive the comparison.</p>
+
+    <h2>The game after a loss</h2>
+    <p>The cost is the same whatever the cadence and the rating. It grows with the losing streak.</p>
+
+    <section class="figure wide" id="chart-after-loss" aria-labelledby="after-loss-title">
+      <h3 id="after-loss-title">How much worse the next game goes after a loss</h3>
+      <p class="sub">Rating points, against the game after a win. Dots are estimates, lines their 95% interval.</p>
+    </section>
+
+    <p>These points come <strong>on top of</strong> the rating the loss already cost. They are not about the <strong>rematch</strong>: against a new opponent the effect is the same. And they do not come from a rating that dropped too far after the loss. If it had, the next game would beat its prediction, not fall short of it.</p>
+
+    <h2>Waiting does not help, a break mostly does</h2>
+    <p>Inside a session, it makes no difference whether the next game starts within 10 seconds or after half an hour. After a real break the effect shrinks. Half of it may remain after a break of under two hours, and none after two to twelve hours.</p>
+
+    <section class="figure wide" id="chart-wait" aria-labelledby="wait-title">
+      <h3 id="wait-title">The game after a loss, by the wait before it</h3>
+      <p class="sub">Rating points, against the game after a win. A session ends after 30 minutes without a game.</p>
+    </section>
+
+    <p>After twelve hours or more, the estimate is not clearly different from zero, nor clearly different from the effect inside a session. Whatever remains the next day cannot come from the lowered rating, which would push the other way. It may be a bad stretch that lasts longer than a day.</p>
+
+    <h2>Players stop more often, and speed up</h2>
+    <table class="plain">
+      <thead>
+        <tr><th scope="col">After a loss, against after a win</th><th scope="col">Estimate</th><th scope="col">95% interval</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Plays another game in the session</th><td>5.2 points less likely</td><td>4.1 to 6.3</td></tr>
+        <tr><th scope="row">Wait before the next game</th><td>18% shorter</td><td>14% to 22%</td></tr>
+        <tr><th scope="row">Time spent per move</th><td>2.8% less</td><td>2.6% to 3.1%</td></tr>
+      </tbody>
+    </table>
+    <p>The speed-up is 3.6% at blitz, 4.5% at rapid, and 0.6% at bullet, where there is little time to save. It grows with the streak, and nearly disappears after a break.</p>
+
+    <h2>Some players tilt, others do not</h2>
+    <p>Measured on each player alone, about four players in five lose something after a loss. The most affected third lose about 20 points, the least affected third nothing.</p>
+    <p><strong>It is a trait.</strong> Each player's games were split in two, alternate months in each half. Players grouped by their tilt in one half keep their rank in the other:</p>
+
+    <section class="figure wide" id="chart-thirds" aria-labelledby="thirds-title">
+      <h3 id="thirds-title">Tilt in one half of a player's games, by their tilt in the other</h3>
+      <p class="sub">Rating points, against the game after a win. 928 players with enough games in both halves.</p>
+    </section>
+
+    <p><strong>But it can be read for some players only.</strong> 353 of 944 players tilt with a probability above 90%, and 6 are unaffected with that confidence. For the median player, most of their own estimate is noise. Reading it reliably would take about 20,000 games.</p>
+    <p><strong>Little predicts it.</strong> Rapid players tilt a little more than blitz players, and stronger players a little less. Speeding up after a loss is a clearer habit, but a different one: how much a player rushes says nothing about how many points the loss costs them.</p>
+
+    <h2>How to read it</h2>
+    <ul class="limits">
+      <li><strong>A loss is compared with a win, not with nothing.</strong> The design cannot say how much of the gap is a drop after a loss and how much a lift after a win. The game after a draw sits closer to the game after a win.</li>
+      <li><strong>It is mostly not a bad day.</strong> A bad day would last through a break of a few hours, and most of the effect does not.</li>
+      <li><strong>Active players only.</strong> A player needed 20 rated games in September and October 2026 to be picked.</li>
+      <li><strong>The wait is chosen.</strong> Those who would have played worst may be the ones who stop, which would make every estimate smaller than the effect on everyone.</li>
+    </ul>
+
+    <p class="source">The full report, with every table and the code that produced them, is in <a href="https://github.com/Menak49/chess-studies/tree/main/studies/tilt">chess-studies on GitHub</a>.</p>
+  </main>
+
+  <footer class="site-foot">
+    <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
+    <p>Game data from chess.com. Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
+  </footer>
+</body>
+</html>

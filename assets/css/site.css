@@ -1,0 +1,932 @@
+/* Chess studies: a printed chess book on screen.
+   The board diagram is the one loud element; everything around it stays quiet. */
+
+:root {
+  --paper: #ffffff;
+  --ink: #1b2340;
+  --ink-soft: #4a5270;
+  --rule: #d9dce6;
+  --tint: #eef1f9;
+  --red: #b3261e;
+
+  /* Rating groups, an ordinal ramp (light = weaker). Validated: dataviz --ordinal. */
+  --g1: #8fa3d9;
+  --g2: #5a75c4;
+  --g3: #2f4a9a;
+  --g4: #16245a;
+
+  --serif: "Literata", Georgia, serif;
+  --sans: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --pieces: "Noto Sans Symbols 2", "Segoe UI Symbol", sans-serif;
+
+  --measure: 40rem;
+  --aside: 21rem;
+  --step: 1.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+/* Figurines (the piece letters in move text) fall back to the chess glyph font. */
+.figurine {
+  font-family: var(--pieces);
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--g3);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem);
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: 1.75rem;
+  margin-top: calc(var(--step) * 2.5);
+  margin-bottom: var(--step);
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin-top: calc(var(--step) * 1.5);
+  margin-bottom: calc(var(--step) / 2);
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 var(--step);
+}
+
+ul {
+  padding-left: 1.2rem;
+}
+
+li + li {
+  margin-top: 0.4rem;
+}
+
+strong {
+  font-weight: 700;
+}
+
+.lede {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 36rem;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+/* --- Page frame ------------------------------------------------------ */
+
+.site-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.site-head nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-head nav li + li {
+  margin-top: 0;
+}
+
+.site-head nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+.site-head nav a:hover,
+.site-head nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* Text column, a margin for the diagrams, and room for wide figures. */
+.page {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(1rem, 1fr)
+    [text-start] minmax(0, var(--measure))
+    [text-end] 3rem
+    [aside-start] var(--aside)
+    [aside-end] minmax(1rem, 1fr) [full-end];
+  padding-bottom: calc(var(--step) * 3);
+}
+
+.page > * {
+  grid-column: text;
+}
+
+.page > .wide {
+  grid-column: text-start / aside-end;
+}
+
+.page > .aside {
+  grid-column: aside;
+  grid-row: span 6;
+  align-self: start;
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 70rem) {
+  .page {
+    grid-template-columns:
+      [full-start] minmax(1rem, 1fr)
+      [text-start aside-start] minmax(0, var(--measure))
+      [text-end aside-end] minmax(1rem, 1fr) [full-end];
+  }
+
+  .page > .wide {
+    grid-column: text;
+  }
+
+  .page > .aside {
+    grid-row: auto;
+    margin: 0 0 calc(var(--step) * 1.5);
+  }
+}
+
+.page-title {
+  margin-top: calc(var(--step) * 2.5);
+}
+
+.page-title + .aside {
+  margin-top: calc(var(--step) * 2.5 + 0.6rem);
+}
+
+.page-title h1 {
+  margin-bottom: var(--step);
+}
+
+.site-foot {
+  border-top: 1px solid var(--rule);
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 2.5rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.site-foot p {
+  max-width: 48rem;
+  margin-bottom: 0.5rem;
+}
+
+/* --- Home ------------------------------------------------------------ */
+
+.contents {
+  list-style: none;
+  padding: 0;
+  margin: calc(var(--step) * 1.5) 0 0;
+  border-top: 2px solid var(--ink);
+}
+
+.contents > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  padding: calc(var(--step) * 1.25) 0;
+  border-bottom: 1px solid var(--rule);
+  margin: 0;
+}
+
+.contents h2 {
+  font-size: 1.6rem;
+  margin: 0 0 0.6rem;
+}
+
+.contents h2 a {
+  text-decoration: none;
+}
+
+.contents h2 a:hover {
+  text-decoration: underline;
+}
+
+.contents p {
+  margin: 0 0 0.5rem;
+  max-width: 34rem;
+}
+
+.contents .facts {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 40rem) {
+  .contents > li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- The board: a printed diagram ------------------------------------ */
+
+.diagram {
+  margin: 0;
+  width: min(100%, var(--aside));
+}
+
+.board-wrap {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr;
+  grid-template-rows: 1fr 1.3rem;
+}
+
+.ranks,
+.files {
+  display: grid;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  user-select: none;
+}
+
+.ranks {
+  grid-template-rows: repeat(8, 1fr);
+  align-items: center;
+}
+
+.files {
+  grid-column: 2;
+  grid-template-columns: repeat(8, 1fr);
+  justify-items: center;
+  align-items: end;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  container-type: inline-size;
+}
+
+.sq {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Dark squares are hatched, as in a printed chess book. */
+.sq.dark {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ink) 0 0.9px,
+    transparent 0.9px 3.6px
+  );
+}
+
+.sq.moved::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 3px var(--g2);
+}
+
+.sq.fell::after {
+  box-shadow: inset 0 0 0 3px var(--red);
+}
+
+/* A piece is two layers: a paper-coloured silhouette that blanks the hatching,
+   and the glyph itself on top. */
+.piece {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--pieces);
+  font-size: 10.2cqi;
+  line-height: 1;
+  user-select: none;
+}
+
+.piece span {
+  grid-area: 1 / 1;
+}
+
+.piece .blank {
+  color: var(--paper);
+  -webkit-text-stroke: 0.09em var(--paper);
+  paint-order: stroke fill;
+}
+
+.piece .glyph {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .piece.arrived {
+    animation: arrive 180ms ease-out;
+  }
+
+  @keyframes arrive {
+    from {
+      transform: translate(var(--dx, 0), var(--dy, 0));
+    }
+  }
+}
+
+.diagram figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+}
+
+/* The move list under a board. */
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.15rem;
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.moves li {
+  margin: 0;
+}
+
+.moves .num {
+  color: var(--ink-soft);
+  margin-left: 0.35rem;
+}
+
+.moves li:first-child .num {
+  margin-left: 0;
+}
+
+.moves button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  padding: 0.05rem 0.25rem;
+  cursor: pointer;
+}
+
+.moves button:hover {
+  background: var(--tint);
+}
+
+.moves button[aria-current="step"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nag {
+  font-weight: 700;
+}
+
+.nag.blunder {
+  color: var(--red);
+}
+
+.moves button[aria-current="step"] .nag.blunder {
+  color: #ffb4ab;
+}
+
+.stepper {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.stepper button {
+  font: 600 0.9rem/1 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 0.55rem 0.9rem;
+  min-height: 2.5rem;
+  cursor: pointer;
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--tint);
+}
+
+.stepper button:disabled {
+  color: var(--rule);
+  border-color: var(--rule);
+  cursor: default;
+}
+
+.comment {
+  margin-top: 0.75rem;
+  min-height: 4.8em;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* --- Scoresheet (tilt) ------------------------------------------------ */
+
+.scoresheet {
+  width: min(100%, var(--aside));
+}
+
+.scoresheet table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.scoresheet caption {
+  text-align: left;
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+.scoresheet th,
+.scoresheet td {
+  border: 1.5px solid var(--ink);
+  text-align: center;
+  padding: 0.35rem 0.25rem;
+}
+
+.scoresheet thead th {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.scoresheet .result {
+  font: 600 1.6rem/1.2 var(--serif);
+  height: 3.2rem;
+}
+
+.scoresheet .result.empty {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.scoresheet .next {
+  background: var(--tint);
+}
+
+.scoresheet .next .result {
+  font-family: var(--sans);
+  font-size: 1.25rem;
+  color: var(--red);
+}
+
+.streak-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.streak-choice legend {
+  font-size: 0.95rem;
+  margin-bottom: 0.45rem;
+  padding: 0;
+}
+
+.streak-choice label {
+  position: relative;
+  cursor: pointer;
+}
+
+.streak-choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.streak-choice span {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 0.5rem 0.8rem;
+  min-height: 2.5rem;
+}
+
+.streak-choice input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.streak-choice input:focus-visible + span {
+  outline: 2px solid var(--g3);
+  outline-offset: 2px;
+}
+
+.scoresheet .verdict {
+  margin-top: 0.9rem;
+  font-size: 0.95rem;
+  min-height: 4.5em;
+}
+
+/* --- Charts ------------------------------------------------------------ */
+
+.figure {
+  margin: calc(var(--step) * 0.5) 0 calc(var(--step) * 2);
+}
+
+.figure h3 {
+  margin-top: 0;
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.figure .sub {
+  margin: 0.2rem 0 0.75rem;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  font-size: 0.88rem;
+}
+
+.legend li {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend .swatch {
+  width: 1.1rem;
+  height: 0;
+  border-top: 2px solid currentColor;
+}
+
+.legend .swatch.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.legend .swatch.hollow {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.chart {
+  position: relative;
+  width: 100%;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--sans);
+}
+
+.chart .grid line {
+  stroke: #eceef3;
+  stroke-width: 1;
+}
+
+.chart .axis line,
+.chart .axis path {
+  stroke: #c3c7d4;
+  stroke-width: 1;
+}
+
+.chart text.tick,
+.chart .axis-label {
+  fill: var(--ink-soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart .end-label {
+  font-size: 12px;
+  fill: var(--ink);
+}
+
+.chart .event line {
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+}
+
+.chart .event text {
+  fill: var(--ink-soft);
+  font-size: 12px;
+}
+
+.chart .zero {
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+}
+
+.chart .crosshair {
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.chart .hit {
+  fill: transparent;
+  cursor: crosshair;
+}
+
+.chart .row-hit {
+  fill: transparent;
+}
+
+.chart .row-hit:hover,
+.chart .row-hit:focus {
+  fill: var(--tint);
+  outline: none;
+}
+
+.chart .row-label {
+  font-size: 13px;
+  fill: var(--ink);
+}
+
+.chart .row-label.group {
+  font-weight: 700;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(27, 35, 64, 0.12);
+  padding: 0.5rem 0.65rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  min-width: 11rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltip[hidden] {
+  display: none;
+}
+
+.tooltip .t-head {
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.tooltip .t-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tooltip .t-row .swatch {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.tooltip .t-row .v {
+  margin-left: auto;
+  padding-left: 1rem;
+  color: var(--ink);
+}
+
+.tooltip .t-row .k {
+  color: var(--ink);
+}
+
+.toggle {
+  display: inline-flex;
+  margin: 0 0 0.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.toggle button {
+  font: 600 0.88rem/1 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+  padding: 0.55rem 0.85rem;
+  min-height: 2.4rem;
+  cursor: pointer;
+}
+
+.toggle button + button {
+  border-left: 1.5px solid var(--ink);
+}
+
+.toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* The numbers behind every chart. */
+details.numbers {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+details.numbers summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+  width: fit-content;
+}
+
+details.numbers summary:hover {
+  color: var(--ink);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-top: 0.6rem;
+}
+
+table.data {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
+  min-width: 100%;
+}
+
+table.data th,
+table.data td {
+  text-align: right;
+  padding: 0.3rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+table.data th:first-child,
+table.data td:first-child {
+  text-align: left;
+}
+
+table.data thead th {
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+/* A plain table in the text. */
+table.plain {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 var(--step);
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+table.plain th,
+table.plain td {
+  text-align: right;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+table.plain th:first-child,
+table.plain td:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+table.plain thead th {
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.limits li {
+  color: var(--ink);
+}
+
+.source {
+  margin-top: calc(var(--step) * 2);
+  padding-top: var(--step);
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+
+@media print {
+  .site-head nav,
+  .stepper,
+  .toggle,
+  details.numbers summary {
+    display: none;
+  }
+}
+
+/* Small versions on the home page. */
+.diagram.mini {
+  width: 13rem;
+}
+
+.contents + .source {
+  border-top: 0;
+}
+
+.scoresheet.mini {
+  width: 13rem;
+}
+
+.scoresheet.mini .result {
+  height: 2.6rem;
+  font-size: 1.35rem;
+}
+
+.scoresheet.mini .next .result {
+  font-size: 1.05rem;
+}
+
+table.plain tbody th {
+  font-weight: 400;
+}
+
+table.plain td {
+  white-space: nowrap;
+}
+
+/* Only the hover targets take the pointer, so a mark never hides its own tooltip. */
+.chart svg :not(.hit):not(.row-hit) {
+  pointer-events: none;
+}
+
+.figure .sub {
+  max-width: 40rem;
+}

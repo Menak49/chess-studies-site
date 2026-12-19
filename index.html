@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess studies</title>
+  <meta name="description" content="How people play online chess, measured on millions of chess.com and Lichess games: opening traps, tilt after a loss.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/home.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./" aria-current="page">Chess studies</a>
+    <nav aria-label="Studies">
+      <ul>
+        <li><a href="opening-traps.html">Opening traps</a></li>
+        <li><a href="tilt.html">Tilt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="page-title">
+      <h1>What millions of online games say about how we play</h1>
+      <p class="lede">Questions every online player has asked, answered with games from chess.com and Lichess. Each study says what it found, how sure it is, and where it could be wrong.</p>
+    </div>
+
+    <ul class="contents wide">
+      <li>
+        <div>
+          <h2><a href="opening-traps.html">Do players learn opening traps?</a></h2>
+          <p>Yes, when a video makes a trap famous. After Eric Rosen's Stafford Gambit video, the share of victims who fell for it was roughly halved at 1200 to 1999. Most traps nobody made famous barely moved.</p>
+          <p class="facts">Eleven traps, Lichess and chess.com, 2018 to 2025.</p>
+        </div>
+        <figure class="diagram mini" id="home-board" aria-label="The Stafford Gambit trap position"></figure>
+      </li>
+      <li>
+        <div>
+          <h2><a href="tilt.html">Is the game after a loss worse?</a></h2>
+          <p>Yes, by about 9 rating points, and 16 after three losses in a row. Starting the next game a minute later changes nothing. A break of a few hours removes most of it.</p>
+          <p class="facts">972 chess.com players, 5 million games, November 2024 to October 2026.</p>
+        </div>
+        <div class="scoresheet mini" aria-hidden="true">
+          <table>
+            <tbody>
+              <tr><td class="result">0</td><td class="result">0</td><td class="result">0</td><td class="next"><span class="result">&minus;16</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </li>
+    </ul>
+
+    <p class="source">The data, the code and the full reports are in <a href="https://github.com/Menak49/chess-studies">chess-studies on GitHub</a>, with six more studies not yet on this site.</p>
+  </main>
+
+  <footer class="site-foot">
+    <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
+    <p>Game data from Lichess and chess.com. Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
+  </footer>
+</body>
+</html>

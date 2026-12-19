@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do players learn opening traps? | Chess studies</title>
+  <meta name="description" content="When a streamer made the Stafford Gambit famous, Lichess and chess.com players learned to avoid its trap. Most traps nobody made famous catch as many players as ever. 2018 to 2025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/traps.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Chess studies</a>
+    <nav aria-label="Studies">
+      <ul>
+        <li><a href="opening-traps.html" aria-current="page">Opening traps</a></li>
+        <li><a href="tilt.html">Tilt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="page-title">
+      <h1>Do players learn opening traps?</h1>
+      <p class="lede">When a video makes a trap famous, the players it targets learn to avoid it. Most traps nobody made famous catch as many players as ever. Lichess and chess.com, 2018 to 2025.</p>
+    </div>
+
+    <figure class="aside diagram" id="stafford-board" tabindex="-1">
+      <figcaption class="note">The Stafford Gambit. Click a move, use the buttons, or the arrow keys once a button has focus.</figcaption>
+    </figure>
+
+    <h2>What we found</h2>
+    <ul>
+      <li><strong>Victims learned the Stafford Gambit.</strong> After Eric Rosen's video in August 2020, the share of Lichess players who fall for it dropped from 27% to 16% at 1200 to 1599, and from 14% to 7% at 1600 to 1999. Above 2000 almost nobody fell for it, even before.</li>
+      <li><strong>It stayed popular anyway.</strong> The share of players who head for it went from about 5% in 2018 to over 50% in 2021 at 1200 to 1999, and was still around 40% in 2025.</li>
+      <li><strong>Under 1200, the learning wears off.</strong> On Lichess the fall rate went from 33% down to 21% in 2022, then back up to 25% by 2025.</li>
+      <li><strong>Rosen's Englund trap went the same way.</strong> After its video, the share of victims who fall for it went from 58% to 35% at 1200 to 1599, and from 57% to 25% at 1600 to 1999.</li>
+      <li><strong>Most traps that no video made famous barely moved.</strong> Scholar's mate catches 11 to 14% of victims under 1200, year after year. Two traps caught more victims after the 2020 boom, not fewer.</li>
+    </ul>
+
+    <h2>How a trap works</h2>
+    <p>A trap opening steers the game towards a position where the natural move loses. The player who sets it often gives something up to get there, like a pawn. The opponent sees a free capture or an obvious reply. If they take it, they lose material or get mated at once. If they find the right move, the player who set the trap is usually worse off.</p>
+    <p>A trap only works on players who don't know it. So when a trap becomes famous, fewer of its victims should fall for it. In 2020 the online chess pool grew fast, with the lockdowns and then <cite>The Queen's Gambit</cite>, and streamers turned some traps into hits. Eric Rosen's Stafford Gambit video came out on 1 August 2020.</p>
+
+    <h2>The Stafford Gambit: a wave, then learning</h2>
+    <p>After the video, the Stafford became fashionable. Here is the share of Lichess games where Black, given the chance, plays 3...Nc6 and heads for the trap.</p>
+
+    <section class="figure wide" id="chart-entry" aria-labelledby="entry-title">
+      <h3 id="entry-title">How often players head for the Stafford</h3>
+      <p class="sub">Share of Lichess games with 3...Nc6 after 3.Nxe5, by quarter and average rating of the two players. Bands show the 95% interval.</p>
+    </section>
+
+    <p>It then settled around 40%, eight times more than before the video. chess.com shows the same shape: 5% in 2018, 34% in 2021, 19% in 2025, read by hand from its opening explorer.</p>
+    <p>As the trap spread, fewer players fell for it. The drop came in 2020 and 2021, at the same time as the trap's rise, and the rate has stayed down since.</p>
+
+    <section class="figure wide" id="chart-fall" aria-labelledby="fall-title">
+      <h3 id="fall-title">How often victims fall for it</h3>
+      <p class="sub">Share of games reaching the trap position where White's reply leaves Black two pawns up or more, according to Stockfish. Lichess, by quarter. Quarters with fewer than 30 games are left out.</p>
+    </section>
+
+    <ul>
+      <li><strong>Learning depends on level.</strong> At 1200 to 1999 the fall rate was roughly halved. Above 2000 there was nothing to learn: almost nobody fell for it, even in 2018.</li>
+      <li><strong>Under 1200, learning wears off.</strong> The fall rate went down to 21% in 2022, then back up to 24.7% by 2025. New beginners keep arriving without having seen the video, while the trap has become less common at their level. That fits, but the study does not test it directly.</li>
+      <li><strong>chess.com agrees.</strong> At 1200 to 1599 the fall rate went from 26% before the video to 15% a year after it, a drop of 11 points (95% interval 4 to 18). The figure before the video rests on only 171 games.</li>
+    </ul>
+
+    <h2>Scholar's mate: nothing to learn</h2>
+
+    <figure class="aside diagram" id="scholar-board">
+      <figcaption class="note">Scholar's mate, after 3.<span class="figurine">&#x2655;&#xFE0E;</span>h5. Black is to move: 3...<span class="figurine">&#x2658;&#xFE0E;</span>f6?? loses to 4.<span class="figurine">&#x2655;&#xFE0E;</span>xf7 mate.</figcaption>
+    </figure>
+
+    <p>Scholar's mate is the opposite case. White brings the queen out at once, aiming at f7. Everyone has known it for a long time, and from 2018 to 2025 nothing changed:</p>
+    <ul>
+      <li><strong>It is common.</strong> 74 to 97 games out of 10,000 reach it under 1200, and 35 to 48 at 1200 to 1599.</li>
+      <li><strong>It is played as often.</strong> White chooses 3.Qh5 in 14 to 20% of the games where it can, under 1200.</li>
+      <li><strong>It works just as rarely.</strong> 11 to 14% of victims under 1200 fall for it, and 7 to 9% at 1200 to 1599. On chess.com, 7 to 12% under 1200.</li>
+    </ul>
+    <p>The 2020 boom brought millions of beginners, and the fall rate under 1200 rose a little in 2020 and 2021, from 11% to 14%, before going back to 11%. A trap everyone knows leaves nothing for the pool to learn.</p>
+
+    <h2>The other traps</h2>
+    <p>Eleven traps in all. For each, the share of victims who fall for it before its event and from a year after, on Lichess. The event is the trap's video when there is one, otherwise the start of the 2020 boom. The months in between are left out.</p>
+
+    <section class="figure wide" id="chart-others" aria-labelledby="others-title">
+      <h3 id="others-title">Fall rate before and after, trap by trap</h3>
+      <p class="sub">Lichess, by the average rating of the two players. The traps that improved most are at the top.</p>
+      <div class="toggle" role="group" aria-label="Rating group">
+        <button type="button" data-group="1200-1599" aria-pressed="true">1200 to 1599</button>
+        <button type="button" data-group="1600-1999" aria-pressed="false">1600 to 1999</button>
+      </div>
+    </section>
+
+    <ul>
+      <li><strong>Rosen's Englund trap</strong> follows the Stafford: a wave after its video, then far fewer victims, from 58% to 35% at 1200 to 1599 and from 57% to 25% at 1600 to 1999.</li>
+      <li><strong>The classic Englund trap is the exception.</strong> It had no video of its own, yet its fall rate dropped by 15 points on Lichess, and by 25 points at 1200 to 1599 on chess.com. Both Englund traps start with 1.d4 e5, which twice as many players chose after 2020. Players who learned Rosen's line may have learned the whole gambit, but this study cannot separate that from the boom.</li>
+      <li><strong>The other traps without a video barely moved.</strong> The Kieninger and the Siberian even caught more victims after 2020. The likely reason is the boom itself: at the same rating, the new players had less experience. These traps are rare, so the boom brought new victims rather than knowledge.</li>
+      <li><strong>Noah's Ark</strong> is set by a standard move of its opening, 5...b5, so how often players enter it says nothing about the trap.</li>
+    </ul>
+
+    <h2>How it was measured</h2>
+    <p>For each trap, three things, by quarter and rating group:</p>
+    <ul>
+      <li><strong>How often players head for it:</strong> among games where the player setting the trap can choose the line, the share that do.</li>
+      <li><strong>How often it comes up:</strong> games reaching the trap position per 10,000 games.</li>
+      <li><strong>How often victims fall for it:</strong> among games reaching the trap, the share where the victim's reply leaves the other side two pawns up or more, according to Stockfish 19. This counts every losing reply, not only the textbook one.</li>
+    </ul>
+    <p>All three are shares, so the growth of the sites does not inflate them. Lichess numbers come from its opening explorer, which counts every rated game, so they are not a sample. chess.com has no such tool: its fall rates come from about 720,000 trap games, found by following players who set traps through their game archives.</p>
+
+    <h2>Limits</h2>
+    <ul class="limits">
+      <li><strong>Lichess files a game under the average rating of both players</strong>, not the victim's. chess.com groups use the victim's own rating, so the two sites' groups do not hold the same players.</li>
+      <li><strong>A falling fall rate is not proof of learning.</strong> Later players may choose their victims differently, and the boom changed who sits at a given rating. The traps made famous by a video fell much more than most others, which points to learning, but this is a comparison, not an experiment.</li>
+      <li><strong>The Lichess intervals only measure chance.</strong> With millions of games they are a fraction of a point wide. They say nothing about the pool changing under the numbers, which is the larger doubt.</li>
+      <li><strong>chess.com stops at 1799</strong>, and its entry rates were read by hand.</li>
+      <li><strong>A fall is a reply that leaves the other side two pawns up</strong>, by Stockfish 19 at depth 20. Another threshold would give other levels.</li>
+    </ul>
+
+    <p class="source">The full report, with every table and the code that produced them, is in <a href="https://github.com/Menak49/chess-studies/tree/main/studies/trap-immunity">chess-studies on GitHub</a>.</p>
+  </main>
+
+  <footer class="site-foot">
+    <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
+    <p>Game data from Lichess and chess.com. Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
+  </footer>
+</body>
+</html>
