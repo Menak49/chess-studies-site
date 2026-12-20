@@ -4,36 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- language -->
-  <link rel="alternate" hreflang="en" href="https://menak49.github.io/chess-studies-site/puzzle.html">
-  <link rel="alternate" hreflang="fr" href="https://menak49.github.io/chess-studies-site/fr/puzzle.html">
-  <link rel="alternate" hreflang="x-default" href="https://menak49.github.io/chess-studies-site/puzzle.html">
+  <link rel="alternate" hreflang="en" href="https://menak49.github.io/chess-studies-site/quiz.html">
+  <link rel="alternate" hreflang="fr" href="https://menak49.github.io/chess-studies-site/fr/quiz.html">
+  <link rel="alternate" hreflang="x-default" href="https://menak49.github.io/chess-studies-site/quiz.html">
   <script src="../assets/js/language.js"></script>
   <!-- /language -->
-  <title>Puzzle | Études d'échecs</title>
+  <title>Quiz | Études d'échecs</title>
   <meta name="description" content="Devinez ce que disent des millions de parties chess.com et Lichess avant de lire chaque étude : une question par échiquier, et votre score sur une feuille de partie.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
   <link rel="stylesheet" href="../assets/css/site.css">
   <script type="module" src="../assets/js/menu.js"></script>
-  <script type="module" src="../assets/js/puzzle.js"></script>
+  <script type="module" src="../assets/js/quiz.js"></script>
 </head>
 <body>
   <header class="site-head">
     <a class="site-name" href="./">Études d'échecs</a>
     <!-- studies-menu -->
+    <button type="button" class="search-button" data-search-button aria-haspopup="dialog"><span>Rechercher</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
     <nav class="head-links" aria-label="Site">
-      <a href="../puzzle.html" lang="en" hreflang="en" data-language="en">English</a>
+      <a href="../quiz.html" lang="en" hreflang="en" data-language="en">English</a>
+      <a href="./#studies">Études</a>
       <a href="basics.html">Les bases</a>
-      <a href="puzzle.html" aria-current="page">Puzzle</a>
-      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Études <span class="count">8</span></button>
+      <a href="quiz.html" aria-current="page">Quiz</a>
     </nav>
-    <dialog class="boards" aria-labelledby="boards-title">
+    <dialog class="boards" aria-label="Rechercher">
       <div class="boards-top">
-        <h2 id="boards-title">Appariements</h2>
+        <label class="find">Rechercher dans les études et les bases <input type="search" placeholder="tilt, classement, Lichess"></label>
         <button type="button" class="close">Fermer</button>
       </div>
-      <label class="find">Trouver une étude <input type="search" placeholder="tilt, classement, Lichess"></label>
       <table class="pairings">
         <thead><tr><th scope="col">Échiquier</th><th scope="col">Question</th><th scope="col">Résultat</th></tr></thead>
           <tbody>
@@ -50,8 +50,16 @@
             <tr data-search="les sites donnent-ils plus de points certaines années ? comment marchent les classements chess.com, non. lichess ajoute un peu à chaque victoire, à la main. 36,7 millions de parties lichess, 12,1 millions de variations chess.com lichess et chess.com 2014 à 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Les sites donnent-ils plus de points certaines années ?</a></td><td class="res">½-½</td></tr>
             <tr data-search="un 1500 d&#x27;aujourd&#x27;hui vaut-il un 1500 de 2014 ? comment marchent les classements autant que les coups permettent d&#x27;en juger, oui. 19 127 parties réévaluées par stockfish lichess et chess.com 2014 à 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Un 1500 d'aujourd'hui vaut-il un 1500 de 2014 ?</a></td><td class="res">1-0</td></tr>
           </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">Les bases</th></tr>
+            <tr data-search="qu&#x27;est-ce qu&#x27;un classement elo ? les bases ce que le nombre prédit, combien de points rapporte une victoire, et ce qu&#x27;il ne dit pas."><td></td><td><a href="basics-rating.html">Qu'est-ce qu'un classement Elo ?</a></td><td></td></tr>
+            <tr data-search="comment marchent chess.com et lichess ? les bases la pendule, le bullet, le blitz et le rapide, et pourquoi un joueur a plusieurs classements."><td></td><td><a href="basics-sites.html">Comment marchent chess.com et Lichess ?</a></td><td></td></tr>
+            <tr data-search="comment lire une partie d&#x27;échecs ? les bases comment s&#x27;écrivent les coups, ce que sont un gambit et un piège, et comment un moteur juge un coup."><td></td><td><a href="basics-game.html">Comment lire une partie d'échecs ?</a></td><td></td></tr>
+            <tr data-search="comment lire les chiffres ? les bases la chance, les échantillons, l&#x27;intervalle à 95 %, et comment une comparaison peut tromper."><td></td><td><a href="basics-numbers.html">Comment lire les chiffres ?</a></td><td></td></tr>
+            <tr data-search="comment ces études sont-elles faites ? les bases d&#x27;où viennent les parties, qui a été choisi, ce que chaque étude compare, et comment les résultats ont été vérifiés."><td></td><td><a href="basics-studies.html">Comment ces études sont-elles faites ?</a></td><td></td></tr>
+          </tbody>
       </table>
-      <p class="empty" hidden>Aucune étude ne contient ces mots. Essayez un site, une année ou un mot d'une question.</p>
+      <p class="empty" hidden>Aucune page ne contient ces mots. Essayez un site, une année ou un mot d'une question.</p>
       <p class="legend-results">1-0 la réponse est oui, 0-1 c'est non, ½-½ ça dépend. <a href="./">Tous les appariements</a></p>
     </dialog>
     <!-- /studies-menu -->
@@ -60,120 +68,120 @@
   <main class="page">
     <div class="page-title">
       <h1>Devinez ce que disent les parties</h1>
-      <p class="lede">Une question par échiquier. Choisissez votre réponse avant de lire l'étude, puis voyez ce que des millions de parties ont répondu. Une bonne réponse rapporte un point, comme en tournoi, et votre score reste dans ce navigateur.</p>
+      <p class="lede">Une question par ronde. Choisissez votre réponse avant de lire l'étude, puis voyez ce que des millions de parties ont répondu. Une bonne réponse rapporte un point, comme en tournoi, et votre score reste dans ce navigateur.</p>
     </div>
 
-    <!-- puzzles -->
-    <div class="aside scoresheet puzzle-score" aria-label="Votre feuille de partie">
+    <!-- quiz -->
+    <div class="aside scoresheet quiz-score" aria-label="Votre feuille de partie">
       <table>
-        <caption>Votre feuille de partie, une colonne par échiquier</caption>
+        <caption>Votre feuille de partie, une colonne par ronde</caption>
         <thead><tr><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
         <tbody><tr><td class="result empty" data-page="opening-traps.html"></td><td class="result empty" data-page="tilt.html"></td><td class="result empty" data-page="rust.html"></td><td class="result empty" data-page="rating-peaks.html"></td><td class="result empty" data-page="rating-gaps.html"></td><td class="result empty" data-page="cheaters.html"></td><td class="result empty" data-page="rating-inflation.html"></td><td class="result empty" data-page="rating-drift.html"></td></tr></tbody>
       </table>
       <p class="verdict" aria-live="polite">Votre score : <strong data-points>0</strong> sur 8.</p>
       <button type="button" class="pz-reset">Recommencer</button>
     </div>
-    <ol class="puzzles">
-      <li class="puzzle" data-page="opening-traps.html" data-correct="1">
-        <span class="board-no" aria-hidden="true">1</span>
+    <ol class="quiz">
+      <li class="quiz-question" data-page="opening-traps.html" data-correct="1">
+        <span class="board-no"><small>Ronde</small> 1</span>
         <div>
           <h2>Les joueurs apprennent-ils les pièges d'ouverture ?</h2>
           <p class="context">Un piège d'ouverture est une position du début de partie où le coup qui paraît naturel fait perdre. Nous en avons suivi onze, de 2018 à 2025. Dans combien tombe-t-on nettement moins souvent aujourd'hui ?</p>
-          <div class="guesses" role="group" aria-label="Votre réponse à l'échiquier 1"><button type="button" data-guess="0">Presque tous les pièges d'ouverture</button><button type="button" data-guess="1">Quelques pièges d'ouverture</button><button type="button" data-guess="2">Aucun piège d'ouverture</button></div>
+          <div class="guesses" role="group" aria-label="Votre réponse à la ronde 1"><button type="button" data-guess="0">Presque tous les pièges d'ouverture</button><button type="button" data-guess="1">Quelques pièges d'ouverture</button><button type="button" data-guess="2">Aucun piège d'ouverture</button></div>
           <div class="reveal" hidden>
             <p><strong class="verdict"></strong> Quelques-uns : ceux qu'une vidéo a rendus célèbres. Après la vidéo d'Eric Rosen sur le gambit Stafford, les joueurs classés de 1200 à 1999 y sont tombés environ deux fois moins souvent. La plupart des pièges sans vidéo attrapent à peu près autant de joueurs qu'avant.</p>
-            <p class="facts">Échiquier 1. Onze pièges, Lichess et chess.com, 2018 à 2025.</p>
+            <p class="facts">Ronde 1. Onze pièges, Lichess et chess.com, 2018 à 2025.</p>
             <p><a href="opening-traps.html">Lire l'étude</a></p>
           </div>
         </div>
       </li>
-      <li class="puzzle" data-page="tilt.html" data-correct="0">
-        <span class="board-no" aria-hidden="true">2</span>
+      <li class="quiz-question" data-page="tilt.html" data-correct="0">
+        <span class="board-no"><small>Ronde</small> 2</span>
         <div>
           <h2>Joue-t-on moins bien après une défaite ?</h2>
           <p class="context">Vous venez de perdre et vous relancez une partie aussitôt. On ne parle pas des points que cette défaite vous a coûtés, mais de votre niveau de jeu dans la partie suivante.</p>
-          <div class="guesses" role="group" aria-label="Votre réponse à l'échiquier 2"><button type="button" data-guess="0">Oui, d'environ 10 points de classement</button><button type="button" data-guess="1">Oui, d'environ 50 points de classement</button><button type="button" data-guess="2">Non, on joue aussi bien que d'habitude</button></div>
+          <div class="guesses" role="group" aria-label="Votre réponse à la ronde 2"><button type="button" data-guess="0">Oui, d'environ 10 points de classement</button><button type="button" data-guess="1">Oui, d'environ 50 points de classement</button><button type="button" data-guess="2">Non, on joue aussi bien que d'habitude</button></div>
           <div class="reveal" hidden>
             <p><strong class="verdict"></strong> Oui, un peu. Juste après une défaite, on joue légèrement moins bien que juste après une victoire. La différence de niveau équivaut à environ 9 points de classement, soit à peu près une défaite de plus toutes les 100 parties. Après trois défaites de suite, elle atteint 16 points. Attendre quelques minutes n'aide pas, mais une pause de quelques heures efface presque tout.</p>
-            <p class="facts">Échiquier 2. 972 joueurs, 5 millions de parties, chess.com, Nov. 2024 à oct. 2026.</p>
+            <p class="facts">Ronde 2. 972 joueurs, 5 millions de parties, chess.com, Nov. 2024 à oct. 2026.</p>
             <p><a href="tilt.html">Lire l'étude</a></p>
           </div>
         </div>
       </li>
-      <li class="puzzle" data-page="rust.html" data-correct="2">
-        <span class="board-no" aria-hidden="true">3</span>
+      <li class="quiz-question" data-page="rust.html" data-correct="2">
+        <span class="board-no"><small>Ronde</small> 3</span>
         <div>
           <h2>Revient-on moins fort après un mois sans jouer ?</h2>
           <p class="context">Nous avons suivi des joueurs revenus après au moins un mois sans aucune partie.</p>
-          <div class="guesses" role="group" aria-label="Votre réponse à l'échiquier 3"><button type="button" data-guess="0">Non, ils retrouvent leur niveau dès la première partie</button><button type="button" data-guess="1">Oui, mais ils le retrouvent en une dizaine de parties</button><button type="button" data-guess="2">Oui, et cela se sent encore après cinquante parties</button></div>
+          <div class="guesses" role="group" aria-label="Votre réponse à la ronde 3"><button type="button" data-guess="0">Non, ils retrouvent leur niveau dès la première partie</button><button type="button" data-guess="1">Oui, mais ils le retrouvent en une dizaine de parties</button><button type="button" data-guess="2">Oui, et cela se sent encore après cinquante parties</button></div>
           <div class="reveal" hidden>
             <p><strong class="verdict"></strong> Oui. Pendant les dix premières parties, ils jouent comme s'ils avaient 28 points de classement de moins, soit environ 4 défaites de plus sur 100 parties. Entre la 50e et la 100e partie, il leur manque encore 17 points.</p>
-            <p class="facts">Échiquier 3. 1 440 pauses d'un mois ou plus, chess.com, Nov. 2024 à oct. 2026.</p>
+            <p class="facts">Ronde 3. 1 440 pauses d'un mois ou plus, chess.com, Nov. 2024 à oct. 2026.</p>
             <p><a href="rust.html">Lire l'étude</a></p>
           </div>
         </div>
       </li>
-      <li class="puzzle" data-page="rating-peaks.html" data-correct="1">
-        <span class="board-no" aria-hidden="true">4</span>
+      <li class="quiz-question" data-page="rating-peaks.html" data-correct="1">
+        <span class="board-no"><small>Ronde</small> 4</span>
         <div>
           <h2>Un pic de classement Elo est-il réel ?</h2>
           <p class="context">Un joueur gagne 200 points en un mois. Où en est-il un à trois mois plus tard ?</p>
-          <div class="guesses" role="group" aria-label="Votre réponse à l'échiquier 4"><button type="button" data-guess="0">Il est resté presque aussi haut</button><button type="button" data-guess="1">Il est redescendu, mais reste au-dessus de son niveau d'avant</button><button type="button" data-guess="2">Il est revenu à son niveau d'avant</button></div>
+          <div class="guesses" role="group" aria-label="Votre réponse à la ronde 4"><button type="button" data-guess="0">Il est resté presque aussi haut</button><button type="button" data-guess="1">Il est redescendu, mais reste au-dessus de son niveau d'avant</button><button type="button" data-guess="2">Il est revenu à son niveau d'avant</button></div>
           <div class="reveal" hidden>
             <p><strong class="verdict"></strong> En partie. Prenons un joueur habituellement autour de 1500. Après une mauvaise passe, il tombe à 1420, puis il monte à 1620 : 200 points gagnés. Mais les 80 premiers l'ont seulement ramené à son niveau habituel. Un à trois mois plus tard, il a environ 45 points d'avance sur des joueurs semblables qui n'ont pas fait cette montée. Il a donc bien progressé, mais de 45 points, pas de 200.</p>
-            <p class="facts">Échiquier 4. 5 552 montées de 787 joueurs, chess.com, Nov. 2024 à oct. 2026.</p>
+            <p class="facts">Ronde 4. 5 552 montées de 787 joueurs, chess.com, Nov. 2024 à oct. 2026.</p>
             <p><a href="rating-peaks.html">Lire l'étude</a></p>
           </div>
         </div>
       </li>
-      <li class="puzzle" data-page="rating-gaps.html" data-correct="2">
-        <span class="board-no" aria-hidden="true">5</span>
+      <li class="quiz-question" data-page="rating-gaps.html" data-correct="2">
+        <span class="board-no"><small>Ronde</small> 5</span>
         <div>
           <h2>Le joueur le mieux classé gagne-t-il aussi souvent que prévu ?</h2>
           <p class="context">L'écart de classement entre deux joueurs sert à prévoir le résultat. Avec 300 à 400 points de plus que son adversaire, le favori devrait marquer 88 % des points (une victoire compte 1, une nulle un demi).</p>
-          <div class="guesses" role="group" aria-label="Votre réponse à l'échiquier 5"><button type="button" data-guess="0">Oui, il marque à peu près ce qui est prévu</button><button type="button" data-guess="1">Non, il marque plus que prévu</button><button type="button" data-guess="2">Non, il marque moins que prévu</button></div>
+          <div class="guesses" role="group" aria-label="Votre réponse à la ronde 5"><button type="button" data-guess="0">Oui, il marque à peu près ce qui est prévu</button><button type="button" data-guess="1">Non, il marque plus que prévu</button><button type="button" data-guess="2">Non, il marque moins que prévu</button></div>
           <div class="reveal" hidden>
             <p><strong class="verdict"></strong> Non. Avec cet écart, le favori marque 82 % des points sur Lichess et 71 % sur chess.com, au lieu de 88 %. C'est pareil pour tous les écarts. Affronter plus fort que soi est donc plutôt avantageux pour le classement : on perd plus souvent, mais on marque en moyenne plus que prévu, et c'est ce qui fait monter un classement.</p>
-            <p class="facts">Échiquier 5. 32 millions de parties Lichess et 6 millions chess.com, Lichess et chess.com, 2014 à 2026.</p>
+            <p class="facts">Ronde 5. 32 millions de parties Lichess et 6 millions chess.com, Lichess et chess.com, 2014 à 2026.</p>
             <p><a href="rating-gaps.html">Lire l'étude</a></p>
           </div>
         </div>
       </li>
-      <li class="puzzle" data-page="cheaters.html" data-correct="0">
-        <span class="board-no" aria-hidden="true">6</span>
+      <li class="quiz-question" data-page="cheaters.html" data-correct="0">
+        <span class="board-no"><small>Ronde</small> 6</span>
         <div>
           <h2>Combien de points de classement les tricheurs font-ils perdre aux joueurs honnêtes ?</h2>
           <p class="context">La plupart des joueurs réguliers croisent au moins un tricheur par mois. De combien leur classement est-il plus bas à cause d'eux ?</p>
-          <div class="guesses" role="group" aria-label="Votre réponse à l'échiquier 6"><button type="button" data-guess="0">Moins de 1 point</button><button type="button" data-guess="1">Environ 5 points</button><button type="button" data-guess="2">Environ 20 points</button></div>
+          <div class="guesses" role="group" aria-label="Votre réponse à la ronde 6"><button type="button" data-guess="0">Moins de 1 point</button><button type="button" data-guess="1">Environ 5 points</button><button type="button" data-guess="2">Environ 20 points</button></div>
           <div class="reveal" hidden>
             <p><strong class="verdict"></strong> Presque rien. On perd des points contre un tricheur, et les sites en rendent peu. Mais avec un classement un peu trop bas, on gagne ensuite un peu plus que prévu, et il remonte. En moyenne, il manque environ un demi-point.</p>
-            <p class="facts">Échiquier 6. 648 joueurs, toutes leurs parties du mois, Lichess et chess.com, Juillet 2026.</p>
+            <p class="facts">Ronde 6. 648 joueurs, toutes leurs parties du mois, Lichess et chess.com, Juillet 2026.</p>
             <p><a href="cheaters.html">Lire l'étude</a></p>
           </div>
         </div>
       </li>
-      <li class="puzzle" data-page="rating-inflation.html" data-correct="2">
-        <span class="board-no" aria-hidden="true">7</span>
+      <li class="quiz-question" data-page="rating-inflation.html" data-correct="2">
+        <span class="board-no"><small>Ronde</small> 7</span>
         <div>
           <h2>Les sites ajoutent-ils des points en plus à chaque victoire ?</h2>
           <p class="context">Normalement, le gagnant prend les points du perdant : l'un gagne 8 points, l'autre en perd 8. Mais un site peut donner au gagnant un peu plus que ce que perd son adversaire, pour faire monter tout le monde. Lesquels le font ?</p>
-          <div class="guesses" role="group" aria-label="Votre réponse à l'échiquier 7"><button type="button" data-guess="0">Les deux sites</button><button type="button" data-guess="1">Seulement chess.com</button><button type="button" data-guess="2">Seulement Lichess</button></div>
+          <div class="guesses" role="group" aria-label="Votre réponse à la ronde 7"><button type="button" data-guess="0">Les deux sites</button><button type="button" data-guess="1">Seulement chess.com</button><button type="button" data-guess="2">Seulement Lichess</button></div>
           <div class="reveal" hidden>
             <p><strong class="verdict"></strong> Seulement Lichess. Le gagnant y reçoit un petit bonus, modifié plusieurs fois : jusqu'à 7 % en rapide de 2019 à 2021, entre 0,4 % et 1,5 % aujourd'hui. Cela ne suffit pas à faire monter tout le monde, car les nouveaux commencent à 1500 et perdent beaucoup de points. Sur chess.com, le gagnant reçoit ce que perd son adversaire, avec la même règle depuis douze ans.</p>
-            <p class="facts">Échiquier 7. 36,7 millions de parties Lichess, 12,1 millions de variations chess.com, Lichess et chess.com, 2014 à 2026.</p>
+            <p class="facts">Ronde 7. 36,7 millions de parties Lichess, 12,1 millions de variations chess.com, Lichess et chess.com, 2014 à 2026.</p>
             <p><a href="rating-inflation.html">Lire l'étude</a></p>
           </div>
         </div>
       </li>
-      <li class="puzzle" data-page="rating-drift.html" data-correct="2">
-        <span class="board-no" aria-hidden="true">8</span>
+      <li class="quiz-question" data-page="rating-drift.html" data-correct="2">
+        <span class="board-no"><small>Ronde</small> 8</span>
         <div>
           <h2>Un joueur classé 1500 aujourd'hui est-il aussi fort qu'un 1500 de 2014 ?</h2>
           <p class="context">Un programme d'échecs a noté les coups de 19 000 parties jouées de 2014 à 2026.</p>
-          <div class="guesses" role="group" aria-label="Votre réponse à l'échiquier 8"><button type="button" data-guess="0">Non, il joue moins bien</button><button type="button" data-guess="1">Non, il joue mieux</button><button type="button" data-guess="2">Oui, il joue aussi bien</button></div>
+          <div class="guesses" role="group" aria-label="Votre réponse à la ronde 8"><button type="button" data-guess="0">Non, il joue moins bien</button><button type="button" data-guess="1">Non, il joue mieux</button><button type="button" data-guess="2">Oui, il joue aussi bien</button></div>
           <div class="reveal" hidden>
             <p><strong class="verdict"></strong> Oui, d'après la qualité des coups. Quand on compare des parties jouées avec le même temps de réflexion, rien n'a changé de façon visible en douze ans.</p>
-            <p class="facts">Échiquier 8. 19 127 parties réévaluées par Stockfish, Lichess et chess.com, 2014 à 2026.</p>
+            <p class="facts">Ronde 8. 19 127 parties réévaluées par Stockfish, Lichess et chess.com, 2014 à 2026.</p>
             <p><a href="rating-drift.html">Lire l'étude</a></p>
           </div>
         </div>
@@ -195,7 +203,7 @@
         <button type="button" class="pz-reset">Recommencer</button>
       </section>
     </div>
-    <!-- /puzzles -->
+    <!-- /quiz -->
   </main>
 
   <footer class="site-foot">

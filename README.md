@@ -3,7 +3,7 @@
 A static site that presents the results of
 [chess-studies](https://github.com/Menak49/chess-studies) to players who will
 not read the full reports. The home page lists the studies as a tournament's
-pairings, one board per study; `puzzle.html` asks the reader to guess each
+pairings, one board per study; `quiz.html` asks the reader to guess each
 answer first. `basics.html` and the `basics-*.html` pages explain what the studies take
 for granted: ratings, the two sites, reading a game, reading the numbers, how the
 studies were made. One
@@ -64,7 +64,7 @@ Styles, scripts and data are shared.
 ## Adding a study
 
 The list of studies lives in `tools/nav.py` only: question, section, result,
-answer, sample, site, date and objection. Its puzzle is in `PUZZLES`, in the same
+answer, sample, site, date and objection. Its quiz is in `QUIZ`, in the same
 file. Write the page
 and its French version in `fr/`, add its entry with the French texts under `fr`,
 then run
@@ -75,7 +75,7 @@ python tools/nav.py
 
 It writes, between marker comments, the header and its pairings dialog on
 every page, the pairings on the home page, the game header and the
-previous/next links on each study, and the questions on the puzzle page.
+previous/next links on each study, and the questions on the quiz page.
 
 The basics work the same way, from the `GUIDES` list: `studies` says which
 studies a page helps to read, and those studies link to it.
@@ -92,7 +92,7 @@ studies a page helps to read, and those studies link to it.
 | `assets/js/language.js` | Picks the language of the reader |
 | `assets/js/text.js` | Words and numbers in the language of the page |
 | `assets/js/menu.js` | The pairings dialog and its search |
-| `assets/js/puzzle.js` | The puzzle and the reader's scoresheet, kept in the browser |
+| `assets/js/quiz.js` | The quiz and the reader's scoresheet, kept in the browser |
 | `assets/js/<page>.js` | What each page draws |
 | `tools/nav.py` | The list of studies, written into every page |
 | `data/` | Built by `tools/build_data.py`, committed so the site needs nothing else |

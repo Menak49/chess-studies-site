@@ -1,8 +1,7 @@
-// The studies menu: the pairings sheet in a dialog, filtered as you type.
-// Without this file the header still links to the puzzle, and the home page
-// lists every study.
+// The search: every study and every page of the basics in a dialog, filtered as
+// you type. Without this file the header still links to the list of the studies.
 const dialog = document.querySelector("dialog.boards");
-const button = document.querySelector("[data-menu-button]");
+const button = document.querySelector("[data-search-button]");
 
 if (dialog && button) {
   const search = dialog.querySelector('input[type="search"]');

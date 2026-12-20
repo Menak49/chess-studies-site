@@ -21,18 +21,18 @@
   <header class="site-head">
     <a class="site-name" href="./">Chess studies</a>
     <!-- studies-menu -->
+    <button type="button" class="search-button" data-search-button aria-haspopup="dialog"><span>Search</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
     <nav class="head-links" aria-label="Site">
       <a href="fr/basics.html" lang="fr" hreflang="fr" data-language="fr">Français</a>
+      <a href="./#studies">Studies</a>
       <a href="basics.html" aria-current="page">The basics</a>
-      <a href="puzzle.html">Puzzle</a>
-      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Studies <span class="count">8</span></button>
+      <a href="quiz.html">Quiz</a>
     </nav>
-    <dialog class="boards" aria-labelledby="boards-title">
+    <dialog class="boards" aria-label="Search">
       <div class="boards-top">
-        <h2 id="boards-title">Pairings</h2>
+        <label class="find">Search the studies and the basics <input type="search" placeholder="tilt, rating, Lichess"></label>
         <button type="button" class="close">Close</button>
       </div>
-      <label class="find">Find a study <input type="search" placeholder="tilt, rating, Lichess"></label>
       <table class="pairings">
         <thead><tr><th scope="col">Board</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
           <tbody>
@@ -49,8 +49,16 @@
             <tr data-search="do the sites hand out more points in some years? how ratings work chess.com does not. lichess adds a little to every win, by hand. 36.7 million lichess games, 12.1 million chess.com rating changes lichess and chess.com 2014 to 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Do the sites hand out more points in some years?</a></td><td class="res">½-½</td></tr>
             <tr data-search="is a 1500 today worth a 1500 in 2014? how ratings work as far as the moves can tell, yes. 19,127 games re-scored with stockfish lichess and chess.com 2014 to 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></td><td class="res">1-0</td></tr>
           </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">The basics</th></tr>
+            <tr data-search="what is a rating? the basics the elo system: what the number predicts, how many points a win is worth, and what it does not say."><td></td><td><a href="basics-rating.html">What is a rating?</a></td><td></td></tr>
+            <tr data-search="how do chess.com and lichess work? the basics the clock, bullet, blitz and rapid, and why one player has several ratings."><td></td><td><a href="basics-sites.html">How do chess.com and Lichess work?</a></td><td></td></tr>
+            <tr data-search="how do you read a chess game? the basics how moves are written, what a gambit and a trap are, and how an engine judges a move."><td></td><td><a href="basics-game.html">How do you read a chess game?</a></td><td></td></tr>
+            <tr data-search="how do you read the numbers? the basics luck, samples and 95% intervals, and how a comparison can mislead."><td></td><td><a href="basics-numbers.html">How do you read the numbers?</a></td><td></td></tr>
+            <tr data-search="how were these studies made? the basics where the games come from, who was chosen, what each study compares, and how the results were checked."><td></td><td><a href="basics-studies.html">How were these studies made?</a></td><td></td></tr>
+          </tbody>
       </table>
-      <p class="empty" hidden>No study matches these words. Try a site, a year or a word from a question.</p>
+      <p class="empty" hidden>No page matches these words. Try a site, a year or a word from a question.</p>
       <p class="legend-results">1-0 the answer is yes, 0-1 it is no, ½-½ it depends. <a href="./">The full pairings</a></p>
     </dialog>
     <!-- /studies-menu -->

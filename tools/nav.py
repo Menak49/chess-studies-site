@@ -1,5 +1,5 @@
 """Write the studies list into every page: the header, the pairings, the game
-header of each study, the previous/next links and the puzzle.
+header of each study, the previous/next links and the quiz.
 
 The list of studies lives here and only here. To add a study: write its page,
 add one entry to STUDIES, then run
@@ -11,12 +11,12 @@ both are here, the French of a study under its fr key.
 
 Each page holds generated blocks between marker comments:
   <!-- language -->      the other language of the page, and the script that picks one (every page)
-  <!-- studies-menu -->  the header links and the pairings dialog (every page)
+  <!-- studies-menu -->  the search, the header links and the dialog (every page)
   <!-- game-header -->   the seven tags of the study, as on a scoresheet (study pages)
   <!-- pager -->         previous and next study (study pages)
   <!-- pairings -->      the pairings sheet (home page)
   <!-- guides -->        the list of the basics (basics page)
-  <!-- puzzles -->       the questions and the scoresheet (puzzle page)
+  <!-- quiz -->          the questions and the scoresheet (quiz page)
 """
 from __future__ import annotations
 
@@ -119,11 +119,11 @@ STUDIES = [
              doubt="La précision n'est pas la force : le style de jeu a pu changer.")),
 ]
 
-#: The puzzle, by study. Its readers have not read the study: context gives them
+#: The quiz, by study. Its readers have not read the study: context gives them
 #: what they need to understand the question, reveal explains the answer in plain
 #: words. correct is the index of the right choice. Keep the choices alike in length
 #: and tone, so the wording does not give the answer away.
-PUZZLES = {
+QUIZ = {
     "opening-traps.html": dict(
         correct=1,
         en=dict(
@@ -258,43 +258,45 @@ TEXT = {
     "en": dict(
         folder="", groups=GROUPS,
         legend="1-0 the answer is yes, 0-1 it is no, ½-½ it depends.",
-        site_menu="Site", puzzle="Puzzle", studies="Studies", basics="The basics", other_language="Français",
+        site_menu="Site", quiz="Quiz", studies="Studies", basics="The basics", other_language="Français",
         new_here="New to this? Read first:", helps="Helps with:", all_studies="every study", more_basics="More basics",
         previous_guide="Previous", next_guide="Next",
-        pairings="Pairings", close="Close", find="Find a study", find_hint="tilt, rating, Lichess",
-        not_found="No study matches these words. Try a site, a year or a word from a question.",
+        close="Close", search="Search", find="Search the studies and the basics", find_hint="tilt, rating, Lichess",
+        not_found="No page matches these words. Try a site, a year or a word from a question.",
         full_pairings="The full pairings",
         board="Board", question="Question", result="Result", white="White, the question",
         black="Black, the objection", site="Site", date="Date", games="Games",
         as_a_game="The study as a game", more="More studies", previous="Previous board", next="Next board",
         caption="Pairings, {n} boards",
-        your_answer="Your answer to board {board}", read="Read the study", facts="Board {board}. {sample}, {site}, {date}.",
-        scoresheet="Your scoresheet", scoresheet_caption="Your scoresheet, one column per board",
+        your_answer="Your answer in round {board}", round="Round", read="Read the study", facts="Round {board}. {sample}, {site}, {date}.",
+        scoresheet="Your scoresheet", scoresheet_caption="Your scoresheet, one column per round",
         points="You have <strong data-points>0</strong> of {n} points.", again="Start again",
         final="Final result", final_caption="Final standings", place="Place", player="Player", score="Points",
     ),
     "fr": dict(
         folder="fr/", groups=["Comment on joue", "Comment marchent les classements"],
         legend="1-0 la réponse est oui, 0-1 c'est non, ½-½ ça dépend.",
-        site_menu="Site", puzzle="Puzzle", studies="Études", basics="Les bases", other_language="English",
+        site_menu="Site", quiz="Quiz", studies="Études", basics="Les bases", other_language="English",
         new_here="Vous débutez ? À lire d'abord :", helps="Utile pour :", all_studies="toutes les études", more_basics="Autres bases",
         previous_guide="Précédent", next_guide="Suivant",
-        pairings="Appariements", close="Fermer", find="Trouver une étude", find_hint="tilt, classement, Lichess",
-        not_found="Aucune étude ne contient ces mots. Essayez un site, une année ou un mot d'une question.",
+        close="Fermer", search="Rechercher", find="Rechercher dans les études et les bases", find_hint="tilt, classement, Lichess",
+        not_found="Aucune page ne contient ces mots. Essayez un site, une année ou un mot d'une question.",
         full_pairings="Tous les appariements",
         board="Échiquier", question="Question", result="Résultat", white="Blancs, la question",
         black="Noirs, l'objection", site="Site", date="Date", games="Parties",
         as_a_game="L'étude comme une partie", more="Autres études", previous="Échiquier précédent", next="Échiquier suivant",
         caption="Appariements, {n} échiquiers",
-        your_answer="Votre réponse à l'échiquier {board}", read="Lire l'étude", facts="Échiquier {board}. {sample}, {site}, {date}.",
-        scoresheet="Votre feuille de partie", scoresheet_caption="Votre feuille de partie, une colonne par échiquier",
+        your_answer="Votre réponse à la ronde {board}", round="Ronde", read="Lire l'étude", facts="Ronde {board}. {sample}, {site}, {date}.",
+        scoresheet="Votre feuille de partie", scoresheet_caption="Votre feuille de partie, une colonne par ronde",
         points="Votre score : <strong data-points>0</strong> sur {n}.", again="Recommencer",
         final="Résultat final", final_caption="Classement final", place="Place", player="Joueur", score="Points",
     ),
 }
 
 BLOCK = {name: re.compile(rf"<!-- {name} -->.*?<!-- /{name} -->", re.S)
-         for name in ("language", "studies-menu", "game-header", "pager", "pairings", "puzzles", "guides")}
+         for name in ("language", "studies-menu", "game-header", "pager", "pairings", "quiz", "guides")}
+LENS = ('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" '
+        'stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>')
 SCRIPT = '<script type="module" src="{up}assets/js/menu.js"></script>'
 VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">'
 
@@ -347,9 +349,10 @@ def language(page: str, lang: str) -> str:
 
 
 def header(page: str, lang: str) -> str:
-    """The header links and the pairings dialog, searchable."""
+    """The search button, the header links, and the dialog that searches every page."""
     w = TEXT[lang]
-    puzzle_mark = ' aria-current="page"' if page == "puzzle.html" else ""
+    quiz_mark = ' aria-current="page"' if page == "quiz.html" else ""
+    studies_mark = ' aria-current="page"' if page == "index.html" else ""
     basics_mark = ' aria-current="page"' if page.startswith("basics") else ""
     other = "fr" if lang == "en" else "en"
     other_page = f"fr/{address(page)}" if lang == "en" else f"../{address(page)}"
@@ -367,19 +370,28 @@ def header(page: str, lang: str) -> str:
                          f'<td class="res">{s["result"]}</td></tr>')
         lines.append("          </tbody>")
         bodies.append("\n".join(lines))
+    lines = [f'          <tbody>\n            <tr class="section"><th scope="rowgroup" colspan="3">{w["basics"]}</th></tr>']
+    for g in localized(GUIDES, lang):
+        mark = ' aria-current="page"' if g["page"] == page else ""
+        row_class = ' class="current"' if mark else ""
+        words = " ".join((g["question"], w["basics"], g["short"])).lower()
+        lines.append(f'            <tr{row_class} data-search="{esc(words)}">'
+                     f'<td></td><td><a href="{g["page"]}"{mark}>{g["question"]}</a></td><td></td></tr>')
+    lines.append("          </tbody>")
+    bodies.append("\n".join(lines))
     return f"""<!-- studies-menu -->
+    <button type="button" class="search-button" data-search-button aria-haspopup="dialog"><span>{w["search"]}</span>{LENS}</button>
     <nav class="head-links" aria-label="{w["site_menu"]}">
       <a href="{other_page}" lang="{other}" hreflang="{other}" data-language="{other}">{w["other_language"]}</a>
+      <a href="./#studies"{studies_mark}>{w["studies"]}</a>
       <a href="basics.html"{basics_mark}>{w["basics"]}</a>
-      <a href="puzzle.html"{puzzle_mark}>{w["puzzle"]}</a>
-      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">{w["studies"]} <span class="count">{len(STUDIES)}</span></button>
+      <a href="quiz.html"{quiz_mark}>{w["quiz"]}</a>
     </nav>
-    <dialog class="boards" aria-labelledby="boards-title">
+    <dialog class="boards" aria-label="{w["search"]}">
       <div class="boards-top">
-        <h2 id="boards-title">{w["pairings"]}</h2>
+        <label class="find">{w["find"]} <input type="search" placeholder="{w["find_hint"]}"></label>
         <button type="button" class="close">{w["close"]}</button>
       </div>
-      <label class="find">{w["find"]} <input type="search" placeholder="{w["find_hint"]}"></label>
       <table class="pairings">
         <thead><tr><th scope="col">{w["board"]}</th><th scope="col">{w["question"]}</th><th scope="col">{w["result"]}</th></tr></thead>
 {chr(10).join(bodies)}
@@ -463,7 +475,7 @@ def pairings(lang: str) -> str:
         bodies.append("\n".join(lines))
     heads = "".join(f'<th scope="col">{w[key]}</th>' for key in ("board", "white", "result", "black", "site", "date"))
     return f"""<!-- pairings -->
-    <div class="wide">
+    <div class="wide" id="studies">
       <table class="pairings big">
         <caption>{w["caption"].format(n=len(STUDIES))}</caption>
         <thead><tr>{heads}</tr></thead>
@@ -474,21 +486,21 @@ def pairings(lang: str) -> str:
     <!-- /pairings -->"""
 
 
-def puzzles(lang: str) -> str:
-    """The puzzle page: one question per board, and the reader's scoresheet in the margin."""
+def quiz(lang: str) -> str:
+    """The quiz page: one question per board, and the reader's scoresheet in the margin."""
     w = TEXT[lang]
     heads = "".join(f'<th scope="col">{board}</th>' for board in range(1, len(STUDIES) + 1))
     cells = "".join(f'<td class="result empty" data-page="{s["page"]}"></td>' for s in STUDIES)
     items = []
     for board, s in enumerate(studies(lang), 1):
-        puzzle = PUZZLES[s["page"]]
-        p = puzzle[lang]
+        entry = QUIZ[s["page"]]
+        p = entry[lang]
         if lang == "fr":
             p = {key: spaced(value) for key, value in p.items()}
         buttons = "".join(f'<button type="button" data-guess="{i}">{c}</button>' for i, c in enumerate(p["choices"]))
         facts = w["facts"].format(board=board, sample=s["sample"], site=s["site"], date=s["date"])
-        items.append(f"""      <li class="puzzle" data-page="{s["page"]}" data-correct="{puzzle["correct"]}">
-        <span class="board-no" aria-hidden="true">{board}</span>
+        items.append(f"""      <li class="quiz-question" data-page="{s["page"]}" data-correct="{entry["correct"]}">
+        <span class="board-no"><small>{w["round"]}</small> {board}</span>
         <div>
           <h2>{p["ask"]}</h2>
           <p class="context">{p["context"]}</p>
@@ -500,8 +512,8 @@ def puzzles(lang: str) -> str:
           </div>
         </div>
       </li>""")
-    return f"""<!-- puzzles -->
-    <div class="aside scoresheet puzzle-score" aria-label="{w["scoresheet"]}">
+    return f"""<!-- quiz -->
+    <div class="aside scoresheet quiz-score" aria-label="{w["scoresheet"]}">
       <table>
         <caption>{w["scoresheet_caption"]}</caption>
         <thead><tr>{heads}</tr></thead>
@@ -510,7 +522,7 @@ def puzzles(lang: str) -> str:
       <p class="verdict" aria-live="polite">{w["points"].format(n=len(STUDIES))}</p>
       <button type="button" class="pz-reset">{w["again"]}</button>
     </div>
-    <ol class="puzzles">
+    <ol class="quiz">
 {chr(10).join(items)}
     </ol>
     <div aria-live="polite">
@@ -529,7 +541,7 @@ def puzzles(lang: str) -> str:
         <button type="button" class="pz-reset">{w["again"]}</button>
       </section>
     </div>
-    <!-- /puzzles -->"""
+    <!-- /quiz -->"""
 
 
 def put(page: str, name: str, block: str, where: str) -> str:
@@ -560,8 +572,8 @@ def write_page(name: str, lang: str) -> None:
         page = put(page, "guides", guides(lang), "<!-- guides-place -->")
     if name == "index.html":
         page = put(page, "pairings", pairings(lang), "<!-- pairings-place -->")
-    if name == "puzzle.html":
-        page = put(page, "puzzles", puzzles(lang), "<!-- puzzles-place -->")
+    if name == "quiz.html":
+        page = put(page, "quiz", quiz(lang), "<!-- quiz-place -->")
     up = "" if lang == "en" else "../"
     script = SCRIPT.format(up=up)
     if script not in page:
@@ -573,7 +585,7 @@ def write_page(name: str, lang: str) -> None:
 
 def main() -> None:
     for lang in TEXT:
-        for name in ["index.html", "puzzle.html", "basics.html", *(e["page"] for e in GUIDES + STUDIES)]:
+        for name in ["index.html", "quiz.html", "basics.html", *(e["page"] for e in GUIDES + STUDIES)]:
             write_page(name, lang)
 
 

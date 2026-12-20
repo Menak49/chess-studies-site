@@ -22,18 +22,18 @@
   <header class="site-head">
     <a class="site-name" href="./">Études d'échecs</a>
     <!-- studies-menu -->
+    <button type="button" class="search-button" data-search-button aria-haspopup="dialog"><span>Rechercher</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
     <nav class="head-links" aria-label="Site">
       <a href="../opening-traps.html" lang="en" hreflang="en" data-language="en">English</a>
+      <a href="./#studies">Études</a>
       <a href="basics.html">Les bases</a>
-      <a href="puzzle.html">Puzzle</a>
-      <button type="button" class="menu-button" data-menu-button aria-haspopup="dialog">Études <span class="count">8</span></button>
+      <a href="quiz.html">Quiz</a>
     </nav>
-    <dialog class="boards" aria-labelledby="boards-title">
+    <dialog class="boards" aria-label="Rechercher">
       <div class="boards-top">
-        <h2 id="boards-title">Appariements</h2>
+        <label class="find">Rechercher dans les études et les bases <input type="search" placeholder="tilt, classement, Lichess"></label>
         <button type="button" class="close">Fermer</button>
       </div>
-      <label class="find">Trouver une étude <input type="search" placeholder="tilt, classement, Lichess"></label>
       <table class="pairings">
         <thead><tr><th scope="col">Échiquier</th><th scope="col">Question</th><th scope="col">Résultat</th></tr></thead>
           <tbody>
@@ -50,8 +50,16 @@
             <tr data-search="les sites donnent-ils plus de points certaines années ? comment marchent les classements chess.com, non. lichess ajoute un peu à chaque victoire, à la main. 36,7 millions de parties lichess, 12,1 millions de variations chess.com lichess et chess.com 2014 à 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Les sites donnent-ils plus de points certaines années ?</a></td><td class="res">½-½</td></tr>
             <tr data-search="un 1500 d&#x27;aujourd&#x27;hui vaut-il un 1500 de 2014 ? comment marchent les classements autant que les coups permettent d&#x27;en juger, oui. 19 127 parties réévaluées par stockfish lichess et chess.com 2014 à 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Un 1500 d'aujourd'hui vaut-il un 1500 de 2014 ?</a></td><td class="res">1-0</td></tr>
           </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">Les bases</th></tr>
+            <tr data-search="qu&#x27;est-ce qu&#x27;un classement elo ? les bases ce que le nombre prédit, combien de points rapporte une victoire, et ce qu&#x27;il ne dit pas."><td></td><td><a href="basics-rating.html">Qu'est-ce qu'un classement Elo ?</a></td><td></td></tr>
+            <tr data-search="comment marchent chess.com et lichess ? les bases la pendule, le bullet, le blitz et le rapide, et pourquoi un joueur a plusieurs classements."><td></td><td><a href="basics-sites.html">Comment marchent chess.com et Lichess ?</a></td><td></td></tr>
+            <tr data-search="comment lire une partie d&#x27;échecs ? les bases comment s&#x27;écrivent les coups, ce que sont un gambit et un piège, et comment un moteur juge un coup."><td></td><td><a href="basics-game.html">Comment lire une partie d'échecs ?</a></td><td></td></tr>
+            <tr data-search="comment lire les chiffres ? les bases la chance, les échantillons, l&#x27;intervalle à 95 %, et comment une comparaison peut tromper."><td></td><td><a href="basics-numbers.html">Comment lire les chiffres ?</a></td><td></td></tr>
+            <tr data-search="comment ces études sont-elles faites ? les bases d&#x27;où viennent les parties, qui a été choisi, ce que chaque étude compare, et comment les résultats ont été vérifiés."><td></td><td><a href="basics-studies.html">Comment ces études sont-elles faites ?</a></td><td></td></tr>
+          </tbody>
       </table>
-      <p class="empty" hidden>Aucune étude ne contient ces mots. Essayez un site, une année ou un mot d'une question.</p>
+      <p class="empty" hidden>Aucune page ne contient ces mots. Essayez un site, une année ou un mot d'une question.</p>
       <p class="legend-results">1-0 la réponse est oui, 0-1 c'est non, ½-½ ça dépend. <a href="./">Tous les appariements</a></p>
     </dialog>
     <!-- /studies-menu -->
