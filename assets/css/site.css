@@ -1581,6 +1581,35 @@ table.plain.signs thead th {
   min-height: 0;
 }
 
+.final {
+  border-top: 2px solid var(--ink);
+  padding-top: 1.5rem;
+}
+
+.final h2 {
+  margin: 0 0 0.35rem;
+}
+
+.final .scoresheet {
+  max-width: 26rem;
+  margin: 1.25rem 0;
+}
+
+.final td {
+  font-variant-numeric: tabular-nums;
+}
+
+.final .you td {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.final-missed a {
+  display: block;
+  margin-top: 0.35rem;
+}
+
 .pz-reset {
   font: 400 0.9rem var(--sans);
   color: var(--ink-soft);

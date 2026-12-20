@@ -47,3 +47,5 @@ Symbols 2 for pieces and figurines (piece letters in moves are figurines).
   one a lost game, 0, in red like any loss. Choices follow each answer, so a
   "yes, but only when" is never marked wrong for "yes". They are alike in length
   and tone, and the right one changes place.
+- The puzzle ends like a tournament, with standings. The other two players are
+  real: the games, always right, and chance, which scores one in three.

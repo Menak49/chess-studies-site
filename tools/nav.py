@@ -271,6 +271,7 @@ TEXT = {
         your_answer="Your answer to board {board}", read="Read the study", facts="Board {board}. {sample}, {site}, {date}.",
         scoresheet="Your scoresheet", scoresheet_caption="Your scoresheet, one column per board",
         points="You have <strong data-points>0</strong> of {n} points.", again="Start again",
+        final="Final result", final_caption="Final standings", place="Place", player="Player", score="Points",
     ),
     "fr": dict(
         folder="fr/", groups=["Comment on joue", "Comment marchent les classements"],
@@ -288,6 +289,7 @@ TEXT = {
         your_answer="Votre réponse à l'échiquier {board}", read="Lire l'étude", facts="Échiquier {board}. {sample}, {site}, {date}.",
         scoresheet="Votre feuille de partie", scoresheet_caption="Votre feuille de partie, une colonne par échiquier",
         points="Votre score : <strong data-points>0</strong> sur {n}.", again="Recommencer",
+        final="Résultat final", final_caption="Classement final", place="Place", player="Joueur", score="Points",
     ),
 }
 
@@ -511,6 +513,22 @@ def puzzles(lang: str) -> str:
     <ol class="puzzles">
 {chr(10).join(items)}
     </ol>
+    <div aria-live="polite">
+      <section class="final" aria-label="{w["final"]}" hidden>
+        <h2></h2>
+        <p class="final-text"></p>
+        <div class="scoresheet">
+          <table>
+            <caption>{w["final_caption"]}</caption>
+            <thead><tr><th scope="col">{w["place"]}</th><th scope="col">{w["player"]}</th><th scope="col">{w["score"]}</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="final-performance"></p>
+        <p class="final-missed"></p>
+        <button type="button" class="pz-reset">{w["again"]}</button>
+      </section>
+    </div>
     <!-- /puzzles -->"""
 
 
