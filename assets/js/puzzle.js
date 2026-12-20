@@ -4,7 +4,7 @@ import { t } from "./text.js";
 // won game (1), a wrong one a lost game (0), written on the reader's scoresheet.
 // The score stays in this browser. Change the key when the choices change: a saved
 // guess is the position of a choice.
-const KEY = "chess-studies-puzzle-2";
+const KEY = "chess-studies-puzzle-3";
 
 function load() {
   try {

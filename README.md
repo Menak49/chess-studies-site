@@ -63,7 +63,8 @@ Styles, scripts and data are shared.
 ## Adding a study
 
 The list of studies lives in `tools/nav.py` only: question, section, result,
-answer, sample, site, date, objection and the puzzle's choices. Write the page
+answer, sample, site, date and objection. Its puzzle is in `PUZZLES`, in the same
+file. Write the page
 and its French version in `fr/`, add its entry with the French texts under `fr`,
 then run
 
