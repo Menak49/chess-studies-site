@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- language -->
+  <link rel="alternate" hreflang="en" href="https://menak49.github.io/chess-studies-site/quiz.html">
+  <link rel="alternate" hreflang="fr" href="https://menak49.github.io/chess-studies-site/fr/quiz.html">
+  <link rel="alternate" hreflang="x-default" href="https://menak49.github.io/chess-studies-site/quiz.html">
+  <script src="assets/js/language.js" data-french="fr/quiz.html"></script>
+  <!-- /language -->
+  <title>Quiz | Chess studies</title>
+  <meta name="description" content="Guess what millions of chess.com and Lichess games say before you read each study: one question per board, and your score on a scoresheet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,600&family=Noto+Sans+Symbols+2&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/menu.js"></script>
+  <script type="module" src="assets/js/quiz.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="site-name" href="./">Chess studies</a>
+    <!-- studies-menu -->
+    <button type="button" class="search-button" data-search-button aria-haspopup="dialog"><span>Search</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <nav class="head-links" aria-label="Site">
+      <a href="fr/quiz.html" lang="fr" hreflang="fr" data-language="fr">Français</a>
+      <a href="./#studies">Studies</a>
+      <a href="basics.html">The basics</a>
+      <a href="quiz.html" aria-current="page">Quiz</a>
+    </nav>
+    <dialog class="boards" aria-label="Search">
+      <div class="boards-top">
+        <label class="find">Search the studies and the basics <input type="search" placeholder="tilt, rating, Lichess"></label>
+        <button type="button" class="close">Close</button>
+      </div>
+      <table class="pairings">
+        <thead><tr><th scope="col">Board</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How people play</th></tr>
+            <tr data-search="do players learn opening traps? how people play yes, when a video makes a trap famous. traps nobody made famous barely moved. eleven traps lichess and chess.com 2018 to 2025"><td class="board-no">1</td><td><a href="opening-traps.html">Do players learn opening traps?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is the game after a loss worse? how people play yes, by about 9 rating points, and 16 after three losses in a row. 972 players, 5 million games chess.com nov 2024 to oct 2026"><td class="board-no">2</td><td><a href="tilt.html">Is the game after a loss worse?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="do chess players get rusty? how people play yes, after a month or more away: about 28 points in the first ten games. a first sample showed none. 1,440 breaks of a month or more chess.com nov 2024 to oct 2026"><td class="board-no">3</td><td><a href="rust.html">Do chess players get rusty?</a></td><td class="res">1-0</td></tr>
+            <tr data-search="is a rating peak real? how people play partly: a third of what rises above the player&#x27;s usual level lasts, but the engine sees no better moves. 5,552 climbs by 787 players chess.com nov 2024 to oct 2026"><td class="board-no">4</td><td><a href="rating-peaks.html">Is a rating peak real?</a></td><td class="res">½-½</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">How ratings work</th></tr>
+            <tr data-search="is a rating gap worth what the sites say? how ratings work no. the favourite scores less than the gap predicts, on both sites. 32 million lichess and 6 million chess.com games lichess and chess.com 2014 to 2026"><td class="board-no">5</td><td><a href="rating-gaps.html">Is a rating gap worth what the sites say?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="what do cheaters cost honest players? how ratings work almost no rating: about half a point at any moment. 648 players, every game of the month lichess and chess.com july 2026"><td class="board-no">6</td><td><a href="cheaters.html">What do cheaters cost honest players?</a></td><td class="res">0-1</td></tr>
+            <tr data-search="do the sites hand out more points in some years? how ratings work chess.com does not. lichess adds a little to every win, by hand. 36.7 million lichess games, 12.1 million chess.com rating changes lichess and chess.com 2014 to 2026"><td class="board-no">7</td><td><a href="rating-inflation.html">Do the sites hand out more points in some years?</a></td><td class="res">½-½</td></tr>
+            <tr data-search="is a 1500 today worth a 1500 in 2014? how ratings work as far as the moves can tell, yes. 19,127 games re-scored with stockfish lichess and chess.com 2014 to 2026"><td class="board-no">8</td><td><a href="rating-drift.html">Is a 1500 today worth a 1500 in 2014?</a></td><td class="res">1-0</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="section"><th scope="rowgroup" colspan="3">The basics</th></tr>
+            <tr data-search="what is a rating? the basics the elo system: what the number predicts, how many points a win is worth, and what it does not say."><td></td><td><a href="basics-rating.html">What is a rating?</a></td><td></td></tr>
+            <tr data-search="how do chess.com and lichess work? the basics the clock, bullet, blitz and rapid, and why one player has several ratings."><td></td><td><a href="basics-sites.html">How do chess.com and Lichess work?</a></td><td></td></tr>
+            <tr data-search="how do you read a chess game? the basics how moves are written, what a gambit and a trap are, and how an engine judges a move."><td></td><td><a href="basics-game.html">How do you read a chess game?</a></td><td></td></tr>
+            <tr data-search="how do you read the numbers? the basics luck, samples and 95% intervals, and how a comparison can mislead."><td></td><td><a href="basics-numbers.html">How do you read the numbers?</a></td><td></td></tr>
+            <tr data-search="how were these studies made? the basics where the games come from, who was chosen, what each study compares, and how the results were checked."><td></td><td><a href="basics-studies.html">How were these studies made?</a></td><td></td></tr>
+          </tbody>
+      </table>
+      <p class="empty" hidden>No page matches these words. Try a site, a year or a word from a question.</p>
+      <p class="legend-results">1-0 the answer is yes, 0-1 it is no, ½-½ it depends. <a href="./">The full pairings</a></p>
+    </dialog>
+    <!-- /studies-menu -->
+  </header>
+
+  <main class="page">
+    <div class="page-title">
+      <h1>Guess what the games say</h1>
+      <p class="lede">One question per round. Pick your answer before you read the study, then see what millions of games said. A right answer scores a point, as in a tournament, and your score stays in this browser.</p>
+    </div>
+
+    <!-- quiz-place -->
+    <!-- quiz -->
+    <div class="aside scoresheet quiz-score" aria-label="Your scoresheet">
+      <table>
+        <caption>Your scoresheet, one column per round</caption>
+        <thead><tr><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
+        <tbody><tr><td class="result empty" data-page="opening-traps.html"></td><td class="result empty" data-page="tilt.html"></td><td class="result empty" data-page="rust.html"></td><td class="result empty" data-page="rating-peaks.html"></td><td class="result empty" data-page="rating-gaps.html"></td><td class="result empty" data-page="cheaters.html"></td><td class="result empty" data-page="rating-inflation.html"></td><td class="result empty" data-page="rating-drift.html"></td></tr></tbody>
+      </table>
+      <p class="verdict" aria-live="polite">You have <strong data-points>0</strong> of 8 points.</p>
+      <button type="button" class="pz-reset">Start again</button>
+    </div>
+    <ol class="quiz">
+      <li class="quiz-question" data-page="opening-traps.html" data-correct="1">
+        <span class="board-no"><small>Round</small> 1</span>
+        <div>
+          <h2>Do players learn opening traps?</h2>
+          <p class="context">An opening trap is a position early in the game where the natural move loses. We followed eleven of them from 2018 to 2025. How many catch far fewer players today?</p>
+          <div class="guesses" role="group" aria-label="Your answer in round 1"><button type="button" data-guess="0">Almost all opening traps</button><button type="button" data-guess="1">A few opening traps</button><button type="button" data-guess="2">No opening trap</button></div>
+          <div class="reveal" hidden>
+            <p><strong class="verdict"></strong> A few: the ones a video made famous. After Eric Rosen's video on the Stafford Gambit, players rated 1200 to 1999 fell for it about half as often. Most traps without a video catch about as many players as before.</p>
+            <p class="facts">Round 1. Eleven traps, Lichess and chess.com, 2018 to 2025.</p>
+            <p><a href="opening-traps.html">Read the study</a></p>
+          </div>
+        </div>
+      </li>
+      <li class="quiz-question" data-page="tilt.html" data-correct="0">
+        <span class="board-no"><small>Round</small> 2</span>
+        <div>
+          <h2>Is the game after a loss worse?</h2>
+          <p class="context">You have just lost and you start another game right away. This is not about the points the loss cost you, but about how well you play the next game.</p>
+          <div class="guesses" role="group" aria-label="Your answer in round 2"><button type="button" data-guess="0">Yes, by about 10 rating points</button><button type="button" data-guess="1">Yes, by about 50 rating points</button><button type="button" data-guess="2">No, it goes as well as any other</button></div>
+          <div class="reveal" hidden>
+            <p><strong class="verdict"></strong> Yes, a little. Right after a loss, people play slightly worse than right after a win. The difference in level is worth about 9 rating points, or roughly one more loss every 100 games. After three losses in a row, it reaches 16 points. Waiting a few minutes does not help, but a break of a few hours removes almost all of it.</p>
+            <p class="facts">Round 2. 972 players, 5 million games, chess.com, Nov 2024 to Oct 2026.</p>
+            <p><a href="tilt.html">Read the study</a></p>
+          </div>
+        </div>
+      </li>
+      <li class="quiz-question" data-page="rust.html" data-correct="2">
+        <span class="board-no"><small>Round</small> 3</span>
+        <div>
+          <h2>Do players come back weaker after a month without chess?</h2>
+          <p class="context">We followed players who came back after at least a month without a single game.</p>
+          <div class="guesses" role="group" aria-label="Your answer in round 3"><button type="button" data-guess="0">No, they are back at their level from the first game</button><button type="button" data-guess="1">Yes, but they are back at their level in about ten games</button><button type="button" data-guess="2">Yes, and it still shows after fifty games</button></div>
+          <div class="reveal" hidden>
+            <p><strong class="verdict"></strong> Yes. In their first ten games, they play as if they were rated 28 points lower, which is about 4 more losses in 100 games. Between the 50th and the 100th game, they are still 17 points short.</p>
+            <p class="facts">Round 3. 1,440 breaks of a month or more, chess.com, Nov 2024 to Oct 2026.</p>
+            <p><a href="rust.html">Read the study</a></p>
+          </div>
+        </div>
+      </li>
+      <li class="quiz-question" data-page="rating-peaks.html" data-correct="1">
+        <span class="board-no"><small>Round</small> 4</span>
+        <div>
+          <h2>Is an Elo rating peak real?</h2>
+          <p class="context">A player gains 200 points in a month. Where do they stand one to three months later?</p>
+          <div class="guesses" role="group" aria-label="Your answer in round 4"><button type="button" data-guess="0">Still almost as high</button><button type="button" data-guess="1">Lower, but above their old level</button><button type="button" data-guess="2">Back at their old level</button></div>
+          <div class="reveal" hidden>
+            <p><strong class="verdict"></strong> Partly. Take a player who is usually around 1500. After a bad run they drop to 1420, then climb to 1620: 200 points gained. But the first 80 only brought them back to their usual level. One to three months later, they are about 45 points ahead of similar players who had no such climb. So they did improve, but by 45 points, not 200.</p>
+            <p class="facts">Round 4. 5,552 climbs by 787 players, chess.com, Nov 2024 to Oct 2026.</p>
+            <p><a href="rating-peaks.html">Read the study</a></p>
+          </div>
+        </div>
+      </li>
+      <li class="quiz-question" data-page="rating-gaps.html" data-correct="2">
+        <span class="board-no"><small>Round</small> 5</span>
+        <div>
+          <h2>Does the higher-rated player win as often as predicted?</h2>
+          <p class="context">The rating gap between two players is used to predict the result. With 300 to 400 points more than their opponent, the favourite should score 88% (a win counts 1, a draw a half).</p>
+          <div class="guesses" role="group" aria-label="Your answer in round 5"><button type="button" data-guess="0">Yes, they score about what is predicted</button><button type="button" data-guess="1">No, they score more than predicted</button><button type="button" data-guess="2">No, they score less than predicted</button></div>
+          <div class="reveal" hidden>
+            <p><strong class="verdict"></strong> No. With that gap, the favourite scores 82% on Lichess and 71% on chess.com, instead of 88%. The same happens at every gap, so playing stronger opponents tends to help your rating: you lose more often, but on average you score more than predicted, and that is what makes a rating go up.</p>
+            <p class="facts">Round 5. 32 million Lichess and 6 million chess.com games, Lichess and chess.com, 2014 to 2026.</p>
+            <p><a href="rating-gaps.html">Read the study</a></p>
+          </div>
+        </div>
+      </li>
+      <li class="quiz-question" data-page="cheaters.html" data-correct="0">
+        <span class="board-no"><small>Round</small> 6</span>
+        <div>
+          <h2>How many rating points do cheaters cost honest players?</h2>
+          <p class="context">Most regular players meet at least one cheater a month. How much lower is their rating because of it?</p>
+          <div class="guesses" role="group" aria-label="Your answer in round 6"><button type="button" data-guess="0">Less than 1 point</button><button type="button" data-guess="1">About 5 points</button><button type="button" data-guess="2">About 20 points</button></div>
+          <div class="reveal" hidden>
+            <p><strong class="verdict"></strong> Almost nothing. You lose points to a cheater, and the sites give few of them back. But once your rating is a little too low, you win a little more than predicted, and it climbs back. On average, about half a point is missing.</p>
+            <p class="facts">Round 6. 648 players, every game of the month, Lichess and chess.com, July 2026.</p>
+            <p><a href="cheaters.html">Read the study</a></p>
+          </div>
+        </div>
+      </li>
+      <li class="quiz-question" data-page="rating-inflation.html" data-correct="2">
+        <span class="board-no"><small>Round</small> 7</span>
+        <div>
+          <h2>Do the sites add extra points to every win?</h2>
+          <p class="context">Normally, the winner takes the loser's points: one gains 8, the other loses 8. But a site can give the winner a little more than the loser loses, to push everyone's rating up. Which ones do it?</p>
+          <div class="guesses" role="group" aria-label="Your answer in round 7"><button type="button" data-guess="0">Both sites</button><button type="button" data-guess="1">Only chess.com</button><button type="button" data-guess="2">Only Lichess</button></div>
+          <div class="reveal" hidden>
+            <p><strong class="verdict"></strong> Only Lichess. The winner gets a small bonus, changed several times: up to 7% in rapid from 2019 to 2021, between 0.4% and 1.5% today. It is not enough to lift everyone, because new players start at 1500 and lose many points. On chess.com, the winner gains what the loser loses, with the same rule for twelve years.</p>
+            <p class="facts">Round 7. 36.7 million Lichess games, 12.1 million chess.com rating changes, Lichess and chess.com, 2014 to 2026.</p>
+            <p><a href="rating-inflation.html">Read the study</a></p>
+          </div>
+        </div>
+      </li>
+      <li class="quiz-question" data-page="rating-drift.html" data-correct="2">
+        <span class="board-no"><small>Round</small> 8</span>
+        <div>
+          <h2>Is a player rated 1500 today as strong as a 1500 in 2014?</h2>
+          <p class="context">A chess program graded the moves of 19,000 games played from 2014 to 2026.</p>
+          <div class="guesses" role="group" aria-label="Your answer in round 8"><button type="button" data-guess="0">No, they play worse</button><button type="button" data-guess="1">No, they play better</button><button type="button" data-guess="2">Yes, they play equally well</button></div>
+          <div class="reveal" hidden>
+            <p><strong class="verdict"></strong> Yes, judging by the quality of the moves. When we compare games played with the same thinking time, nothing has visibly changed in twelve years.</p>
+            <p class="facts">Round 8. 19,127 games re-scored with Stockfish, Lichess and chess.com, 2014 to 2026.</p>
+            <p><a href="rating-drift.html">Read the study</a></p>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <div aria-live="polite">
+      <section class="final" aria-label="Final result" hidden>
+        <h2></h2>
+        <p class="final-text"></p>
+        <div class="scoresheet">
+          <table>
+            <caption>Final standings</caption>
+            <thead><tr><th scope="col">Place</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="final-performance"></p>
+        <p class="final-missed"></p>
+        <button type="button" class="pz-reset">Start again</button>
+      </section>
+    </div>
+    <!-- /quiz -->
+  </main>
+
+  <footer class="site-foot">
+    <p>By Thibault Delaby. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: you may reuse them if you credit the author and link to <a href="https://github.com/Menak49/chess-studies">the source repository</a>. Code under the MIT License.</p>
+    <p>Game data from Lichess and chess.com. Fonts: Literata, Public Sans and Noto Sans Symbols 2, under the SIL Open Font License.</p>
+  </footer>
+</body>
+</html>

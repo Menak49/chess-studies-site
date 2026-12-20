@@ -128,8 +128,8 @@ strong {
 .site-head {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 2rem;
-  align-items: baseline;
+  gap: 0.75rem 2rem;
+  align-items: center;
   justify-content: space-between;
   padding: 1.25rem clamp(1rem, 4vw, 3rem);
   border-bottom: 1px solid var(--rule);
@@ -142,8 +142,7 @@ strong {
   text-decoration: none;
 }
 
-/* The header: the puzzle, and the pairings of every study in a dialog you
-   can search. It holds any number of studies. */
+/* The header: the search, then the sections of the site. */
 .head-links {
   display: flex;
   flex-wrap: wrap;
@@ -162,29 +161,40 @@ strong {
   text-decoration: underline;
 }
 
-.menu-button {
-  font: 700 0.95rem/1 var(--sans);
-  color: var(--ink);
+/* Looks like a search field, opens the dialog that holds the real one. On a
+   phone only the magnifying glass is left. */
+.search-button {
+  flex: 0 1 20rem;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: 2.5rem;
+  padding: 0;
+  font: 400 0.95rem/1 var(--sans);
+  color: var(--ink-soft);
   background: var(--paper);
-  border: 1.5px solid var(--ink);
+  border: 1.5px solid var(--ink-soft);
   border-radius: 4px;
-  padding: 0.45rem 0.8rem;
-  min-height: 2.4rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
   cursor: pointer;
 }
 
-.menu-button:hover {
-  background: var(--tint);
+.search-button span {
+  align-self: center;
+  padding-left: 0.8rem;
 }
 
-.menu-button .count {
-  font-weight: 400;
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
-  opacity: 0.75;
+.search-button svg {
+  box-sizing: content-box;
+  align-self: stretch;
+  height: auto;
+  padding: 0 0.8rem;
+  color: var(--ink);
+  background: var(--tint);
+  border-left: 1.5px solid var(--ink-soft);
+}
+
+.search-button:hover {
+  border-color: var(--ink);
 }
 
 .boards {
@@ -202,15 +212,9 @@ strong {
 
 .boards-top {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  align-items: end;
   gap: 1rem;
-  margin-bottom: 0.75rem;
-}
-
-.boards-top h2 {
-  font-size: 1.5rem;
-  margin: 0;
+  margin-bottom: 1rem;
 }
 
 .boards .close {
@@ -220,17 +224,22 @@ strong {
   border: 1.5px solid var(--ink);
   border-radius: 4px;
   padding: 0.5rem 0.8rem;
+  min-height: 2.6rem;
   cursor: pointer;
 }
 
 .find {
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   gap: 0.35rem;
   font-size: 0.9rem;
-  margin-bottom: 1rem;
 }
 
 .find input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   font: 400 1rem var(--sans);
   color: var(--ink);
   padding: 0.55rem 0.7rem;
@@ -256,9 +265,40 @@ button:active {
   transform: translateY(1px);
 }
 
+@media (max-width: 50rem) {
+  .search-button {
+    flex: none;
+  }
+
+  .search-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .search-button svg {
+    border-left: 0;
+  }
+
+  .head-links {
+    flex-basis: 100%;
+  }
+}
+
 @media (max-width: 40rem) {
   .boards {
     padding: 1rem;
+  }
+
+  .boards .pairings th,
+  .boards .pairings td {
+    padding-inline: 0.3rem;
+  }
+
+  .boards .pairings thead th {
+    font-size: 0.7rem;
   }
 }
 
@@ -482,7 +522,7 @@ table.pairings {
   white-space: nowrap;
 }
 
-.puzzle-call {
+.quiz-call {
   margin: 0;
   color: var(--ink-soft);
 }
@@ -1152,6 +1192,7 @@ table.plain thead th {
 }
 
 @media print {
+  .search-button,
   .head-links,
   .pager,
   .stepper,
@@ -1434,6 +1475,12 @@ table.plain.signs td {
 }
 
 /* Words instead of numbers in the cells. */
+table.plain.phrases th,
+table.plain.phrases td {
+  text-align: left;
+  vertical-align: top;
+}
+
 table.plain.compare {
   table-layout: fixed;
 }
@@ -1457,15 +1504,15 @@ table.plain.signs thead th {
   }
 }
 
-/* --- Puzzle: guess, then read ------------------------------------------- */
+/* --- Quiz: guess, then read ------------------------------------------- */
 
-.puzzles {
+.quiz {
   list-style: none;
   padding: 0;
   margin: calc(var(--step) * 0.5) 0 0;
 }
 
-.puzzle {
+.quiz-question {
   display: grid;
   grid-template-columns: 3rem minmax(0, 1fr);
   gap: 1.25rem;
@@ -1474,27 +1521,36 @@ table.plain.signs thead th {
   margin: 0;
 }
 
-.puzzle .board-no {
+.quiz-question .board-no {
   display: grid;
-  place-items: center;
+  place-content: center;
+  justify-items: center;
+  gap: 0.2rem;
   width: 3rem;
-  height: 3rem;
+  height: 3.5rem;
   font: 600 1.2rem/1 var(--serif);
   background: var(--tint);
 }
 
-.puzzle[data-state="solved"] .board-no {
+.quiz-question .board-no small {
+  font: 400 0.78rem/1 var(--sans);
+}
+
+.quiz-question[data-state="solved"] .board-no {
   background: var(--ink);
   color: var(--paper);
 }
 
-.puzzle h2 {
+.quiz-question h2 {
   font-size: 1.45rem;
   margin: 0.2rem 0 0;
 }
 
-.puzzle .facts {
-  margin: 0.35rem 0 0.9rem;
+.quiz-question .context {
+  margin: 0.5rem 0 1rem;
+}
+
+.quiz-question .facts {
   font-size: 0.92rem;
   color: var(--ink-soft);
 }
@@ -1548,28 +1604,57 @@ table.plain.signs thead th {
   margin: 0 0 0.4rem;
 }
 
-.puzzle-score {
+.quiz-score {
   position: sticky;
   top: 1.5rem;
 }
 
-.puzzle-score th,
-.puzzle-score td {
+.quiz-score th,
+.quiz-score td {
   padding-inline: 0;
 }
 
-.puzzle-score .result {
+.quiz-score .result {
   font-size: 1.35rem;
   height: 2.8rem;
 }
 
-.puzzle-score .result.lost {
+.quiz-score .result.lost {
   color: var(--red);
 }
 
-.puzzle-score .verdict {
+.quiz-score .verdict {
   margin: 0.75rem 0 0.5rem;
   min-height: 0;
+}
+
+.final {
+  border-top: 2px solid var(--ink);
+  padding-top: 1.5rem;
+}
+
+.final h2 {
+  margin: 0 0 0.35rem;
+}
+
+.final .scoresheet {
+  max-width: 26rem;
+  margin: 1.25rem 0;
+}
+
+.final td {
+  font-variant-numeric: tabular-nums;
+}
+
+.final .you td {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.final-missed a {
+  display: block;
+  margin-top: 0.35rem;
 }
 
 .pz-reset {
@@ -1583,7 +1668,7 @@ table.plain.signs thead th {
 }
 
 @media (max-width: 70rem) {
-  .puzzle-score {
+  .quiz-score {
     position: static;
   }
 }
