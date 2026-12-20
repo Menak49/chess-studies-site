@@ -223,7 +223,7 @@ PUZZLES = {
 }
 
 #: The pages of the basics, in reading order. name is how a study links to it,
-#: studies the pages it helps to read.
+#: studies the pages it helps to read, empty for a page about all of them.
 GUIDES = [
     dict(page="basics-rating.html", name="ratings", question="What is a rating?",
          short="The Elo system: what the number predicts, how many points a win is worth, and what it does not say.",
@@ -246,6 +246,11 @@ GUIDES = [
          studies=["tilt.html", "rust.html", "rating-peaks.html", "rating-gaps.html"],
          fr=dict(name="lire les chiffres", question="Comment lire les chiffres ?",
                  short="La chance, les échantillons, l'intervalle à 95 %, et comment une comparaison peut tromper.")),
+    dict(page="basics-studies.html", name="how the studies were made", question="How were these studies made?",
+         short="Where the games come from, who was chosen, what each study compares, and how the results were checked.",
+         studies=[],
+         fr=dict(name="comment les études sont faites", question="Comment ces études sont-elles faites ?",
+                 short="D'où viennent les parties, qui a été choisi, ce que chaque étude compare, et comment les résultats ont été vérifiés.")),
 ]
 
 #: The words around the studies, by language.
@@ -429,10 +434,10 @@ def guides(lang: str) -> str:
             links = f'<a href="./">{w["all_studies"]}</a>'
         else:
             links = " ".join(f'<a href="{page}">{questions[page]}</a>' for page in g["studies"])
+        facts = f'\n        <p class="facts">{helps} {links}</p>' if links else ""
         items.append(f"""      <li>
         <h2><a href="{g["page"]}">{g["question"]}</a></h2>
-        <p>{g["short"]}</p>
-        <p class="facts">{helps} {links}</p>
+        <p>{g["short"]}</p>{facts}
       </li>""")
     return "\n".join(["<!-- guides -->", '    <ul class="guides">', *items, "    </ul>", "    <!-- /guides -->"])
 

@@ -5,7 +5,8 @@ A static site that presents the results of
 not read the full reports. The home page lists the studies as a tournament's
 pairings, one board per study; `puzzle.html` asks the reader to guess each
 answer first. `basics.html` and the `basics-*.html` pages explain what the studies take
-for granted: ratings, the two sites, reading a game, reading the numbers. One
+for granted: ratings, the two sites, reading a game, reading the numbers, how the
+studies were made. One
 page per study:
 
 | Page | Study in chess-studies |

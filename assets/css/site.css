@@ -1434,6 +1434,12 @@ table.plain.signs td {
 }
 
 /* Words instead of numbers in the cells. */
+table.plain.phrases th,
+table.plain.phrases td {
+  text-align: left;
+  vertical-align: top;
+}
+
 table.plain.compare {
   table-layout: fixed;
 }
